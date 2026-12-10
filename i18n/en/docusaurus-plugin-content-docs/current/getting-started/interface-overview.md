@@ -2,109 +2,102 @@
 sidebar_position: 2
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+import {EditorShellMock, LibrarySidebarMock} from '@site/src/components/AppMocks';
 
-# Interface Overview & Workspace Layout
+# Interface Overview
 
-Alcedo Studio provides **Library** and **Editor** workspaces in one window for managing and editing photos.
-
----
-
-## Welcome Screen: Project Launcher & Recent Catalogs
-
-When you start Alcedo Studio, the Welcome screen offers an immediate entry point to your work:
-
-<InterfaceMock kind="new-project" />
-
-- **Create New Project**: Click `New Project…`, provide a project name, and pick a parent directory. The application initializes an `.alcd` DuckDB database.
-- **Open Existing Project**: Click `Open Project…` to select and load an existing `.alcd` catalog.
-- **Recent Projects Grid**: Visual cards summarize your recently opened catalogs with cover previews, total photo counts, graded photo counts, and capture date spans. Clicking a card displays its summary; double-clicking or pressing Enter launches the workspace.
-- **Language & Preferences**: Quick buttons in the top-right corner allow switching the interface language and tuning the GPU acceleration backend before entering a catalog.
+Alcedo Studio has one window with two workspaces: **Library** and **Editor**. The pill button in the middle of the top toolbar switches between them. You can also double-click a photo in the Library to go straight to editing.
 
 ---
 
-## Top Global Toolbar
+## Top toolbar
 
-The persistent top toolbar coordinates overall workspace modes and system states:
+From left to right:
 
-```text
-[Sidebar Toggle]  [Library / Editor Switcher]  [File ▾]  [Settings ⚙]  ─────────  [Task Status Light ⚪]  [Inspector Toggle]
-```
-
-- **Sidebar Toggles**: Left button toggles the left panel (Collections in Library; Tool Rail in Editor). Right button toggles the right panel (Inspector in Library; Adjustment Stack in Editor).
-- **Mode Switcher**: Switch between the `Library` and `Editor` workspaces.
-- **File Menu**: Quick access to save the project (`Save Project`), create new catalogs, or reopen files.
-- **Settings**: Centralized preferences for GPU backends, disk caches, keyboard shortcuts, LUT packages, and AI models.
-- **Background Task Indicator**: Real-time progress monitor for RAW imports, thumbnail decoding, AI inferences, batch exports, and CLI agent sessions. Clicking the indicator opens the background task manager.
-
----
-
-## Library Workspace: Three-Column Asset Management
-
-The `Library` has three columns:
-
-<InterfaceMock kind="library" />
-
-### 1. Left Navigation & Collections
-- **Quick Utilities**: Direct links to global `Search`, cloud-powered `Advanced Content Analysis`, and Background Tasks.
-- **Import Actions**:
-  - `Import From Folder`: Recursively scans directories, breaks down file counts by format (RAW, JPEG, TIFF, PNG, OpenEXR), and lets you filter which types to import.
-  - `Import Images`: Launches the native system file dialog for direct file selection.
-- **Virtual Collections**: Organize photos into custom albums. Adding photos to collections creates virtual references without moving or duplicating source files on disk.
-
-### 2. Center Thumbnail Grid
-- **Thumbnail Size**: Use the zoom slider to adjust grid density.
-- **Interactive Culling**: Multi-select support (Shift / Ctrl / Cmd), with quick right-click options for 1–5 star ratings and color labels.
-- **Open in Darkroom**: Double-click any photo to transition directly into the Editor.
-
-### 3. Right Inspector
-A contextual multi-tab panel containing:
-- **Album**: Click values within each field section to filter. Each heading has separate ascending, descending, and grouping buttons. Click an active control again to clear that choice.
-- **Image**: Detailed EXIF exposure parameters, lens metadata, real-time histogram, and AI-generated critiques/captions.
-- **Export**: Batch export queue configuration, preset management, and export triggers.
+| Control | What it does |
+| --- | --- |
+| Sidebar button | Shows or hides the collections sidebar on the left |
+| Library / Editor | Switches the workspace |
+| File | Load Project, Create Project, Save Project |
+| Settings | Opens the Settings dialog |
+| Update icon | Shows when a new version is available; click it to open `Settings > Updates` |
+| Background task island | Expands while a task runs and shows the progress of imports, exports, folder scans, AI Denoise and other tasks. A failed task also stays there so you can look at it |
+| Inspector button | In the Library, collapses or expands the inspector on the right; in the Editor, hides or shows both side panels |
 
 ---
 
-## Editor Workspace
+## Library workspace
 
-Double-click a thumbnail to open the `Editor` workspace:
+The Library has three columns: the collections sidebar on the left, the photos in the middle, and the inspector on the right.
 
-<InterfaceMock kind="editor-tone" />
+<LibrarySidebarMock />
 
-### 1. Center Canvas Viewport
-- **Hardware-Accelerated Display**: Renders the scene-referred color pipeline in real time with responsive pan and zoom (Fit to screen, 1:1 pixel mapping, or custom scale).
-- **On-Canvas Interactive Overlays**: Adjust crops, rotation angles, and mask handles (elliptical controls, inner/outer feathering lines) directly on the image canvas.
-- **Bottom Filmstrip**: Expandable filmstrip preserves the active Library collection or filter, enabling continuous editing without switching back to the Library.
+**The collections sidebar on the left**, from top to bottom:
 
-### 2. Left Tool Rail
-Click an icon to expand its drawer; click again to collapse:
-- **History**: Chronological transaction history of the active version. Click any past step for non-destructive undo and redo.
-- **Versions**: Git-style branching version manager. Fork named versions (e.g. "Warm Golden Hour", "High-Contrast B&W") and selectively transfer adjustments between photos.
-- **Nodes**: Visual DAG graph showing the node grading pipeline, allowing you to add and reorder color grading stages.
-- **Mask Groups (Layers)**: Layer-style overview of color grading nodes and their attached local masks.
-- **LUT Browser**: Visual browser for official and custom 3D LUTs with search and category filtering.
+- **Search**, **Background Tasks**, **Project Maintenance**
+- **All Photos**: every photo in the project, including those in mounted folders
+- The **Collections** section: at the top is **Library** (the root of the project), and below it the collections you made. You can nest them, drag them and rename them in place
+- The **Disk** section: mounted folders, grouped by the disk they're on. A disconnected disk is dimmed and shows "Offline"
+- The **Import** button at the bottom: **Import Images...** or **Import Folder...**
 
-### 3. Right Adjustment Stack
-The right panel contains these adjustments:
+When you fold the sidebar, it becomes a column of icons. Rest the pointer on All Photos or Collections and the sidebar floats out for a moment.
 
-```text
-[ Real-Time Waveform / Histogram ]
-   │
-1. RAW Decode / Input Color    ── Demosaicing, camera white balance, and lens calibration
-2. Geometry                    ── Aspect ratio crop, boundary containment, and rotation
-3. Tone                        ── Exposure, contrast, highlights/shadows, and tone curves
-4. Look                        ── CAT02 creative white balance, saturation, selective color, and color wheels
-5. 3D LUT                      ── Film simulation selection, strength blending, and color space encoding
-6. Display Transform           ── ACES 2.0 / OpenDRT / Film Print
-7. Post Processing             ── Diffusion, clarity, sharpening, and film grain
-```
+**The middle** is the photo grid. Above it, the path is on the left (for example `Library > Iceland 2026 > Picks`) and the zoom slider is on the right. The buttons at its two ends are "Show more photos" and "Show larger photos". The grid has two layouts; switch them in `Settings > Language / Theme > Photo layout`. See [Browse and Cull](../library/browse-and-cull.md).
 
-Camera white balance operates on the camera RGB image after RAW processing is complete.
-
-Contextual tabs such as **Mask** (for fine-tuning mask geometry and inversion) and **Compare** (for A/B evaluation) slide out automatically when their respective tools are invoked.
-
-For the Film Print controls, see [Film Simulation](../editing/film-simulation.md)
+**The inspector on the right** has three pages: **Album** (filter, sort and group by date, camera, lens, label, rating and more), **Image** (EXIF and AI description of the current photo) and **Export** (the export queue).
 
 ---
 
-For a step-by-step editing tutorial, see [Your First Edit](./first-edit.md).
+## Editor workspace
+
+<EditorShellMock />
+
+The Editor has four parts:
+
+1. **The tool rail at the far left**. The first button, "Inspect", controls the Inspect cards on its own. The five buttons below it (History, Versions, Nodes, Mask Groups, LUTs) open one page at a time; click the same button again to close it. "Tasks" at the bottom opens the task dialog.
+2. **The left panel**. From top to bottom: the photo info strip (file name, camera, focal length, aperture, shutter speed, ISO, lens), up to three [Inspect cards](../editing/inspect-and-probe.md), and then the page you opened on the tool rail. The cards and the page scroll together. When both are open and the page is far down, a round "Scroll to Page" button appears.
+3. **The viewport in the middle**. The "Compare" button is at the top left, and the zoom level is at the bottom right (`FIT` or a percentage). Below the viewport are the probe readout row and then the filmstrip.
+4. **The adjustment stack on the right**. At the top is the name of the current node, and below it the page tabs: RAW Decode, Geometry, Tone, Look, LUT, Display Transform, Post Processing, Mask, Compare. "Mask" is available only while you edit a mask, and "Compare" only while a comparison is open. "Tone" opens by default.
+
+### Resize the panels
+
+You can drag the inner edge of both side panels.
+
+- Drag to change the width. The left panel is 320 px by default, 260 px at least; with the LUT page open it's 560 px by default. The stack on the right is 320 px by default, 260 px at least and 460 px at most.
+- Drag 64 px past the minimum width and the panel folds. Drag back in the same drag and it opens again.
+- Double-click the edge to go back to the default width.
+- However you drag, the viewport keeps at least 360 px.
+
+### Viewport controls
+
+| Action | Result |
+| --- | --- |
+| Mouse wheel | Zooms around the pointer |
+| Two-finger scroll on a trackpad | Pans; zooms while you hold Ctrl. A two-finger pinch also zooms |
+| Left or middle button drag | Pans |
+| Double-click | Switches between Fit and the last zoom level |
+| `Home` | Fit to the window |
+| `Ctrl+1` | Actual pixels (100%) |
+
+You can zoom in up to 16 times.
+
+### Editor shortcuts
+
+| Key | What it does |
+| --- | --- |
+| `Ctrl+Z` / `Ctrl+R` | Undo / Redo |
+| `Ctrl+S` | Save the current photo |
+| `1`–`5`, `0` | Set the star rating; `0` clears it |
+| `P`, `Shift+P`, `Alt+P` | Pin a probe point, clear the pins, turn the probe on or off |
+| `W` | White balance eyedropper |
+| `←` / `→` | Previous / next photo in the filmstrip |
+| `Esc` | Close the comparison, or finish editing a mask |
+
+You can change every shortcut in `Settings > Keyboard`.
+
+---
+
+## What to read next
+
+- [Your First Edit](./first-edit.md): take one RAW through import, grading and export
+- [Inspect Cards and Color Probe](../editing/inspect-and-probe.md): details of the cards on the left and the readout row at the bottom

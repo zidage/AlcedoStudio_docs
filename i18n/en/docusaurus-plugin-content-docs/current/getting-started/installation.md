@@ -2,78 +2,82 @@
 sidebar_position: 1
 ---
 
-# Installation & Environment Setup
+import {GpuErrorDialogMock} from '@site/src/components/AppMocks';
 
-This guide covers system requirements, installation procedures, and GPU acceleration setup for Alcedo Studio.
+# Installation
+
+Alcedo Studio 0.3.8 runs on Vulkan 1.3 only. Before you install, check that your graphics driver supports it. This is the most common start problem in this release, and one driver update usually fixes it.
 
 ---
 
-## System & Hardware Requirements
+## System requirements
 
-The following table lists supported operating systems and recommended hardware and acceleration backends:
-
-| Platform | Operating System | Recommended Hardware & Acceleration Backend |
+| Platform | System | GPU |
 | --- | --- | --- |
-| **Windows** | Windows 10 / 11 64-bit (x64) | **NVIDIA GPU** (Compute Capability 6.0+, GTX 10 series or newer / RTX series) with **CUDA** backend;<br/>Other discrete or integrated GPUs can use the **OpenCL 1.2** backend. |
-| **macOS** | macOS 13.3 (Ventura) or newer | **Apple Silicon** (M1 / M2 / M3 / M4 family chips) with native **Metal** unified memory acceleration. |
+| Windows | Windows 10 or 11, x64 | A GPU and driver that support Vulkan 1.3 |
+| macOS | 13.3 or later, Apple Silicon (M1 or newer) | The app ships MoltenVK, which runs Vulkan on Metal |
+| Linux (experimental) | x86_64, glibc 2.35 or later, Wayland or X11 | A Vulkan 1.3 driver; needs the distribution's `libvulkan1` and `libopengl0` |
 
-:::tip Memory and Storage Recommendations
-A minimum of 16 GB RAM is recommended (32 GB or more is advised when editing high-resolution RAW files exceeding 45 MP). Storing your image libraries and cache on an NVMe SSD reduces I/O latency for thumbnail generation and image decoding.
-:::
+You need at least 8 GB of memory. With a large library, 16 GB gives you more room.
 
----
-
-## Download & Installation
-
-Download the official release installer from [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases):
-
-### Windows Installation
-1. Download the Windows installer package (e.g. `AlcedoStudio-Setup-x64.exe`).
-2. Run the installer and complete the setup wizard.
-3. Launch **Alcedo Studio** from the Start Menu or desktop shortcut.
-
-### macOS Installation
-1. Download the `.dmg` disk image for Apple Silicon.
-2. Double-click to mount the image and drag **Alcedo Studio** into your system `/Applications` folder.
-3. Open the application from Launchpad or Finder.
+So far the Linux build has only run on a software Vulkan driver (lavapipe). It hasn't been tested on a real GPU driver yet. If you try it on a Linux GPU, please tell me in [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues), whether it works or not. Linux has no AI features for now, and in-app updates don't cover the AppImage.
 
 ---
 
-## Verifying GPU Hardware Acceleration
+## Download and install
 
-Alcedo Studio’s image processing pipeline executes directly on native GPU shaders and parallel compute kernels. On first launch, check your hardware acceleration settings:
+The installers are on [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases).
 
-1. Open `Settings` from the top toolbar, or click the gear icon on the Welcome dialog.
-2. Select `Acceleration` from the left sidebar categories.
-3. Review the active image processing backend:
-   - **CUDA (Windows)**: Optimized for NVIDIA GPUs using native CUDA kernels for FP32 compute, supporting Neural Engine demosaicing and multi-scale diffusion filtering. Diagnostic logs are presented if driver mismatches or unsupported environments are detected.
-   - **Metal (macOS)**: Uses Apple Silicon unified memory and Metal compute shaders to minimize host-to-device data copies.
-   - **OpenCL (Windows / Generic)**: Implemented against the OpenCL 1.2 standard, supporting AMD Radeon, Intel Arc, and compatible discrete or integrated GPUs for baseline hardware portability.
-4. **Applying Changes**: If you switch the GPU backend, save and **restart the application** so the compute contexts and shader libraries can reinitialize.
+**Windows**: run the installer and follow the wizard.
 
----
+**macOS**: open the `.dmg` and drag Alcedo Studio into Applications.
 
-## Understanding the `.alcd` Project File
+**Linux**:
 
-Alcedo Studio organizes your workspace around `.alcd` single-file project catalogs:
+```sh
+chmod +x AlcedoStudio-0.3.8-Linux-x86_64.AppImage
+./AlcedoStudio-0.3.8-Linux-x86_64.AppImage
+```
 
-- **Reference-Based Architecture**: Project files store disk path references, cached EXIF metadata, grading nodes, masks, and Git-style commit histories. **Source files are never copied or bundled into the project.**
-- **Preserve Source Directories**: Always keep original RAW and raster files in their original storage paths. Moving or renaming source folders on disk will trigger missing file alerts.
-- **Backup & Collaboration**: Backing up your work only requires preserving the `.alcd` catalog file along with your original photo folders.
+`alcedo-cli` installs with the main program: on Windows it sits next to the main program, on macOS it's inside the app bundle. See [alcedo-cli](../automation/cli.md) for how to use it.
 
 ---
 
-## Optional Packages & Utilities
+## First start
 
-After installing the application, configure additional optional modules based on your workflow needs:
+On the first start, Alcedo Studio runs a Vulkan start check on your GPU, so you wait a few seconds longer than usual. It runs the check again after you update the graphics driver or Alcedo Studio. When the check passes, `Settings > Acceleration` lists the backend (Vulkan), the device name, the driver version and the result of the start check. This page is for viewing only; it has no options to switch.
 
-1. **Official 3D LUT Film Packages**  
-   To maintain a compact installer, official film simulation LUTs are distributed on demand. Navigate to `Settings → LUTs` to download and verify official packages. See [LUT Library & Film Simulation](../editing/lut-library.md).
-2. **Local AI Vision Models**  
-   To enable offline image tagging and natural language semantic search, download lightweight vision models under `Settings → Local Content Recognition`. See [Local Model Management](../ai/model-management.md).
-3. **Command-Line Interface (`alcedo-cli`)**  
-   Installed alongside the main executable on Windows (or inside the macOS app bundle). Use it for headless batch scripts or companion automation. See [Agents & CLI Guide](../automation/cli.md).
+If the check fails, or the GPU hits an error it can't recover from while running (device lost, out of GPU memory and so on), you see the dialog below. Errors that can be retried get an extra **Retry** button. Otherwise you can only **Quit**.
+
+<GpuErrorDialogMock />
+
+- **Show Details** expands the exact error, for example that the device doesn't support Vulkan 1.3.
+- The **Log file** row gives the full path of the log. You can select and copy it.
+- **Copy Details** copies the error to the clipboard. When you report a problem, attach it together with the files in the log folder. You can also open the log folder from `Settings > About > Open Log Folder`.
+- **Previous Release** opens the download page of the [0.3.8 preview](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview). It's the last release with the CUDA, OpenCL and Metal backends. If your GPU has no Vulkan 1.3 driver at all, you can use it for now.
+
+When Vulkan fails to start, the program stops at this dialog. It doesn't switch to another backend and carry on. If you need the old backends, install the 0.3.8 preview again.
 
 ---
 
-With your environment ready, proceed to the [Interface Overview](./interface-overview.md) to explore the workspace layout.
+## The `.alcd` project file
+
+A project is one `.alcd` file. It holds a DuckDB database: the paths of the photos, EXIF, ratings, labels, and the full edit history and versions of every photo. Source photos aren't copied into it, and they aren't changed.
+
+So a backup needs two things: the `.alcd` file and the folders your photos are in.
+
+What happens when photos move depends on how you added them to the project:
+
+- Photos you add with **Import** are recorded by absolute path. If you move the source file, the project shows it as missing.
+- Folders you add with **Mount** follow the disk. If you rename or move a photo inside a mounted folder, its edits stay.
+
+For how the two differ, see [Import, Mount and Organize](../library/import-and-organize.md).
+
+---
+
+## Downloads after installing
+
+- **Official LUT Packages**: `Settings > LUTs and Color Management`. See [LUT Library](../editing/lut-library.md).
+- **AI models** (AI Mask, AI Denoise, CLIP search): `Settings > AI Models`. Each model has its own license; read the note on its card before you download. See [AI Models](../ai/model-management.md).
+
+Next: [Interface Overview](./interface-overview.md).

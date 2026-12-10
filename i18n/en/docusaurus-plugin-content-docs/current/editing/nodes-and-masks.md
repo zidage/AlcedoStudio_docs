@@ -2,95 +2,104 @@
 sidebar_position: 2
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+import {AiMaskMock, MaskRangeMock} from '@site/src/components/AppMocks';
 import {MaskGroupsDemo} from '@site/src/components/SourceMocks';
 
-# Grading Nodes, Layers & Local Masks
+# Nodes, Masks and AI Masks
 
-Alcedo Studio uses a **node-based color pipeline** and **mask groups**. You can use multiple grading nodes and limit each node's adjustments with masks.
+The edit of each photo is a chain of nodes. **Develop** turns the RAW into a scene image, any number of **Color Grade** nodes can follow, and **Display Transform** at the end makes the image you see. Each Color Grade has its own Tone, Look, LUT and masks. So "darken the sky" and "brighten the face" can each go in their own node without getting in each other's way, and later you can turn one of them off to see what it does.
 
 ---
 
-## Node Processing Order
-
-Grading nodes form a sequential processing chain, for example:
+## Nodes
 
 ```text
-[ Input Decoding (RAW/Raster) ] 
-       │ Scene-Referred Linear Color Stream (ACEScg)
-       ▼
-[ Develop Base Node ] ────────────── (Establishes global exposure and base dynamic range)
-       │
-[ Color Grade 1: Subject Pop ] ──── (Radial Mask: Focuses on facial tones, lifts exposure, refines specular contrast)
-       │
-[ Color Grade 2: Sky Burn ] ─────── (Linear Gradient Mask: Compresses overexposed sky clouds, infuses rich deep blue)
-       │
-[ Color Grade 3: Global Film Grade ] (Applies 3D LUT film simulation and Lift/Gamma/Gain/Offset split toning across the composite)
-       │
-[ Display Transform ] ────────────── (Maps scene linear values into target display gamut via ACES 2.0 / OpenDRT)
-       │
-[ Post Processing ] ──────────────── (Applies screen-space diffusion glow, organic film grain, and halation)
+Develop ─▶ Color Grade: Sky (gradient mask) ─▶ Color Grade: Subject (AI mask) ─▶ Display Transform
 ```
 
-Each **Color Grade node** has its own `Tone`, `Look`, `LUT`, and `Mask` settings.
+Open **Nodes** on the tool rail:
+
+| Action | Key |
+| --- | --- |
+| Add Color Grade | `Ctrl` + `+` |
+| Rename | `F2` |
+| Delete the selected node | `Delete` |
+| Connect | `C`, then `Enter` to finish |
+| Previous / next node | `↑` / `↓` |
+| Select Develop / Display Transform | `Home` / `End` |
+| Fit to canvas | `Ctrl+0` |
+
+The name of the selected node shows at the top of the stack on the right. Adjustments on the Tone, Look and LUT pages go into that node.
 
 ---
 
-## Dual Perspectives: Nodes Graph & Mask Groups
+## Mask Groups (layers)
 
-The left tool rail provides two views:
-
-<InterfaceMock kind="nodes" />
-
-### 1. Nodes Topology Graph
-- **Add Color Grade**: Click `Add Color Grade` to insert a new grading stage into the chain.
-- **Custom Naming**: Name nodes by intent (e.g., "Base Balance", "Subject Key Light", "Cool Ambience").
-- **Target Selection**: Clicking a node in the canvas highlights it; the right adjustment stack updates its title to confirm that all sliders modify that specific node.
-
-### 2. Layers & Mask Groups View
-Open Mask Groups on the left tool rail. Each group corresponds to a Color Grade node. Its header has a disclosure arrow, a coverage preview when it has masks, its name, a deletion lock, and a delete action. Expanded groups list their masks; a mask row shows its name, opacity summary, Invert, and Delete.
+**Mask Groups** on the tool rail is another view of the same chain of nodes. Each Color Grade is one layer, with its masks listed under it. Much of the time it's more direct than the node graph.
 
 <MaskGroupsDemo />
 
-Select a group to edit that node’s Tone, Look, and LUT controls. Select a mask to edit Enabled, Invert, and Opacity in the mask context panel. The opacity summary in the list is not a layer opacity slider.
+- Each layer heading has an eye button. A hidden layer takes no part in the render, so you can quickly compare the image with and without it.
+- The lock only prevents deletion. It doesn't stop you from changing parameters.
+- Drag a layer heading, or press `Ctrl+↑` / `Ctrl+↓`, to change the order.
+- How masks combine: a layer with no masks applies to the whole image. A layer whose masks are all turned off applies nowhere. Several enabled masks combine by the per-pixel maximum, after invert and opacity. You can try this in the example above.
 
-The example keeps three layers, with one radial mask on the middle layer. Change exposure, inversion, and opacity; the explanation beside or below the controls follows the current combination. A mask affects only its own node. Empty mask lists apply globally; a nonempty list with no enabled mask produces no coverage. Multiple enabled masks combine by the per-pixel maximum after inversion and opacity.
-
-Drag group headers to reorder them, or use Ctrl+Up / Ctrl+Down. The lock prevents deletion; it does not prevent adjustment edits.
-
-:::tip Base Node Protection Mechanism
-The root grading node holds the global baseline for the entire image. Under `Settings → Default Behavior`, the recommended option is "Create a new layer, then draw". When you begin drawing a mask, the application automatically provisions an isolated local grading layer, preventing your base exposure from being accidentally restricted inside a local circle.
-:::
+The default adjustment node holds Alcedo's default adjustments, so it is locked. Drawing a mask on it also limits those default adjustments to the masked area, which is usually not what you want. `Settings > Default Behavior > Masks > Adding a Mask on a locked node` decides what happens then: "Ask every time", "Create a new layer, then draw" or "Draw on the current node".
 
 ---
 
-## Local Masking Tools & Interactive Canvas Handles
+## Three kinds of mask
 
-When you attach a mask to a grading node, the contextual **Mask** inspector slides out automatically while interactive geometric handles appear across the canvas.
+- **Gradient**: drag out a gradient line, then adjust the transition width and angle. Suits skies and the ground.
+- **Radial**: an elliptical area, with inner and outer feather rings and a rotation handle. Suits faces, subjects and vignettes.
+- **AI**: a model selects the subject, the background, the sky, people, or the object you click, box or draw over.
 
-### 1. Radial Mask
-Use a radial mask to adjust an elliptical area of the image:
+While you edit a gradient or radial mask, clicking add for the same kind again starts drawing the next one. You don't need to leave the first one.
 
-<InterfaceMock kind="mask-controls" />
-
-1. **Draw the Mask**: With a grading node active, add a radial mask and drag across your subject to create an ellipse.
-2. **Interactive Canvas Handles**:
-   - **Center Anchor**: Drag to reposition (arrow keys provide pixel-level nudge; hold `Shift` for larger steps).
-   - **Dual Feather Rings**: The inner ring marks the 100% influence area; the outer ring marks the edge of the falloff. Adjust the gap between them to change the transition width.
-   - **Rotation Handle**: Tilt the major and minor axes to align with jawlines or diagonal light rays.
-3. **Inversion & Opacity**:
-   - Check `Invert` to reverse the mask's affected area.
-   - `Opacity`: Adjusts overall mask influence between 0% and 100%.
-
-### 2. Linear Gradient Mask: Balancing Sky and Earth
-A linear gradient mask can be used to adjust the sky and foreground separately, for example:
-
-1. **Draw the Gradient**: Add a linear gradient mask and drag from the upper edge of the frame downward toward the horizon.
-2. **Transition Shaping**:
-   - Rotate the gradient axis to match sloping mountain ridges or ocean horizons.
-   - Adjust **Transition Width** to control the extent of the mask's gradient.
-3. **Adjust the Node**: Change `Exposure`, `Highlights`, and white balance in the node, then check the mask's coverage in the image.
+Each mask has **Enabled**, **Invert** and **Opacity**. **Show selection** in the mask panel is on by default and shows the area the mask really covers as a red overlay.
 
 ---
 
-For the adjustment controls within a node, see [Tone, Curves & Color Grading](./tone-and-color.md).
+## AI masks
+
+AI masks need the AI Mask model group, which you download in `Settings > AI Models`.
+
+<AiMaskMock />
+
+1. Add an AI mask on a layer. The panel title is **New AI Mask**.
+2. Click **Select Subject**, **Select Background**, **Select Sky** or **Select People**. Selecting people lists "Person 1", "Person 2" and so on, and you can add or remove each person on their own.
+3. Use **Point**, **Box** or **Path** to add to the selection or correct it, together with **Add to the Mask** / **Subtract from the Mask**. With Point you can also choose a small, medium or large region.
+4. Set **Feather** (0 to 50 pixels) and **Expand** (−50 to +50 pixels).
+5. Click **Confirm**.
+
+Until you click Confirm, Undo and Redo in the panel cover only the steps of the AI mask. After you confirm, the whole mask is saved as one history entry. The mask is stored in the project file. Later renders and exports use the stored result directly and don't run the model again.
+
+**Copy Adjustments** skips AI masks and lists the skipped ones in the dialog. To use the same AI mask on another photo, make the selection again on that photo.
+
+The license of the training data of the sky model is unclear. Read the notes on the model card before commercial use.
+
+---
+
+## Luminance and hue ranges
+
+You can narrow any mask further by luminance or hue. For example, a gradient mask covers the whole sky, but you only want to adjust the bright clouds in it: add a luminance range.
+
+<MaskRangeMock />
+
+Expand **Luminance/Hue Range** in the mask panel:
+
+| Control | Range | Default |
+| --- | --- | --- |
+| Luminance Range | 0 to 100, two handles | |
+| Luminance softness | 0.5 to 50 | 5 |
+| Hue Range | 0° to 360°, can wrap past 0° | |
+| Hue softness | 0.5° to 90° | 12° |
+| Saturation Threshold | 1.5 to 20 | 3 |
+
+The saturation threshold is measured as OkLCh chroma. Pixels paler than the threshold aren't selected by the hue range. That way grey walls and white clouds don't get pulled in because of a slight color cast.
+
+You can drag the handles of the range bar, hold `Shift` while you drag for fine control, or move them with the arrow keys and the mouse wheel. You can add a range while you create a new AI mask. You can also change the range of a saved AI mask by selecting it, without loading the model.
+
+---
+
+For what you can adjust inside a mask, see [Tone, Curves and Color](./tone-and-color.md).

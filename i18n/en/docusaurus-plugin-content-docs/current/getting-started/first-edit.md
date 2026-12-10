@@ -2,107 +2,72 @@
 sidebar_position: 3
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+# Your First Edit
 
-# Your First Edit: A Complete Walkthrough
-
-This tutorial covers creating a project, importing and editing photos, comparing versions, and exporting.
+This page takes one RAW photo through the whole process: create a project, import, adjust, compare, export. Pick a photo you know well, ideally one where you know how it "should" look. That way you can judge the change at every step.
 
 ---
 
-## Step 1: Create a Working Project
+## 1. Create a project
 
-<InterfaceMock kind="new-project" />
+1. Start Alcedo Studio and click **New Project…** on the welcome screen.
+2. Enter a project name, choose a folder and click **Create Project**.
 
-1. Launch Alcedo Studio and click `New Project…` on the Welcome screen.
-2. Enter a **Project Name** (e.g. `2026_Landscape_Project`) and pick a local folder as your **Storage Location**.
-3. Click `Create Project`. The application initializes an `.alcd` single-file DuckDB database and opens the Library workspace.
+Alcedo Studio creates an `.alcd` file in that folder and opens the Library. The project records only the paths of the photos and your edits. The source files stay on disk as they are.
 
-:::note Non-Destructive Storage Mechanics
-The `.alcd` project file references your original photos by disk path and tracks all commits and versions internally. **Your source files remain completely untouched and read-only.** Keep your original photo folders in place throughout the project lifecycle.
-:::
+## 2. Import a photo
 
----
+Click **Import** at the bottom of the sidebar, choose **Import Images...** and pick a RAW. You can also drag files from File Explorer or Finder straight onto the Library grid.
 
-## Step 2: Import a Photograph
+The import runs in the background, and the task island on the toolbar shows the progress. When the thumbnail appears, double-click it to open the Editor.
 
-1. In the left sidebar of the Library, click `Import Images` (or click `Import From Folder` to scan an entire directory).
-2. In the system file dialog, select a RAW photo (supporting Sony `.ARW`, Canon `.CR2/.CR3`, Nikon `.NEF`, Fujifilm `.RAF`, DNG, etc., as well as raster formats like JPEG, PNG, TIFF, and OpenEXR).
-3. The import task executes asynchronously in the background while the top status indicator monitors progress. In moments, the thumbnail appears in the center grid.
-4. *(Optional)* If the local AI prompt appears, choose whether to generate semantic content labels; skipping label generation does not affect image grading.
+If you want to add a whole folder to the project, read [Import, Mount and Organize](../library/import-and-organize.md). Import and mount are two different relationships, and it's worth a minute to learn the difference before you choose.
 
----
+## 3. Check the RAW decode
 
-## Step 3: Input Decoding & Composition Geometry
+Switch the stack on the right to **RAW Decode**:
 
-Double-click the imported thumbnail to enter the **Editor** darkroom viewport.
+- **White Balance**: "As Shot" by default. If the photo has a color cast, click the eyedropper next to the title (or press `W`), then click a spot in the photo that should be neutral grey. The mode changes to "Custom" and sets temperature and tint in one go.
+- **Lens Calibration**: turn on **Enable Lens Calibration**. "Auto-detect lens" finds a profile from the lens name and focal length in the EXIF.
+- **Method**: leave it on **Auto**. Bayer sensors use LMMSE, and Fujifilm X-Trans uses Neural.
+- **AI Denoise**: turn it on for high-ISO photos or photos where you'll lift the shadows a lot. The first time, download the model in `Settings > AI Models`. See [RAW Decode and AI Denoise](../editing/raw-and-geometry.md).
 
-1. **RAW Decoding & Lens Calibration**:
-   - In the right adjustments stack, expand `RAW Decode`.
-   - Verify the initial camera white balance (`As Shot`), and make subtle adjustments to temperature or tint as needed.
-   - Use Method to choose Default, Legacy, or Neural Engine. Legacy uses RCD for Bayer and traditional interpolation for X-Trans; at full resolution, Default selects Legacy for Bayer and Neural Engine for X-Trans.
-   - Expand `Lens Calibration` and check `Enable Lens Calibration`. The application matches a camera and lens profile to correct distortion and vignetting.
-2. **Crop & Geometry**:
-   - Expand the `Geometry` panel.
-   - Choose an aspect ratio (e.g. 16:9, 4:5, 1:1, or maintain original proportions).
-   - Drag the crop handles on the canvas and use the rotation slider to level your horizon. Alcedo Studio’s geometry engine automatically constrains the crop within the genuine image boundaries to prevent black borders.
+## 4. Adjust the tone
 
----
+Switch to **Tone**. RAW photos imported since 0.3.6 already carry the "Cl. Digit" tone curve, so the image looks fairly bright straight away. From there:
 
-## Step 4: Shape Tone and Color
+1. Set the overall brightness with **Exposure** first. The slider goes from −5 to +5 EV; typing a value reaches ±10 EV.
+2. Pull **Highlights** negative to bring the sky back, and push **Shadows** positive to lift the dark areas. Highlights go down to −150 and Shadows up to +150, for high-contrast scenes.
+3. **Whites / Blacks** act only on the neutral-grey side, up to 3 stops, and set the two ends of the image.
+4. For more specific contrast, add points on the **Tone Curve**. Right-click a point to delete it.
 
-Alcedo Studio’s grading pipeline operates in a scene-referred linear color space. The following steps adjust tone and color:
+Double-click any slider to return it to its default. You can also click the value and type a number.
 
-<InterfaceMock kind="tone" />
+## 5. Adjust the color
 
-1. **Refine Base Tone**:
-   - **Exposure**: Establish overall scene brightness.
-   - **Highlights & Shadows**: Use bilateral tone mapping to tame blown sky highlights while lifting rich shadow details.
-   - **Whites & Blacks**: Fine-tune the clipping endpoints to establish deep black levels and clean highlight headroom.
-   - **Tone Curve**: Add points to an S-curve to sculpt midtone contrast. Double-clicking any slider or curve point immediately resets it to default.
-2. **Inject Creative Look**:
-   - Open the `Look` panel.
-   - Adjust **Look White Balance**: This control uses CAT02 chromatic adaptation to adjust temperature and tint.
-   - Adjust **Vibrance** and **Saturation**.
-   - Expand **Color Wheels** to introduce color separation across shadows (Lift), midtones (Gamma), and highlights (Gain).
-3. **Apply a 3D LUT (Optional)**:
-   - For analog film character, open the `LUT` panel and select a film simulation.
-   - Adjust **Strength** to suit the photo.
-4. **Use Film Print (optional, v0.3.5)**:
-   - Under `Display Transform → Method`, select `Film Print` and choose a film. For a negative, also choose a print material
-   - See [Film Simulation](../editing/film-simulation.md) for details
+Switch to **Look**:
 
----
+- **White Balance** (this group is in the grading node and uses CAT02) suits creative warm or cool shifts, such as making dusk bluer.
+- **Saturation** and **Vibrance**. Newly imported photos start with Saturation at +15 to go with ALDRT.
+- **Selective Color** has eight bands: Red, Orange, Yellow, Green, Aqua, Blue, Purple, Magenta. For skin tones, Orange is usually enough.
+- **Color wheels**: Shadows (Lift), Midtones (Gamma), Highlights (Gain), Offset.
 
-## Step 5: Branch a Version & Run A/B Comparison
+Watch the histogram card on the left as you adjust. Move the pointer over the photo and the row above the filmstrip shows the RGB values of that point. Press `P` to pin the point; after that you can see how its values change with every adjustment. See [Inspect Cards and Color Probe](../editing/inspect-and-probe.md).
 
-You can create and compare versions of the same photo:
+## 6. Make a comparison
 
-<InterfaceMock kind="versions" />
+Click **Compare** at the top left of the viewport. A is "Unadjusted", B is "Current working state", and a divider you can drag sits between them. You can still zoom and pan while comparing; press `Ctrl+1` for actual pixels. Press `Esc` or click **Close** to return to editing.
 
-1. Expand the `Versions` panel from the left tool rail.
-2. Click `Branch from current commit` and give your version a name (e.g. "Warm Golden Hour").
-3. Now freely experiment with a contrasting style (such as "Moody Monochrome" or "Punchy Daylight").
-4. Click `Compare` in the canvas toolbar to initiate an A/B visual comparison:
-   - Select **Divider** mode to drag a split line across the image, comparing your current grade against the unadjusted base or another named version branch.
-   - When satisfied, click `Close` to return to standard editing.
+To keep two treatments side by side, open **Versions** on the tool rail, click **Branch from current commit**, and try another style in the new version. You can compare versions too. See [History, Versions and Presets](./edit-history-and-versions.md).
 
----
+## 7. Rate it
 
-## Step 6: Export
+Press `1` to `5` to rate the current photo, and `0` to clear the rating. You can also click the stars on the filmstrip title bar.
 
-Deliver your finished photograph through the unified export queue:
+## 8. Export
 
-<InterfaceMock kind="export-presets" />
+1. Right-click the photo in the filmstrip or the Library and choose **Add to > Export Queue**. Or click **Add to Export Queue** at the bottom of the Library inspector; it switches straight to the **Export** page.
+2. Choose one under **Preset**, such as "Web" or "16-bit TIFF".
+3. Choose a folder under **Destination** and click **Export N Files**.
 
-1. Click `Library` in the top toolbar to return to the catalog, with your edited photo selected.
-2. Click `Add to Queue` in the right inspector, then switch to the `Export` tab.
-3. **Select an Export Preset**:
-   - Social media and web: Choose `Web` or `Social Media`. The presets use different dimensions; see [Export Presets](../export/workflow.md) for details.
-   - Printing or archiving: Choose `Maximum Quality JPEG` or `16-bit TIFF`.
-4. **Choose Destination**: Select your output folder under Destination.
-5. **Start Rendering**: Click `Export`. The GPU rendering pipeline processes images in the background. Check progress via the task indicator light, and find your finished image in the destination folder upon completion.
-
----
-
-For versions and adjustment transfer, see [Edit History, Versions & Transferring Adjustments](./edit-history-and-versions.md).
+The export runs in the background, so you can go on to the next photo. See [Export](../export/workflow.md) for details.

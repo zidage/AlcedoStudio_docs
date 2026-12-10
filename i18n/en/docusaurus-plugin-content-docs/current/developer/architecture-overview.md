@@ -27,18 +27,17 @@ The software architecture is decoupled into four distinct tiers:
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │ Native Compute & Shader Invocations
 ┌───────────────────────────────────▼────────────────────────────────────┐
-│                    Cross-Platform GPU Acceleration (GPU Pipeline)      │
-│  ├─ Windows: Native NVIDIA CUDA Kernels (FP32 parallel compute)        │
-│  ├─ macOS: Apple Silicon Metal Unified Memory Compute Shaders          │
-│  └─ Generic: OpenCL 1.2 standard compute pipeline                     │
+│                    GPU Pipeline (Vulkan 1.3, Slang compute shaders)    │
+│  ├─ Windows / Linux: system Vulkan driver                              │
+│  └─ macOS: bundled MoltenVK, Vulkan runs on Metal                      │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │ Low-Level Engines & Infrastructure
 ┌───────────────────────────────────▼────────────────────────────────────┐
 │                       Third-Party Engines & Infrastructure             │
-│  ├─ LibRaw (CFA extraction and raw sensor decoding)                    │
+│  ├─ LibRaw (RAW sensor decoding; demosaic runs on the GPU)             │
 │  ├─ DuckDB (Embedded relational metadata storage)                      │
 │  ├─ Lensfun (Optical database for lens and camera distortion profiles) │
-│  └─ ONNX Runtime (On-device vision model inference engine)             │
+│  └─ ONNX Runtime / DirectML / Core ML (AI Mask, AI Denoise, CLIP)      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -47,7 +46,7 @@ The software architecture is decoupled into four distinct tiers:
 ## Core Subsystem Responsibilities
 
 ### 1. UI Shell & Workspace Routing
-- `main.cpp` initializes hardware acceleration contexts, registers QML types and singletons, and loads the main window via `engine.loadFromModule("Alcedo.Main", "Main")`.
+- `main.cpp` runs the Vulkan start check before it opens the window, then mounts DuckDB storage, registers QML types and singletons, and loads the main window via `engine.loadFromModule("Alcedo.Main", "Main")`.
 - `WorkspaceHost` coordinates transitions between `LibraryWorkspace` and `EditorWorkspace` and serializes pending transaction commits when leaving the editor.
 
 ### 2. Sleeve Asset Management System (DuckDB Backend)
@@ -60,9 +59,9 @@ The software architecture is decoupled into four distinct tiers:
 - Employs a transactional dual-write mechanism: slider adjustments append to an in-memory recovery log to maintain responsive interaction, before being asynchronously materialized into DuckDB at defined checkpoints, protecting against data loss during abnormal terminations.
 
 ### 4. GPU Scene-Referred Pipeline & RHI
-- After decoding, image data is elevated into 16-bit float / 32-bit float high dynamic range scene-referred linear space (ACEScg).
+- After decoding, image data enters scene-linear space; grading nodes compute in ACEScc.
 - Using Qt Quick RHI (Rendering Hardware Interface), compute pipelines submit rendered floating-point textures directly to the scene graph viewport compositor, avoiding redundant host memory readbacks and maintaining responsive interaction.
-- The display rendering transform (ACES 2.0 / OpenDRT) operates at the tail of the pipeline to map colors into the target display space.
+- The display rendering transform (ALDRT, ACES 2.0 or Film Print) operates at the tail of the pipeline to map colors into the target display space. For details of the GPU backend, see [GPU Backend](./gpu-backend.md).
 
 ---
 

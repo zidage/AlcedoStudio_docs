@@ -2,88 +2,107 @@
 sidebar_position: 1
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
-import {LibraryInspectorDemo} from '@site/src/components/SourceMocks';
+import {ImportFolderMock, LibrarySidebarMock, ProjectMaintenanceMock} from '@site/src/components/AppMocks';
 
-# Library: Import, Collections, Ratings & Multi-Dimensional Culling
+# Import, Mount and Organize
 
-Alcedo Studio’s Library uses an embedded **DuckDB database (the Sleeve engine)** to store photo references, metadata, and edit information.
+There are two ways to bring a folder into a project: **import** and **mount**. In both cases the photos stay where they are. The difference is who decides the structure. After an import, you organize the collections. After a mount, the collections follow the folders on disk.
 
----
-
-## Importing Photos: Fine-Grained Controls & Recursive Scanning
-
-Alcedo Studio provides two flexible import pathways to accommodate diverse shooting workflows:
-
-```text
-[ Disk Source Files ] ──┬──▶ [ Import Images (Direct selection) ] ─────────┐
-                        └──▶ [ Import From Folder (Recursive + Filtering) ] ┴─▶ [ DuckDB Metadata Catalog & Thumbnail Cache ]
-```
-
-:::important Source Files and Memory Cards
-When you import photos, Alcedo Studio records the **absolute path** of each source file in the `.alcd` project. It does not copy, move, or modify the photos.
-
-Before importing, copy photos from the memory card to your computer or another storage device where you plan to keep them. If you import directly from a memory card, reading the source files may be limited by the I/O performance of the card and reader. If you remove the card or its mount path changes, the project cannot find the source files at their original paths.
-:::
-
-### 1. Import Images
-Click `Import Images` in the left panel to launch the system file dialog. Ideal for bringing in single photographs or a small preselected batch.
-
-### 2. Import From Folder
-Importing from a folder scans the selected folder and its subfolders:
-1. Select the root directory. The engine scans the folder and all nested subdirectories.
-2. An import confirmation dialog aggregates files by their genuine format:
-   - **RAW**: Camera raw files (Sony `.ARW`, Canon `.CR2/.CR3`, Nikon `.NEF` including HE/HE*, Fujifilm `.RAF`, Leica / generic `.DNG`, etc.).
-   - **Raster Images**: JPEG, TIFF (8/16/32-bit), PNG, and OpenEXR.
-   - **Other Files**: Non-image assets are counted for visibility and automatically excluded.
-3. **Format Filtering**: Check the formats you want to import. If the folder contains both RAW and JPEG files, you can select only RAW.
-4. Click `Import … File(s)`. The engine concurrently extracts EXIF metadata and registers records into DuckDB. A circular progress ring monitors progress and supports smooth cancellation.
+If your photos are already sorted on disk by year or event, and you'll keep sorting them in File Explorer or Finder, mount. If you like to bring photos in first and then group and cull them in the app, import.
 
 ---
 
-## Virtual Collections: Non-Destructive Asset Organization
+## Import or mount
 
-Use the `Collections` panel in the left sidebar to group photographs by assignment, subject, or client:
+Click **Import > Import Folder...** at the bottom of the sidebar. After you choose a folder, this dialog opens:
 
-- **Create & Manage**: Click `+` to add a new collection (e.g., "2026 Iceland Expedition", "Studio Portrait Portfolio").
-- **Organize**: Select one or multiple thumbnails in the center grid and drag them onto a collection, or right-click and choose `Add to Collection`.
-- **Safe Deletion Logic**:
-  - **Remove from Collection**: Only detaches the virtual reference from that specific collection; the photo remains fully indexed in the catalog.
-  - **Remove from Project**: Completely removes the photo’s edit history and index from the `.alcd` database, but **leaves the original file on disk completely intact**.
+<ImportFolderMock />
 
----
+| | Import into Collection | Mount Folder |
+| --- | --- | --- |
+| Where the photos go | The collection you pick in the tree | The **Disk** section, grouped by disk |
+| Arrange freely | Yes: move and group them as you like later | No: the collections are the folders on disk |
+| Sync folder structure | Read once, at the time of import | Always follows the disk: new files, renames, moves and deletions sync |
+| File types | You can pick by type tags such as RAW / JPEG / TIFF | Every supported image in the mounted folder |
 
-## Star Ratings & Culling
+If you check **Remember my choice**, the next **Import Folder...** skips this dialog and does what you chose last time. To get the dialog back, go to `Settings > Default Behavior > Import` and check **Ask every time**.
 
-Use keyboard shortcuts or batch operations to rate photos:
+Other ways in:
 
-- **Keyboard Culling**: With photos selected, press number keys `1` through `5` to assign star ratings; press `0` to clear ratings.
-- **Batch Rating**: Hold `Shift` for range selection or press `Ctrl+A` (`Cmd+A` on macOS) to select all images in the active view and assign ratings in bulk.
-- **Background Persistence**: All rating updates are committed asynchronously to the database without requiring manual project saves.
+- **Import Images...** imports the single files you select into the collection that is selected now.
+- Dragging files or folders from File Explorer or Finder onto the grid or onto a collection also imports them. Dragging a folder always opens the dialog above.
+- The **+** next to the **Disk** heading always mounts.
+- When you insert a memory card or an external drive, a card appears at the top of the **Disk** section. It shows the disk name, the drive letter and whether there is a `DCIM` folder. Click **Import...** or **Mount...** to start from there.
 
----
+### Duplicate files
 
-## Album Inspector: Filter, Sort & Group
+An import skips files that are already in the collection. The summary at the end of the import gives the count, for example "120 imported, 8 duplicates skipped". If you really want to import the same file twice, turn off **Skip duplicate imports** in `Settings > Default Behavior > Import`.
 
-The Album inspector on the right starts with Library Overview and Total Photos. Below it, separate sections cover capture date, import time, edit time, camera, labels, custom labels, rating, and lens. The example shows four sections:
-
-<LibraryInspectorDemo />
-
-### 1. Filter
-Click a value inside a section: a calendar date, camera chip, star, label, or lens. Clicking the selected value again clears that field’s filter. Different fields can be combined. Rating selects the chosen star value. Custom labels have their own settings action.
-
-### 2. Sort
-The field heading has separate ascending and descending buttons. Click the upward arrow for ascending order, or the downward arrow for descending order. Click the active arrow again to clear sorting. Time fields sort by their full timestamps.
-
-### 3. Group
-The group icon sits beside the two sort arrows in the same heading. Click it to group the grid by that field; click again to stop grouping. Grouping and sorting are independent. By Edit Time groups edited photos by the day of their latest edit, with unedited photos in a separate group. Date groups can be expanded and collapsed in the grid.
+If a file you import is already inside a mounted folder, it isn't imported a second time. That mount manages it, and a message tells you how many such files there are.
 
 ---
 
-## Capture Time & Hardware Timezone Handling
+## Sidebar
 
-Alcedo Studio reads the capture time recorded in EXIF without shifting it when the computer's time zone changes. Times from different cameras still depend on each camera's clock settings.
+<LibrarySidebarMock />
+
+In the **Collections** section, **Library** is the root of the project, with your collections under it. Collections can be nested, dragged, and created and renamed in place. Each row shows how many photos it holds. Deleting a collection deletes only that group; the photos stay in the project.
+
+In the **Disk** section, each disk has a row, the mounted folders sit under it, and subfolders expand under the mount root. When you open a folder in the library, its subfolders show as cards above the photos. Click a card to go in.
+
+Right-click a mount root to get this menu:
+
+| Menu item | What it does |
+| --- | --- |
+| Synchronize | Scans this folder now |
+| Locate Folder... | Tells Alcedo Studio the new location of a folder that moved. Available only while the mount is offline |
+| Show in File Manager | Opens this folder |
+| Remove Missing Photos | Removes the photos that are no longer on disk from the project, together with their edits. It asks you to confirm the count first |
+| Unmount | The photos become normal imported photos. Edits, ratings and labels stay |
+
+### How a mounted folder follows the disk
+
+Alcedo Studio scans mounted folders when you open the project, when the window comes back to the front, after files in the folder change, and when you click Synchronize.
+
+| What happens on disk | Result in the project |
+| --- | --- |
+| New file | New photo |
+| Renamed or moved inside the mounted folder | Still the same photo, with all its edits |
+| Folder renamed | The collection is renamed with it; the photos keep their edits |
+| Copied inside the mounted folder | One more photo |
+| File rewritten in place | Same photo, with a new thumbnail |
+| File deleted | The photo is marked missing; edits stay |
+| File comes back | The photo is back to normal |
+
+A missing photo shows in the grid as a crossed-out photo icon. You can still change its rating, labels and Delete mark. Right-click it and choose **Locate Photo...** to point it to a new file.
+
+When you unplug an external drive, that disk and its mounts are dimmed and show "Offline". The photos are all still there. Plug it back in, even under a different drive letter, and Alcedo Studio finds it again by the identity of the disk.
+
+Mounted collections follow a few rules. You can't create, rename, delete or drag them; they follow the folders. You can't drag files into them; copy the files into that folder instead. You can use **Add to** to link mounted photos into normal collections as well.
 
 ---
 
-Double-click a photo to open the editor. For input and framing settings, see [Input Decoding & Geometry](../editing/raw-and-geometry.md).
+## Project maintenance
+
+A project used for a long time collects duplicate entries, photos whose source files are gone, and files that another program changed after the import. **Project Maintenance** at the top of the sidebar finds them. You decide which to remove.
+
+<ProjectMaintenanceMock />
+
+1. Click **Scan project**.
+2. Use **Finding filter** to see one kind only: duplicates, missing sources, source problems, project problems, changed sources, unverified source history.
+3. Check the entries to remove, or click **Select removable duplicates** / **Select removable missing entries**.
+4. Choose a backup folder (by default the folder of the project), click **Remove selected**, then **Confirm removal**.
+
+A few rules protect you:
+
+- Rated or edited entries are protected and are never selected for you.
+- A project backup must be created and verified before removal.
+- It removes entries from the project only. It never touches a photo file on disk.
+
+"Save source-change icons on Library thumbnails" is on by default. After a scan, source files that changed after the import carry a mark at the top left of the thumbnail.
+
+Project maintenance and duplicate import detection were contributed by ClearSights ([#1236](https://github.com/zidage/AlcedoStudio/pull/1236), [#798](https://github.com/zidage/AlcedoStudio/pull/798)).
+
+---
+
+To learn how to cull and mark photos once they're in, see [Browse and Cull](./browse-and-cull.md).

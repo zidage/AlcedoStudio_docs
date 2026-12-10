@@ -2,84 +2,72 @@
 sidebar_position: 2
 ---
 
-# Building from Source
+# Build from Source
 
-This guide explains how to compile and build Alcedo Studio and `alcedo-cli` from source on Windows and macOS.
+This page lists the key points for building 0.3.8. For the latest and most complete steps, follow [docs/build_from_source.md](https://github.com/zidage/AlcedoStudio/blob/main/docs/build_from_source.md) in the main repository; it stays in sync with the top-level `CMakeLists.txt` and `CMakePresets.json`.
 
 ---
 
-## Source Acquisition & Dependencies
+## Prerequisites
 
-Alcedo Studio manages specific third-party components (such as LibRaw) via Git submodules. Always clone with `--recursive`:
+| Item | Requirement |
+| --- | --- |
+| Platform | Windows 10/11 x64 (MSVC), macOS 13.3+ on Apple Silicon, or Linux x86_64 |
+| GPU backend | Vulkan only. Every platform builds the Vulkan backend |
+| Vulkan tools | Slang (`slangc`), `spirv-val`, volk, VulkanMemoryAllocator. On Windows they come from vcpkg; on macOS and Linux, install them with `scripts/install_vulkan_tools_macos.sh` or `scripts/install_vulkan_tools_linux.sh`, then set `ALCEDO_VULKAN_TOOLS_DIR` |
+| Build tools | CMake 3.21+, Ninja, Git |
+| Qt | 6.3+, with `Core`, `LinguistTools`, `Svg`, `Widgets`, `Quick`, `Qml`, `QuickControls2`, `QuickDialogs2`, `QuickEffects`, `ShaderTools`, `GuiPrivate`, `OpenGL`; `Test` too when you build the tests |
+| Windows | Visual Studio 2022 (MSVC x64) |
+| macOS | Xcode Command Line Tools and the Homebrew dependencies |
+
+---
+
+## Submodules
 
 ```bash
-git clone --recursive https://github.com/zidage/AlcedoStudio.git
-cd AlcedoStudio
-git submodule update --init --recursive
+git submodule update --init --recursive \
+  alcedo_studio/src/third_party/lensfun \
+  alcedo_studio/src/third_party/libultrahdr \
+  alcedo_studio/src/third_party/metal-cpp
+git submodule update --init alcedo_studio/src/third_party/QuickQanava
 ```
 
-### Toolchain Prerequisites
-- **C++20 Compiler**:
-  - Windows: Visual Studio 2022 (MSVC v143 or newer, 17.8+ recommended)
-  - macOS: Xcode 15.0+ (Clang 15+)
-- **CMake** 3.28 or newer
-- **Ninja** build system
-- **Qt 6.8+ / 6.9+** (including `qtdeclarative`, `qtquick`, `qtshadertools`)
-- **GPU Toolkits**:
-  - Windows: NVIDIA CUDA Toolkit 12.0+ (for CUDA backend) or OpenCL 1.2 compatible SDK
-  - macOS: macOS 13.3+ SDK (with Metal support)
+On macOS, `metal-cpp` is used to display the Vulkan frames, not for compute.
 
 ---
 
-## Windows Build Steps (MSVC + CUDA / OpenCL)
+## Windows
 
-Use the repository environment wrapper `scripts/msvc_env.cmd` to initialize Visual Studio tooling with CMake presets:
+First use the wrapper script to set the MSVC environment variables, then configure and build with a preset:
 
 ```powershell
-# 1. Configure win_debug preset (replace CMAKE_PREFIX_PATH with your local Qt directory)
-cmd /c scripts\msvc_env.cmd --preset win_debug -DCMAKE_PREFIX_PATH="D:/Qt/6.9.3/msvc2022_64/lib/cmake"
+.\vcpkg\bootstrap-vcpkg.bat
+.\vcpkg\vcpkg.exe install "libarchive[lzma]:x64-windows"
 
-# 2. Compile main executable and CLI tool
-cmd /c scripts\msvc_env.cmd --build --preset win_debug --target alcedo_main alcedo_cli --parallel 8
-
-# 3. Execute targeted unit tests (e.g., exposure operator test)
-ctest --test-dir build/debug -R test_exposure_op --output-on-failure
+cmd /c scripts\msvc_env.cmd --preset win_debug `
+  -DCMAKE_PREFIX_PATH="D:/Qt/6.9.3/msvc2022_64/lib/cmake"
+cmd /c scripts\msvc_env.cmd --build --preset win_debug --parallel 8
 ```
 
-### Release & Packaging
-```powershell
-# Configure and build Release
-cmd /c scripts\msvc_env.cmd --preset win_release -DCMAKE_PREFIX_PATH="D:/Qt/6.9.3/msvc2022_64/lib/cmake"
-cmd /c scripts\msvc_env.cmd --build --preset win_release --parallel 8
-
-# Package installer (WiX / NSIS)
-powershell -ExecutionPolicy Bypass -File scripts/package_windows.ps1 -BuildDir build/release -Preset win_release
-```
+Use `win_release` for a release build (it doesn't build the tests by default) and `win_release_test` for tests. The DuckDB FTS extension is packaged from the local install: if `fts.duckdb_extension` isn't found, run `duckdb -c "INSTALL fts;"` first.
 
 ---
 
-## macOS Build Steps (Apple Silicon Metal)
+## Linux
 
 ```bash
-# 1. Configure and compile Debug
-cmake --preset macos_debug
-cmake --build --preset macos_debug --target alcedo_main alcedo_cli
-
-# 2. Run test suites
-ctest --test-dir build/macos-debug --output-on-failure
-
-# 3. Package DMG installer
-cmake --preset macos_release
-cmake --build --preset macos_release
-cd build/macos-release && cpack -G DragNDrop
+git submodule update --init alcedo_studio/src/third_party/lensfun alcedo_studio/src/third_party/QuickQanava
+git submodule update --init --recursive alcedo_studio/src/third_party/libraw alcedo_studio/src/third_party/libultrahdr alcedo_studio/src/third_party/grpc alcedo_studio/src/third_party/protobuf
+scripts/install_vulkan_tools_linux.sh "$HOME/vulkan_tools"
+export ALCEDO_VULKAN_TOOLS_DIR="$HOME/vulkan_tools"
+cmake --preset linux_release
+cmake --build --preset linux_release --target alcedo_main
 ```
+
+Before you start, check with `vulkaninfo --summary` that the driver provides Vulkan 1.3. Lensfun is built from the submodule; don't replace it with the system Lensfun. `scripts/package_linux_appimage.sh` builds an AppImage with the same preset, and `scripts/verify_linux_appimage.sh` checks it. For the AppImage to start on glibc 2.35, build on Ubuntu 22.04.
 
 ---
 
-## Verification & Output Artifacts
+## macOS
 
-Compiled binaries are output to the active build directory:
-- Main executable: `build/<preset>/bin/alcedo_main`
-- CLI tool: `build/<preset>/bin/alcedo-cli`
-
-Run `alcedo-cli --help` or `alcedo-cli schema` to verify that automation services and RPC schemas are functional.
+For the macOS steps (Homebrew dependencies, Vulkan tools, presets), see the main repository documentation. The app bundle ships with MoltenVK, so users don't need to install Vulkan separately.

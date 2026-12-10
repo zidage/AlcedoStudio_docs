@@ -2,70 +2,102 @@
 sidebar_position: 1
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+import {SettingsMock} from '@site/src/components/AppMocks';
 
-# Preferences, Cache Management & Updates
+# Settings
 
-Access `Settings` from the top toolbar to configure system parameters, GPU acceleration backends, disk thumbnail caching, keyboard shortcuts, and signed software updates.
+**Settings** on the top toolbar opens the Settings dialog. The categories are on the left. Click **Done** when you've finished.
 
----
+<SettingsMock />
 
-## Language, Themes & Workflow Behavior
-
-<InterfaceMock kind="settings" />
-
-- **Language / Theme**: Switch between Simplified Chinese and English and set the interface theme.
-- **Default Behavior**:
-  Governs how the application handles adding masks while the root grading node is selected:
-  - **Create a new layer, then draw (Recommended)**: Automatically creates an isolated grading layer before drawing, preventing global baseline adjustments from being restricted within a local mask.
-  - **Draw on the current node**: Directly applies the mask to the active node.
-  - **Ask every time**: Displays a confirmation prompt.
-
----
-
-## Disk Cache: Thumbnail Storage & Performance
-
-To reduce repetitive decoding overhead when browsing large sets of RAW files, Alcedo Studio manages an isolated disk thumbnail cache for each project:
-
-- **Real-Time Metrics**: View active `Entries`, total occupied `Size` on disk, and cache Hit/Miss ratios.
-- **Cache Optimization**:
-  - **Disk cache toggle**: Keep enabled for cached thumbnail browsing.
-  - **Maximum entries per project** & **Thumbnail JPEG quality**: Tune quality based on high-DPI monitor needs.
-- **Maintenance Operations**:
-  - `Clear current project`: Clears thumbnail caches for the active catalog without affecting source images or edit histories (thumbnails regenerate on next browse).
-  - `Clear all cache`: Purges all temporary caches to reclaim disk space.
+| Category | Contents |
+| --- | --- |
+| Language / Theme | Interface language and theme; the photo layout of the Library (Classic grid or Justified rows); the names of the seven color labels |
+| Default Behavior | Whether to ask when you import a folder, and skipping duplicate imports; what happens when you add a mask on a locked node; the default look of newly imported RAW photos |
+| Cache | Size, quality and cleanup of the thumbnail cache |
+| Local Content Recognition | Labels photos in batches with the CLIP model; see [AI Labels](../ai/label-generation.md) |
+| Saved AI Keys | Clears the API keys left over from "Advanced Content Analysis" |
+| Acceleration | Read-only: backend, device, driver version, start check |
+| Updates | Checks for, downloads and installs new versions |
+| Keyboard | All shortcuts |
+| LUTs and Color Management | LUT library, DCP camera profile folder, preset folder, display profile, official LUT packages |
+| AI Models | Downloads and manages the AI Mask, AI Denoise and CLIP models; see [AI Models](../ai/model-management.md) |
+| About | Version number, log folder, AI model download statement, third-party licenses |
 
 ---
 
-## Hardware Acceleration
+## Default Behavior
 
-See [Installation & Hardware Setup](../getting-started/installation.md). Select the optimal GPU compute backend for your platform (CUDA for NVIDIA on Windows, Metal for Apple Silicon on macOS, OpenCL 1.2 for generic graphics). **Restart the application after modifying this setting to recompile compute pipelines**.
+### Import
+
+- **Ask every time** after **Import Folder**: when it's checked, every "Import Folder..." opens a dialog where you choose import or mount. When it's unchecked, the folder is added the way chosen in the selected card below. See [Import, Mount and Organize](../library/import-and-organize.md).
+- **Skip duplicate imports**: on by default. Import skips files that are already in the project.
+
+### Masks
+
+**Adding a Mask on a locked node**: the default adjustment node holds Alcedo's default adjustments, so it's locked. If you draw a mask on it, those default adjustments are also limited to the mask. The options are Ask every time, Create a new layer, then draw, and Draw on the current node. Layers you added yourself aren't affected by this option.
+
+### RAW Import
+
+This group sets how RAW photos **imported from now on** start out. Photos already in the project don't change:
+
+| Item | Range or options |
+| --- | --- |
+| Exposure | Slider ±5 EV; typing reaches ±10 EV |
+| Saturation | −100 to +100, default +15 |
+| Tone Curve | A tone curve preset, default "Cl. Digit", with a curve preview next to it |
+| Display Transform | ALDRT by default |
+| Lens Correction | On or off |
+
+You can restore each item to its default on its own. The **Restore Defaults** button restores the whole group.
 
 ---
 
-## Custom Keyboard Shortcuts
+## Acceleration
 
-<InterfaceMock kind="keyboard" />
+0.3.8 has only one backend, Vulkan, so this page is for viewing only: the backend (Vulkan), the device, the driver version and the result of the start check. If the graphics driver has a known problem, a warning line shows here too.
 
-1. Locate the desired command in the list (e.g., "Undo", "Add Radial Mask", "Rate 5 Stars").
-2. Click the shortcut field and press your desired key combination directly on your keyboard (e.g. `Ctrl+Alt+E`).
-3. **Conflict Detection**: If the shortcut is already assigned elsewhere, a highlighted conflict alert identifies the colliding command.
-4. Click the reset arrow to restore factory defaults. Changes apply immediately without restarting.
+For what happens when Vulkan fails to start, see [Installation](../getting-started/installation.md).
 
 ---
 
-## Signed Software Updates
+## LUTs and Color Management
 
-Alcedo Studio provides digitally signed in-app updates:
-
-1. Open `Updates`. The engine checks for new releases and renders the localized release notes and changelog.
-2. Click `Download Update`. The application downloads and verifies the package.
-3. Once verified, follow the prompt to restart and apply the update.
+- **Camera profiles**: the folder your DCP files are in. **Browse…** chooses the folder, and **Rescan** refreshes it after you add files. See [RAW Decode](../editing/raw-and-geometry.md).
+- **Display profile** (Windows only): shows the ICC profile of the current display and its status, such as "Applied", "Managed by Windows" or "No profile, sRGB". The Editor, comparison, LUT previews and all thumbnails convert with it.
+- **Official LUT Packages**: see [LUT Library](../editing/lut-library.md).
 
 ---
 
-## Background Tasks & Agent Monitoring
+## Keyboard
 
-- **Persistent Status Light**: Located in the center of the top toolbar. Green indicates idle/normal; pulsing blue denotes active background tasks (batch export, folder import, AI analysis).
-- **Task Manager**: Click the status light to expand the task drawer to review active jobs or cancel lengthy operations.
-- **Agent Session Monitor**: When an external AI agent connects via `alcedo-cli`, an agent session card locks to the top of the task drawer, displaying active grading commands with an immediate `Stop` button to reclaim manual user control.
+Select a shortcut field and press the new key combination. `Enter` or `Esc` saves it, `Tab` cancels, and `Delete` on its own clears the binding. At the right of each row you can clear it or restore the default. If it conflicts with another command, the row shows the scope of the conflict.
+
+Common default shortcuts:
+
+| Scope | Command | Default |
+| --- | --- | --- |
+| Library | Select all, save project | `Ctrl+A`, `Ctrl+S` |
+| Editor | Undo, redo, save the current photo | `Ctrl+Z`, `Ctrl+R`, `Ctrl+S` |
+| Editor | Set star rating, clear rating | `1`–`5`, `0` |
+| Editor | Pin a probe point, clear the pins, turn the probe on or off | `P`, `Shift+P`, `Alt+P` |
+| Editor | White balance eyedropper | `W` |
+| Filmstrip | Previous photo, next photo | `←`, `→` |
+| LUT | Move the selection in the grid | Arrow keys |
+| Mask | Finish editing, confirm, delete the selected item | `Esc`, `Enter`, `Delete` |
+| Nodes | Add Color Grade, rename, connect, fit to canvas | `Ctrl` + `+`, `F2`, `C`, `Ctrl+0` |
+| Compare | Close the comparison | `Esc` |
+
+---
+
+## About
+
+**Open Log Folder** opens the folder the logs are in. The AI process writes its logs here too, and old log sessions are cleaned up automatically. When you report a problem, attach the files from here.
+
+---
+
+## Background tasks
+
+The task island on the toolbar expands while imports, exports, folder scans, AI Denoise and other tasks run. Failed tasks also stay there. Click it to open the **Background Tasks** dialog, where you can see progress and cancel tasks.
+
+When an agent takes over the window through `alcedo-cli`, its session card stays pinned at the top of the task island and the dialog and lists the actions it carries out. Click **Stop the agent** to take back control at once.

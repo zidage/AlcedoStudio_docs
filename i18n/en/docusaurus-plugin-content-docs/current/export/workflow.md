@@ -4,7 +4,7 @@ sidebar_position: 1
 
 import InterfaceMock from '@site/src/components/InterfaceMock';
 
-# Export Workflow: Batch Queue, Presets & Metadata
+# Export
 
 Alcedo Studio stores editing parameters in the project database. **Exporting** renders the edited result to an image file.
 
@@ -27,10 +27,12 @@ The export queue processes photos in the background while you continue browsing 
 
 ## 1. Adding Photos to the Export Queue
 
-1. Select one or more photos in the `Library` grid or the bottom `Filmstrip`.
-2. Click `Add to Queue` at the top of the right inspector (or click the `+` icon on the export queue drawer).
-3. Switch to the `Export` inspector tab to verify your queued items and source file count.
-4. Clearing the queue only removes pending render jobs; it never modifies or deletes photos from your catalog.
+1. Select the photos to export in the library or in the filmstrip of the editor.
+2. Right-click and choose **Add to > Export Queue**; or click **Add to Export Queue (N)** at the bottom of the **Album** / **Image** page of the library inspector, which switches straight to the **Export** page.
+3. **Export Queue** on the **Export** page lists the queued photos.
+4. Clearing the queue only removes the entries waiting for export; the photos in the library aren't affected.
+
+A photo you've already exported can be added to the queue again; it shows as "Queued" until the next export.
 
 ---
 
@@ -113,6 +115,10 @@ Alcedo Studio natively supports the **Ultra HDR JPEG** standard:
 ## 7. Starting the Render Queue
 
 1. Select your target **Destination** folder (optionally checking `Put in Subfolder`).
-2. Click the blue `Export … Files` button.
-3. Queue items transition through states: `Queued` → `Exporting` → `Done`.
-4. If a file fails, check the displayed error. When export finishes, inspect the files in the destination folder.
+2. Click **Export N Files** at the bottom.
+3. Each entry goes through **Queued**, **Exporting** and **Done**; on an error it shows **Failed**, and when the source file can't be found it shows **Missing**.
+4. When the source file of a photo is missing, the photo stays in the queue marked "Missing", and the other photos export as usual.
+
+Photos with [AI Denoise](../editing/raw-and-geometry.md) on run the model during export. Within one export, GPU memory and the AI Denoise session are kept between photos, so the more photos there are, the faster each one is on average; the first photo is a bit slower because the model session has to start. A photo with an AI Denoise error shows the cause in the queue and offers **Turn Off AI Denoise**; once you turn it off, the photo is queued again.
+
+Before the export starts, the editor releases the GPU memory it holds and gets it back after the export ends. The quality and resolution of the export aren't affected.

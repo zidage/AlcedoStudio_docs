@@ -2,15 +2,17 @@
 sidebar_position: 4
 ---
 
-# Automated AI Content Tagging
+# AI Labels
 
-Alcedo Studio uses a local vision model to generate content tags for photos. The tags can be used to filter the library.
+Alcedo Studio uses a local CLIP model to generate content labels for photos, and you can then filter the library by label. Before you generate labels, download a CLIP model in `Settings > AI Models` and activate it for the current project; see [AI Models](./model-management.md).
+
+Since 0.3.6, labels are generated from the preview embedded by the camera, about 16 times faster than before. While labels are generated, the editor releases its GPU memory.
 
 ---
 
 ## Generating Tags on Import
 
-When your local vision model is `Active`, the import preference controls whether photos are tagged or you are prompted to choose:
+When the current project has an active CLIP model, you can choose to generate labels after importing photos:
 
 1. **Import Dialog**: Once directory scanning completes, a prompt asks `Use AI to analyze image content?`:
    - **Generate**: Concurrently extracts visual embeddings and generates semantic tags for the batch. A circular progress indicator displays completed counts, inference speed, and time remaining.
@@ -22,7 +24,7 @@ When your local vision model is `Active`, the import preference controls whether
 
 ## Centralized Catalog Tag Management
 
-Navigate to `Settings → Local Content Recognition` for centralized batch tagging controls:
+Navigate to `Settings > Local Content Recognition` for centralized batch tagging controls:
 
 - **Catalog Statistics Dashboard**:
   Displays clear metrics for the active catalog: `Total Images`, `With labels`, and `Need labels`.

@@ -2,55 +2,46 @@
 sidebar_position: 4
 ---
 
-# GPU Hardware Acceleration & RHI Integration
+# GPU Backend: Vulkan
 
-Alcedo Studio’s image processing pipeline is built on GPU parallel compute and shader stages. Through multi-platform backend abstractions and Qt Quick RHI (Rendering Hardware Interface) integration, high-bit-depth (FP16 / FP32) color processing executes directly within GPU memory and feeds into viewport composition.
+Since 0.3.8, Alcedo Studio has one GPU backend: Vulkan 1.3. Windows and Linux use the system Vulkan driver directly. macOS uses the MoltenVK that ships with the app to run Vulkan on Metal. All compute kernels are written in Slang and compiled to SPIR-V, shared by the three platforms.
 
----
-
-## Multi-Platform GPU Backend Architecture
-
-Core compute modules reside under `alcedo_studio/src/`:
-
-```text
-┌────────────────────────────────────────────────────────┐
-│              GPU Pipeline Abstract Interface           │
-└───────────────────────────┬────────────────────────────┘
-                            │ Platform Dispatch
-          ┌─────────────────┼─────────────────┐
-          ▼                 ▼                 ▼
-   [ NVIDIA CUDA ]    [ Apple Metal ]   [ Standard OpenCL 1.2 ]
-    (src/cuda)         (src/metal)       (src/opencl)
-```
-
-### 1. NVIDIA CUDA Backend (Windows)
-- **Source Location**: `alcedo_studio/src/cuda/`
-- **Compute Characteristics**: Employs native CUDA kernels utilizing standard single-precision floating-point (FP32) parallel execution (without reliance on Tensor Cores, cuDNN, or TensorRT), optimizing memory bandwidth and compute throughput through grid and thread-block scheduling.
-- **Key Kernels**: Neural Engine demosaicing (forward inference implemented in handwritten CUDA kernels), bilateral tone mapping filters, Fast Fourier Transforms (FFT), and multi-scale optical diffusion.
-
-### 2. Apple Metal Backend (macOS)
-- **Source Location**: `alcedo_studio/src/metal/`
-- **Compute Characteristics**: Built with Apple Metal compute shaders (Metal Shading Language, MSL), leveraging Apple Silicon's Unified Memory Architecture (UMA). Shared physical memory between CPU and GPU eliminates host-to-device PCI-e transfer overhead.
-
-### 3. OpenCL 1.2 Generic Backend (Windows / Cross-Platform)
-- **Source Location**: `alcedo_studio/src/opencl/`
-- **Compute Characteristics**: Standardized on the OpenCL 1.2 specification to ensure baseline portability across AMD Radeon, Intel Arc, and compatible discrete or integrated GPUs. Shader programs are compiled and cached on demand via `OpenClBackendProgramRegistry`.
+The code of the CUDA, OpenCL and Metal backends has left the build and is archived under `alcedo_studio/deprecated/` in the main repository. The 0.3.8 preview is the last version with these three backends.
 
 ---
 
-## Viewport Compositing: Qt Quick RHI Integration
+## Source locations
 
-In conventional image processing architectures, reading processed pixel buffers back from GPU memory into CPU system RAM before UI redraw introduces substantial host-device memory bandwidth overhead and latency.
-
-Alcedo Studio implements a GPU-resident presentation pipeline in `src/ui/editor_rhi`:
-1. **GPU-Resident Processing**: Image decoding, grading, and display rendering transforms (ACES 2.0 / OpenDRT) execute entirely within GPU memory, producing 16-bit floating-point or 10-bit output textures.
-2. **Scene Graph Texture Bridge**: The RHI bridge wraps the final processed GPU texture into a Qt Quick Scene Graph texture node. The display compositor renders the texture directly, avoiding redundant host memory round-trips.
+| Location | Contents |
+| --- | --- |
+| `alcedo_studio/src/vulkan/` | Vulkan context, device selection, capability checks, memory allocation (VulkanMemoryAllocator), pipeline cache, shader module registry |
+| `alcedo_studio/src/vulkan/shader/` | Shared Slang headers |
+| `alcedo_studio/src/edit/runtime/vulkan/` | The passes of each processing stage: develop, local tone, color grading, masks, AI mask overlay, geometry, display transform, Film Print, grain, diffusion, frame presentation |
+| `alcedo_studio/src/edit/runtime/vulkan/shader/` | The Slang compute shaders of these passes |
 
 ---
 
-## Profiling & Benchmarking Guidelines
+## Start
 
-When developing or profiling custom grading operators, observe the following practices:
-- **Windows / CUDA**: Profile with NVIDIA Nsight Systems and Nsight Compute to monitor kernel execution time, occupancy, register pressure, and shared memory bank conflicts.
-- **macOS / Metal**: Profile using Xcode Metal Frame Capture and Instruments (Metal System Trace) to evaluate shader pipeline execution and memory bandwidth.
-- **Benchmarking Protocol**: Benchmark performance with identical source images, versions, and viewport dimensions, separating initial cold-start decoding latency from cached interactive frame redraws.
+Before it opens the window, Alcedo Studio runs a separate check program in a child process, which starts Vulkan on your graphics card and runs the checks. If the child process crashes, times out or gives no passing result, the check fails; this way a driver problem doesn't take the main program down directly. A passing result is recorded per driver and app version, and the check runs again after a driver or Alcedo Studio update. When the check fails, the main program shows an error dialog (with details and the log path) and then quits; it doesn't switch to another backend. The "Previous Release" link in the dialog points to the 0.3.8 preview.
+
+After the check passes, `Settings > Acceleration` shows the backend, device, driver version and check result.
+
+---
+
+## Where a frame goes
+
+1. The results of RAW decode, demosaic and AI Denoise (the model itself runs on DirectML or Core ML) go into GPU memory.
+2. Develop, color grading nodes, the display transform and post processing all happen in GPU memory; intermediate results don't go back to host memory.
+3. The editor hands the final frame directly to Qt Quick for display; on macOS the Vulkan frame is displayed through Metal.
+4. The scopes and the color probe read the data of the same frame on the GPU.
+
+During export, GPU memory and the AI Denoise session are kept between the photos in the queue, so a long queue is faster on average than exporting photos one by one.
+
+---
+
+## Debugging and profiling
+
+- Windows / Linux: RenderDoc captures the compute passes; NVIDIA Nsight Graphics or AMD Radeon GPU Profiler show the timings.
+- macOS: Xcode's Metal frame capture shows the Metal commands that MoltenVK produces; errors from the Metal runtime are in the system log.
+- The Vulkan validation layers are useful in debug builds. Run with them on once before you file an issue.

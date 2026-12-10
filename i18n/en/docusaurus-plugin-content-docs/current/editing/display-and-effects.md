@@ -1,62 +1,84 @@
 ---
-sidebar_position: 5
+sidebar_position: 7
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+import {AldrtPanelMock} from '@site/src/components/AppMocks';
 
-# Display Transform, HDR, Scopes & Post-Processing
+# Display Transform and Post Processing
 
-The **Display Transform** converts the scene-linear image for display. **Post Processing** provides diffusion, clarity, sharpening, and other effects
+All the adjustments before this point work on scene values, and brightness can go far above 1. The **Display Transform** is the step that squeezes these values into the range of the display: it decides how highlights roll off to white and how saturated colors are pulled into the gamut. So with a different display transform, the same set of adjustments looks clearly different.
 
----
-
-## Display Transform: Mapping Scene Radiance to Display Devices
-
-A **Display Rendering Transform (DRT)** maps the scene-linear image to the target display range:
-
-<InterfaceMock kind="display-transform" />
-
-### Core Transform Methods
-- **ACES 2.0**: Uses the ACES 2.0 display transform.
-- **OpenDRT**: An open-source display transform with controls for tonescale, shadow flare, highlight desaturation, and creative white.
-- **Film Print**: Select a negative or reversal film and simulate a print, negative scan, or slide on a light table. See [Film Simulation](./film-simulation.md)
-
-### Encoding Gamut & Transfer Functions (EOTF)
-Choose the encoding space and EOTF for the target display:
-
-- **Rec.709**: BT.1886, Gamma 2.2, or sRGB
-- **P3-D65**: Gamma 2.2, sRGB, or ST 2084 (PQ)
-- **Rec.2020**: ST 2084 (PQ) or HLG
-
-For HDR, select PQ or HLG and set peak luminance for the target display. Film Print outputs from paper, cinema print stocks, and reversal film use Rec.709 SDR. Negative Scan provides OpenDRT and encoding settings
+In 0.3.8 the default display transform is **ALDRT**, which replaces OpenDRT. Older photos that used OpenDRT show with the default ALDRT parameters, and both their tones and their colors change. See the [Upgrade Guide](../releases/upgrade-guide.md).
 
 ---
 
-## Real-Time GPU Scopes: Waveform & Histogram
+## Three methods
 
-Use the histogram and waveform to inspect the distribution of image brightness:
+The **Method** on the **Display Transform** page has three options:
 
-- **Histogram**:
-  Located at the top of the right panel. Displays pixel frequency distribution across Red, Green, and Blue channels. Observe the outer edges to verify that shadows are not crushed to pure black and highlights retain unclipped headroom.
-- **Waveform**:
-  The horizontal axis follows the image’s horizontal position. The vertical axis plots each RGB channel of the final display frame, clamped to 0–1: 0 at the bottom and 1 at the top. Horizontal guides mark 25%, 50%, and 75% of that signal range. The current implementation does not convert this axis to IRE or nits. Use it to compare channel levels and their positions in the image; there is no fixed skin-tone target encoded in this scale.
-
----
-
-## Screen Post-Processing
-
-Post Processing includes diffusion, clarity, sharpening, grain, and halation. With Film Print, adjust grain, format, and halation under **Display Transform → Style**
-
-<InterfaceMock kind="post" />
-
-| Module | Optical Simulation | Practical Guidelines & Visual Character |
-| --- | --- | --- |
-| **Diffusion** | Simulates optical light scattering. | Adds diffusion around highlights and softens the image. |
-| **Clarity** | Adaptive midtone high-frequency contrast enhancement. | Enhances texture across architecture, rock surfaces, and fabrics; subtle negative values provide a gentle, natural skin smoothing effect. |
-| **Sharpening** | High-frequency edge convolution with radius and threshold parameters. | Adjusts the definition of edges and details. |
-| **Film Grain** | Adjusts grain and format. | Use the Post Processing controls with ACES 2.0 or OpenDRT. |
-| **Halation** | Adjusts the red glow around bright lights. | Use the Post Processing controls with ACES 2.0 or OpenDRT. |
+| Method | Use it for |
+| --- | --- |
+| ALDRT | The default. Seven sliders adjust how highlights roll off and where colors go |
+| ACES 2.0 | When you need to match an ACES workflow; the optional limiting space is Rec.709, Rec.2020 or P3-D65 |
+| Film Print | Spectral film simulation; see [Film Simulation](./film-simulation.md) |
 
 ---
 
-To compare adjustments and versions, see [A/B Comparison](./comparison.md).
+## ALDRT
+
+The highlights of ALDRT (the Alcedo display transform) follow Kodak 5207 negative printed on 2383 print film: bright colors move smoothly to white, and their hue stays the same. The brightest parts of a sunset sky or of stage lights blend into white as an even gradient.
+
+<AldrtPanelMock />
+
+| Slider | Range | Default | What it does |
+| --- | --- | --- | --- |
+| Contrast | 0.80 to 1.80 | 1.20 | Slope of the tone curve below the shoulder |
+| Mid Grey | 0.060 to 0.180 | 0.100 | The display output for a scene grey of 0.18, relative to reference white |
+| Purity | 0.50 to 2.00 | 1.28 | Purity factor before dye coupling |
+| Highlight Roll-off | 0.50 to 3.00 | 1.28 | The power applied to dye coupling: a higher value takes purity out of the highlights earlier |
+| Dye Coupling | 0.80 to 1.00 | 1.00 | How much of the dye coupling is applied |
+| Hue Flow | 0.00 to 2.00 | 0.80 | How fast hues shift while the shoulder compresses |
+| Gamut Hue Flow | 0.00 to 2.00 | 0.70 | How fast hues shift while the display gamut cuts purity |
+
+Highlight Roll-off has two defaults. A new display transform uses 1.28: before ALDRT shipped (2026-12-03) we lowered it from 1.90 so that skies and other bright colors keep a bit more purity. Documents saved before 0.3.8, including photos that used OpenDRT, have no stored value for it and read as 1.90. So the highlights of older photos may fade a little earlier than those of new photos; to make them match, drag it to 1.28. The lower limit of Dye Coupling is 0.80: below that, light colors near the peak would get darker as exposure goes up.
+
+The sliders have no units. Double-click a slider to reset it.
+
+ALDRT is written from published papers and specifications. The acknowledgements are in the [README](https://github.com/zidage/AlcedoStudio#acknowledgements) of the main repository.
+
+---
+
+## Color and encoding
+
+ALDRT and ACES 2.0 both have a **Color & Encoding** group to match your display or delivery target:
+
+- **Encoding Space**: Rec.709 (default), P3-D65, Rec.2020
+- **Encoding EOTF**: sRGB, Gamma 2.2 (default), BT.1886, Gamma 2.6, Gamma 1.8, ST 2084 (PQ), HLG, Linear
+- **Peak Luminance**: 100 to 1000 nits, available only with PQ, HLG and Linear
+
+In ALDRT, any encoding space works with any EOTF.
+
+On a Mac with an HDR screen, the editor can preview HDR directly once you pick PQ or HLG. A/B comparison isn't available with HDR output.
+
+On Windows, the editor, the comparison view, the LUT previews and all thumbnails are converted with the ICC profile of the display. To see which profile is in use, open `Settings > LUTs and Color Management > Display profile`.
+
+---
+
+## Post Processing
+
+The **Post Processing** page works after the display transform:
+
+| Section | Controls |
+| --- | --- |
+| Diffusion | Strength |
+| Detail | Clarity, Sharpen |
+| Texture | Film Grain, Format, Halation |
+
+- **Film Grain** goes from 0% to 200%, and the grain keeps the same scale when you zoom. **Format** (16mm, 35mm, 70mm) sets the size of the grain relative to the image: the smaller the format, the larger the grain looks in the image.
+- When you pick Film Print, grain, format and halation move to **Style** in the display transform and are computed from the granularity data of the selected film.
+
+---
+
+## Scopes
+
+Since 0.3.8, the histogram, waveform, RGB parade and vectorscope are in the Inspect cards on the left of the editor. See [Inspect Cards and Color Probe](./inspect-and-probe.md). The scopes read the image after the display transform.

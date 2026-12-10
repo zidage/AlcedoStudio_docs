@@ -1,51 +1,55 @@
 ---
-sidebar_position: 6
+sidebar_position: 8
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+import {ComparisonMock} from '@site/src/components/AppMocks';
 
-# Before & After: Version A/B Comparison
+# A/B Comparison
 
-Alcedo Studio’s **A/B comparison** shows an image before and after adjustments or compares two versions of the same photo.
-
----
-
-## Launching A/B Comparison & Assigning Sources
-
-You can initiate comparison mode at any time from the main viewport toolbar or the Versions panel:
-
-<InterfaceMock kind="comparison" />
-
-### Two Primary Evaluation Scenarios
-1. **Before vs. After**:
-   - Click `Compare` in the canvas toolbar.
-   - Side A automatically loads the "Unadjusted" raw baseline, while Side B displays your latest grade.
-2. **Version A vs. Version B**:
-   - Open the `Versions` drawer on the left and click `Compare`.
-   - Use the Source A and Source B dropdowns to select any two saved version branches (for example, comparing "500T Warm Film" against "Tri-X High Contrast").
+Before 0.3.8, you couldn't zoom or pan during a comparison. Now A and B show directly in the editor viewport, and zoom, pan, actual pixels and fit to window all work as usual. So you can set both sides to 100% and compare the sharpness and noise of the same leaves.
 
 ---
 
-## Comparison Layouts & Interactive Controls
+## Open a comparison
 
-Entering comparison mode reveals the `Comparison Controls` inspector on the right:
+- Click **Compare** at the top left of the viewport: A is "Unadjusted", B is "Current working state".
+- Click **Compare** on the **Versions** page of the tool rail: use this to compare two versions.
 
-<InterfaceMock kind="comparison-controls" />
+Once the comparison is open, the stack on the right switches to the **Compare** page.
 
-| Layout Mode | Display | Use |
-| --- | --- | --- |
-| **Divider** | Drag the divider to reveal either side of the image. | Compare details at the same position. |
-| **Complete Images: Left / Right** | Side-by-side layout rendering two full, un-occluded frames. | Evaluating macro contrast balance, warm/cool color separation, and overall compositional mood. |
-| **Complete Images: Top / Bottom** | Vertically stacked layout displaying two complete frames. | Examining horizon line balance and sky-to-ground contrast in panoramic or wide landscape crops. |
-| **Swap A and B** | Swaps the positions of Source A and Source B. | Change the display order of the two sources. |
+<ComparisonMock />
+
+| Control | Options |
+| --- | --- |
+| A, B | Unadjusted, Current working state, or any version (the current version shows as "Name (working state)") |
+| Display | **Divider** (default) or **Complete images** |
+| Direction | **Left/right** (default) or **Top/bottom** |
+| Swap A and B | Swaps the two sides |
+| Close | Leaves the comparison; you can also press `Esc` |
+
+Both sides use the demosaic, highlight reconstruction and lens settings of the current photo, and each keeps its own white balance and adjustments. "Unadjusted" is the imported image decoded with these settings and no adjustments.
+
+### Divider
+
+Drag the divider to compare the same spot. Once the divider has focus, you can use the keyboard:
+
+| Key | Moves it by |
+| --- | --- |
+| `←` / `→` (or `↑` / `↓`) | 1% |
+| `Shift` + arrow key | 10% |
+| `Home` / `End` | To the far left (top) / far right (bottom) |
+
+### Scopes and the color probe
+
+During a comparison, each scope card has an **A / B** switch in its title, and the color probe readout shows the values of both sides. See [Inspect Cards and Color Probe](./inspect-and-probe.md).
 
 ---
 
-## During Comparison & Returning to Editing
+## Limits
 
-- **During Comparison**: Parameter adjustments and version switching are temporarily unavailable.
-- **Return to Editing**: Click `Close` in the top bar to exit comparison mode.
+- You can't change parameters or use the white balance eyedropper during a comparison.
+- You can't compare when the display transform outputs HDR (PQ or HLG).
 
 ---
 
-For export instructions, see [Export Workflow: Batch Queue & Presets](../export/workflow.md).
+Next: [Export](../export/workflow.md).

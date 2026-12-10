@@ -6,7 +6,7 @@ sidebar_label: Film Simulation
 
 Film Print uses film data, including spectral response and characteristic curves, to simulate exposure on film and produce a print, negative scan, or reversal film image
 
-This guide follows the Alcedo Studio v0.3.5 interface. Film Print resources are included with the installer. For film LUT packages and custom LUTs, see the [3D LUT library](./lut-library.md)
+This guide follows Alcedo Studio 0.3.8. Film Print runs on the GPU through Vulkan, and the film data it needs is included with the installer. For film LUT packages and custom LUTs, see the [3D LUT library](./lut-library.md)
 
 ## Get started
 
@@ -26,10 +26,10 @@ Available stocks include Kodak Portra, Vision3, Fujifilm Pro, Eterna, Velvia, an
 | --- | --- | --- |
 | **Negative → paper or display material** | Simulates a print from the negative | Rec.709 SDR |
 | **Negative → cinema print stock** | Simulates a projected cinema print | Rec.709 SDR |
-| **Negative → Negative Scan** | Scans and inverts the negative, then displays it with OpenDRT | SDR or HDR, depending on encoding |
+| **Negative → Negative Scan** | Scans and inverts the negative, then displays it with ALDRT | SDR or HDR, depending on encoding |
 | **Reversal** | Simulates a slide viewed on a light table | Rec.709 SDR |
 
-Negative Scan shows the **Negative Scan**, **Scanner**, **OpenDRT**, and **Color & Encoding** sections. The other choices use their fixed SDR output
+Negative Scan shows the **Negative Scan**, **Scanner**, **ALDRT**, and **Color & Encoding** sections. The other choices use their fixed SDR output
 
 ## Style
 
@@ -64,7 +64,7 @@ Choose **Negative → Print → Negative Scan**, then open **Negative Scan** to 
 
 Open **Scanner** to set the center wavelengths of the red, green, and blue channels, the band width, and the scanner light. The defaults describe an ideal scanner. Changing these values rebuilds the data used for scanning
 
-Open **OpenDRT** to select the look, tonescale, and creative white. Under **Color & Encoding**, select the encoding space, EOTF, and peak luminance for SDR or HDR output
+Open **ALDRT** to adjust its seven sliders; see [Display Transform](./display-and-effects.md) for what they do. Under **Color & Encoding**, select the encoding space, EOTF, and peak luminance for SDR or HDR output
 
 ## Saved settings
 

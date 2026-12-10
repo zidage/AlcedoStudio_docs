@@ -2,60 +2,69 @@
 sidebar_position: 3
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+# AI Models
 
-# Local AI Model Management & Activation
+All the AI features of Alcedo Studio run on your computer, but the models don't ship with the installer: each model has its own license and size, and you decide which ones to install. They're all on one page, `Settings > AI Models`.
 
-Alcedo Studio uses **CLIP (Contrastive Language-Image Pre-training)** vision models and **ONNX Runtime** for local content recognition and natural language search. This page describes how to download, manage, and activate models.
+| Model | Where it's used | Runs on |
+| --- | --- | --- |
+| AI Mask | [AI Mask](../editing/nodes-and-masks.md): selects the subject, people, sky, and objects you click, box or paint over | ONNX Runtime |
+| AI Denoise | [RAW Decode](../editing/raw-and-geometry.md): denoises and demosaics Bayer RAW | DirectML on Windows, Core ML (Neural Engine) on Apple Silicon |
+| CLIP | [Search](./search.md) and [AI Labels](./label-generation.md) | ONNX Runtime |
 
----
-
-## How the Local Vision Model Operates
-
-The local vision model encodes ingested images into dense semantic embeddings:
-- **Automatic Content Tagging**: Compares image embeddings with predefined tags using cosine similarity to generate content labels.
-- **Natural Language Semantic Search**: The text encoder converts a query such as "lighthouse during storm" into a vector and matches it against local image embeddings.
-- **Local Inference**: The model runs on your computer; downloading a model requires a network connection.
+The Linux version doesn't have these AI features yet.
 
 ---
 
-## Configuring Storage & Download Mirrors
+## Model folder
 
-Click `Settings` in the top toolbar and navigate to `Local Content Recognition`:
+The **Model folder** at the top of the page holds the AI Mask, AI Denoise and content recognition models.
 
-<InterfaceMock kind="local-ai" />
-
-### 1. Select Vision Model
-Use the model dropdown to select a pre-trained model. Model size and hardware requirements vary, so consider your available storage and hardware.
-
-### 2. Download Directory
-Click the folder icon to specify where model weights are stored. An SSD partition with ample free space is recommended.
-
-### 3. Choosing a Download Mirror
-Select a download source based on your network connection:
-- **HF Mirror**: A Hugging Face mirror.
-- **Hugging Face Official**: Downloads from Hugging Face.
-- **Sufy CDN**: An alternative download source.
-- **Custom**: Enter a direct URL for the model file.
+- **Change folder…**: moves to a different location. Models you've already installed aren't moved there.
+- **Open in File Explorer** (**Open in Finder** on macOS).
+- The refresh button reads the installed models again, for example after you copy model files in by hand.
 
 ---
 
-## Download & Activation Steps
+## Editor models
 
-1. **Check Status**: Click `Check`. If the model is not found locally, the card displays a red `Not downloaded` badge.
-2. **Download Model**: Click `Download`. The card displays download progress, downloaded bytes, and time remaining. If network interruption occurs, click `Cancel`, switch mirrors, and resume.
-3. **Activate Model**: Once downloaded, the badge transitions to gray: `Activate to generate labels`. Click `Activate` to load model weights into ONNX Runtime memory.
-4. **Active State**: The model is active when the card displays a green `Active` badge.
+The **Editor Models** group holds AI Mask and AI Denoise. Each card shows the model description, license, size, status and one action button.
+
+| Status | Button |
+| --- | --- |
+| Not installed | Download |
+| Downloading… N% | You can cancel |
+| Installed and current | You can remove it |
+| Update available | Update |
+| Repair required: installed files differ from the package | Repair |
+| Not completed | Retry |
+
+The card stays in place while it downloads. **Check again** refreshes the list of available models.
+
+Alcedo Studio asks you to confirm before it removes a model. After you remove the AI Denoise model, photos with AI Denoise on show an error until you download it again. After you remove the AI Mask models, the AI Mask tool can't make new AI masks. AI masks you've already saved are stored in the project and aren't affected.
+
+The license of the sky model's training data is unclear. Read the model information and the download statement before commercial use. You can also read the download statement in `Settings > About > AI model download statement`. The AI models that Alcedo Studio downloads are released under GPL-3.0.
 
 ---
 
-## Import Preferences
+## Content Recognition (CLIP)
 
-Under the `Import` section, configure automated behavior when new photographs enter your catalog:
-- **Always Ask (Default)**: Displays an optional prompt during import, allowing you to choose whether to run analysis.
-- **Always**: Automatically queues all imported photos for background AI analysis.
-- **Always Skip**: Ingests images immediately without triggering AI models, leaving manual analysis available at your discretion.
+A CLIP model maps photos and text into the same space. Alcedo Studio uses it for natural language search and for generating content labels. You can choose:
+
+- **MobileCLIP2**: a fast image-text model from Apple
+- **Jina CLIP v2**: a multilingual model from Jina AI that supports 89 languages
+- **SigLIP2**: a multilingual vision-language encoder from Google
+
+Steps:
+
+1. Under **Source**, pick one: HF Mirror, Hugging Face, Sufy CDN, or a custom address.
+2. Click **Download** on the model card.
+3. Open a project and click **Activate**. Once the card shows "Active in this project", you can use it.
+
+Each project has its own active model. So if search finds nothing after you switch projects, first check whether this project has an active model.
+
+AI models load on demand: they load when you use them and are released after they sit idle for a while.
 
 ---
 
-With your model activated, proceed to [AI Content Tagging](./label-generation.md) and [AI Semantic & Structured Search](./search.md).
+Next: [AI Labels](./label-generation.md) and [Search](./search.md).
