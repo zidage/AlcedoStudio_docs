@@ -28,14 +28,14 @@ function Frame({title, children}: {title: Text; children: ReactNode}) {
   return <figure className={styles.frame} aria-label={t(title)}>
     <header className={styles.title}><b>Alcedo Studio</b><span>{t(title)}</span></header>
     {children}
-    <figcaption>{t(['界面示意 · 示例数据，控件位置参考 QML', 'Interface schematic · Example data; control layout follows QML'])}</figcaption>
+    <figcaption>{t(['界面示意：示例数据，控件位置参考 QML', 'Interface schematic: example data; the control layout follows QML'])}</figcaption>
   </figure>;
 }
 
 // LutSettingsPanel.qml: PackageCard, not one package per film stock.
 export function LutPackagesMock() {
   const t = useLabels();
-  return <Frame title={['设置 · LUT', 'Settings · LUTs']}>
+  return <Frame title={['设置：LUT 和色彩管理', 'Settings: LUTs and Color Management']}>
     <div className={styles.sectionTitle}><h3>{t(['官方 LUT 包', 'Official LUT Packages'])}</h3><span title={t(['重新检查', 'Check again'])}>⟳</span></div>
     <div className={styles.packages}>
       {[
@@ -54,14 +54,14 @@ export function LutPackagesMock() {
 
 export function ColorWheelsMock() {
   const t = useLabels();
-  return <Frame title={['外观 · 色轮', 'Look · Color Wheels']}>
+  return <Frame title={['外观：色轮', 'Look: Color Wheels']}>
     <div className={styles.wheels}>
       {([
-        ['阴影（Lift）', 'Shadows (Lift)'], ['中间调（Gamma）', 'Midtones (Gamma)'],
-        ['高光（Gain）', 'Highlights (Gain)'], ['偏移（Offset）', 'Offset'],
+        ['暗部 (Lift)', 'Shadows (Lift)'], ['中间调 (Gamma)', 'Midtones (Gamma)'],
+        ['高光 (Gain)', 'Highlights (Gain)'], ['整体 (Offset)', 'Offset'],
       ] as Text[]).map(wheel=><div className={styles.wheelColumn} key={wheel[1]}>
         <strong>{t(wheel)}</strong><div className={styles.wheel} aria-hidden="true"><i /></div>
-        <small>ΔR 0.00 · ΔG 0.00 · ΔB 0.00</small>
+        <small>ΔR 0.00  ΔG 0.00  ΔB 0.00</small>
         <div className={styles.master}>{t(['主控', 'Master'])}<span>0.00 EV</span></div>
       </div>)}
     </div>
@@ -199,12 +199,12 @@ export function LibraryInspectorDemo({compact=false}: {compact?: boolean}) {
     </section>)}
   </div>;
   if(compact)return inspector;
-  return <Frame title={['图库 · 相册检查器', 'Library · Album Inspector']}>
+  return <Frame title={['图库：相册检查器', 'Library: Album Inspector']}>
     <div className={styles.libraryDemo}>{inspector}<aside className={styles.libraryResults}>
         <strong>{t(['试用字段标题旁的排序与分组按钮', 'Try the sort and group buttons beside each field heading'])}</strong>
       <p>{t(['点击日期、设备或星级筛选；↑ / ↓ 排序；⊞ 按该字段分组。再次点击选中项可取消。', 'Click a date, device, or star to filter. ↑ / ↓ sort; ⊞ groups by that field. Click an active control again to clear it.'])}</p>
       <div aria-live="polite"><p>{t(['当前结果：', 'Results: '])}{result.length} / 4</p>
-        {result.map((photo,i)=><div key={photo.id}>{group&&(i===0||result[i-1][group]!==photo[group])&&<h4 className={styles.resultGroup}>{photo[group]}</h4>}<div className={styles.photoResult}><b>{photo.id}</b><small>{photo.date} · {photo.camera} · {photo.rating} ★ · {photo.lens}</small></div></div>)}
+        {result.map((photo,i)=><div key={photo.id}>{group&&(i===0||result[i-1][group]!==photo[group])&&<h4 className={styles.resultGroup}>{photo[group]}</h4>}<div className={styles.photoResult}><b>{photo.id}</b><small>{photo.date}, {photo.camera}, {photo.rating} ★, {photo.lens}</small></div></div>)}
         {!result.length&&<p>{t(['没有符合条件的示例照片。', 'No example photos match these filters.'])}</p>}
       </div>
     </aside></div>
@@ -232,7 +232,7 @@ export function MaskGroupsDemo() {
   // MixGradePixel blends in the same ACEScc domain with an R8 coverage weight.
   const effective = (base:number) => global+coverage(base)*ev[1];
   const signed = (value:number) => `${value>=0?'+':''}${value.toFixed(2)} EV`;
-  return <Frame title={['图层与蒙版组 · 交互示例', 'Layers & Mask Groups · Interactive Example']}>
+  return <Frame title={['图层（蒙版组）：交互示例', 'Mask Groups: Interactive Example']}>
     <div className={styles.maskDemo}>
       <div className={styles.groups}><div className={styles.sectionTitle}><strong>{t(['蒙版组', 'Mask Groups'])}</strong><span aria-hidden="true">＋</span></div>
         {names.map((name,i)=><section key={i} className={`${styles.group} ${selected===i?styles.selectedGroup:''}`}>
@@ -245,17 +245,17 @@ export function MaskGroupsDemo() {
           </div>
           {expanded[i]&&(i===1&&hasMask?<div className={styles.maskRow}>
             <span className={`${styles.maskThumb} ${inverted?styles.invertedThumb:''}`} />
-            <button type="button" className={styles.groupName} onClick={()=>setSelected(1)}>{t(['径向', 'Radial'])}<small>{!maskEnabled?t(['关闭 · ', 'Off · ']):''}{opacity}% {t(['不透明度', 'opacity'])}{inverted?` · ${t(['已反相', 'Inverted'])}`:''}</small></button>
+            <button type="button" className={styles.groupName} onClick={()=>setSelected(1)}>{t(['径向', 'Radial'])}<small>{!maskEnabled?t(['关闭，', 'Off, ']):''}{opacity}% {t(['不透明度', 'opacity'])}{inverted?`, ${t(['已反相', 'Inverted'])}`:''}</small></button>
             <button type="button" aria-label={t(['反相径向蒙版', 'Invert radial mask'])} aria-pressed={inverted} onClick={()=>setInverted(v=>!v)}><Icon name="invert" /></button>
             <button type="button" aria-label={t(['删除径向蒙版', 'Delete radial mask'])} onClick={()=>setHasMask(false)}><Icon name="trash" /></button>
           </div>:<p className={styles.noMasks}>{t(['无蒙版', 'No masks'])}</p>)}
         </section>)}
       </div>
       <div className={styles.maskContext}>
-        <strong>{t(names[selected])} · {t(['色调', 'Tone'])}</strong>
+        <strong>{t(names[selected])}：{t(['色调', 'Tone'])}</strong>
         <label className={styles.rangeLabel} htmlFor={`${id}-ev`}>{t(['曝光', 'Exposure'])}<output>{signed(ev[selected])}</output></label>
         <input id={`${id}-ev`} type="range" min="-1" max="1" step="0.1" value={ev[selected]} onChange={e=>setEv(prev=>prev.map((v,i)=>i===selected?Number(e.target.value):v))} />
-        {selected===1&&(hasMask?<fieldset><legend>{t(['蒙版 · 径向', 'Mask · Radial'])}</legend>
+        {selected===1&&(hasMask?<fieldset><legend>{t(['蒙版：径向', 'Mask: Radial'])}</legend>
           <label><input type="checkbox" checked={maskEnabled} onChange={e=>setMaskEnabled(e.target.checked)} />{t(['启用', 'Enabled'])}</label>
           <label><input type="checkbox" checked={inverted} onChange={e=>setInverted(e.target.checked)} />{t(['反相', 'Invert'])}</label>
           <label className={styles.rangeLabel} htmlFor={`${id}-opacity`}>{t(['不透明度', 'Opacity'])}<output>{opacity}%</output></label>
