@@ -27,18 +27,17 @@ Alcedo Studio 是一款基于 **C++20** 与 **Qt 6 QML / Qt Quick** 构建的数
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │ 原生计算与着色器调用
 ┌───────────────────────────────────▼────────────────────────────────────┐
-│                    跨平台 GPU 硬件加速管线 (GPU Pipeline)               │
-│  ├─ Windows: NVIDIA CUDA 原生核函数 (FP32 并行计算)                   │
-│  ├─ macOS: Apple Silicon Metal 统一内存计算着色器                     │
-│  └─ 通用平台: OpenCL 1.2 标准管线                                     │
+│                    GPU 管线 (Vulkan 1.3，Slang 计算着色器)              │
+│  ├─ Windows / Linux: 系统 Vulkan 驱动                                 │
+│  └─ macOS: 应用自带的 MoltenVK，Vulkan 运行在 Metal 上                │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │ 底层库与基础设施
 ┌───────────────────────────────────▼────────────────────────────────────┐
 │                       第三方引擎与基础设施 (Engines)                    │
-│  ├─ LibRaw (RAW 传感器解码与解拜耳)                                    │
+│  ├─ LibRaw (RAW 传感器解码；去马赛克在 GPU 上)                         │
 │  ├─ DuckDB (嵌入式非破坏性关系型元数据存储)                             │
 │  ├─ Lensfun (镜头与机身光学畸变校准数据库)                             │
-│  └─ ONNX Runtime (端侧轻量化视觉模型推理引擎)                          │
+│  └─ ONNX Runtime / DirectML / Core ML (AI 蒙版、AI 降噪、CLIP)         │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -47,7 +46,7 @@ Alcedo Studio 是一款基于 **C++20** 与 **Qt 6 QML / Qt Quick** 构建的数
 ## 核心子系统职责
 
 ### 1. 窗口与工作区路由（UI Shell & Navigation）
-- `main.cpp` 在应用启动时完成硬件加速检测、DuckDB 存储挂载、QML 单例与类型注册，通过 `engine.loadFromModule("Alcedo.Main", "Main")` 加载主窗口。
+- `main.cpp` 在打开窗口之前运行 Vulkan 启动检查，之后完成DuckDB 存储挂载、QML 单例与类型注册，通过 `engine.loadFromModule("Alcedo.Main", "Main")` 加载主窗口。
 - `WorkspaceHost` 作为工作区路由器，在 `图库工作区（LibraryWorkspace）` 与 `编辑器工作区（EditorWorkspace）` 之间进行视图切换，并在离开编辑器前确保未持久化的调整事务完整归档。
 
 ### 2. Sleeve 数字资产管理系统（DuckDB Backend）
@@ -60,9 +59,9 @@ Alcedo Studio 是一款基于 **C++20** 与 **Qt 6 QML / Qt Quick** 构建的数
 - 系统采用事务双写机制：滑块调整先追加记录至内存恢复日志以保证操作响应，随后在特定检查点异步持久化至 DuckDB 数据库，防止异常退出导致未保存的编辑丢失。
 
 ### 4. GPU 场景线性渲染管线（GPU Pipeline & RHI）
-- 图像解码后，数据统一提升至 16 位浮点 / 32 位浮点的高动态范围场景线性空间（ACEScg）。
+- 图像解码后，数据进入场景线性空间；调色节点在 ACEScc 中计算。
 - 结合 Qt Quick RHI（Rendering Hardware Interface），计算管线将渲染完成的浮点纹理提交给场景图视口合成器，避免多余的主机内存回读。
-- 完整的显示渲染变换（ACES 2.0 / OpenDRT）运行在管线末端，完成到目标显示色彩空间的映射。
+- 显示渲染变换（ALDRT、ACES 2.0 或胶片印片）运行在管线末端，完成到目标显示色彩空间的映射。GPU 后端的细节见 [GPU 后端](./gpu-backend.md)。
 
 ---
 

@@ -2,78 +2,82 @@
 sidebar_position: 1
 ---
 
-# 安装与环境准备
+import {GpuErrorDialogMock} from '@site/src/components/AppMocks';
 
-本文介绍 Alcedo Studio 的系统需求、安装步骤以及首次启动时的 GPU 硬件加速配置。
+# 安装
+
+Alcedo Studio 0.3.8 只认 Vulkan 1.3。装之前先确认你的显卡驱动支持它：这是这一版最常见的启动问题，而它通常只要更新一次驱动就能解决。
 
 ---
 
-## 系统与硬件需求
+## 系统要求
 
-以下列出支持的操作系统和推荐的硬件及加速后端：
-
-| 平台 | 操作系统 | 推荐硬件与加速后端 |
+| 平台 | 系统 | 显卡 |
 | --- | --- | --- |
-| **Windows** | Windows 10 / 11 64-bit (x64) | **NVIDIA GPU**（计算能力 6.0+，GTX 10 系列及以上 / RTX 系列），启用 **CUDA** 后端；<br/>其他独显或核显可使用 **OpenCL 1.2** 后端。 |
-| **macOS** | macOS 13.3 (Ventura) 或更高版本 | **Apple Silicon**（M1 / M2 / M3 / M4 系列芯片），原生搭载 **Metal** 统一内存加速。 |
+| Windows | Windows 10 或 11，x64 | 显卡和驱动支持 Vulkan 1.3 |
+| macOS | 13.3 或更高，Apple Silicon（M1 或更新） | 应用自带 MoltenVK，把 Vulkan 转到 Metal 上运行 |
+| Linux（实验性） | x86_64，glibc 2.35 及以上，Wayland 或 X11 | Vulkan 1.3 驱动；需要发行版的 `libvulkan1` 和 `libopengl0` |
 
-:::tip 关于内存与存储建议
-建议配备至少 16 GB 内存（处理 4500 万像素以上高解析度 RAW 建议 32 GB 以上）。图像库与缓存推荐存放在 NVMe 固态硬盘上，以降低缩略图加载与大图解码的 I/O 延迟。
-:::
+内存至少 8 GB；图库大的话，16 GB 用起来更从容。
+
+Linux 版目前只在软件 Vulkan 驱动（lavapipe）上跑过，还没在真实显卡驱动上验证。如果你在 Linux 显卡上试了，不管成功还是失败，都欢迎到 [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues) 告诉我。Linux 上暂时没有 AI 功能，应用内更新也不覆盖 AppImage。
 
 ---
 
 ## 下载与安装
 
-请前往官方发布渠道 [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases) 下载最新安装包：
+安装包在 [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases)。
 
-### Windows 安装
-1. 下载最新版 Windows 安装包（例如 `AlcedoStudio-Setup-x64.exe`）。
-2. 运行安装程序，按向导选择安装路径完成安装。
-3. 从开始菜单或桌面快捷方式启动 **Alcedo Studio**。
+**Windows**：运行安装程序，按向导完成。
 
-### macOS 安装
-1. 下载适合 Apple Silicon 的 `.dmg` 镜像文件。
-2. 双击打开镜像，将 **Alcedo Studio** 拖入系统的 `Applications`（应用程序）文件夹。
-3. 在启动台或访达中打开软件。
+**macOS**：打开 `.dmg`，把 Alcedo Studio 拖进“应用程序”。
 
----
+**Linux**：
 
-## 检查并配置 GPU 硬件加速
+```sh
+chmod +x AlcedoStudio-0.3.8-Linux-x86_64.AppImage
+./AlcedoStudio-0.3.8-Linux-x86_64.AppImage
+```
 
-Alcedo Studio 的核心图像渲染引擎依托 GPU 着色器与并行计算核。首次启动时，建议检查加速状态：
-
-1. 打开顶部菜单栏的 `设置（Settings）`，或在欢迎页点击右上角齿轮图标。
-2. 在左侧分类中选择 `加速（Acceleration）`。
-3. 查看当前激活的图像处理后端：
-   - **CUDA (Windows)**：针对 NVIDIA 显卡优化，基于原生 CUDA 核函数执行 FP32 浮点运算，支持神经网络去马赛克（Neural Engine）与多尺度滤波渲染。若系统检测到驱动不匹配或环境缺失，页面会给出明确的诊断日志。
-   - **Metal (macOS)**：利用 Apple Silicon 的统一内存架构与 Metal 计算着色器，减少主机与设备间的数据拷贝。
-   - **OpenCL (Windows / 通用)**：基于 OpenCL 1.2 标准实现，支持 AMD Radeon、Intel Arc 以及各类兼容显卡，提供基础硬件兼容性。
-4. **生效规则**：若切换了加速后端，请点击应用并**重启软件**，底层计算上下文与编译管线将在下次启动时重新加载。
+`alcedo-cli` 和主程序装在一起：Windows 在主程序旁边，macOS 在应用包里。用法见 [alcedo-cli](../automation/cli.md)。
 
 ---
 
-## 认识 `.alcd` 项目文件
+## 第一次启动
 
-Alcedo Studio 使用 `.alcd` 单文件项目管理你的工作空间：
+第一次启动时，Alcedo Studio 会在你的显卡上做一次 Vulkan 启动检查，所以会比平时多等几秒。显卡驱动或 Alcedo Studio 更新后，它会再检查一次。检查通过后，`设置 > 加速` 里会列出后端（Vulkan）、设备名、驱动版本和启动检查的结果。这一页只用来查看，没有可以切换的选项。
 
-- **引用型目录结构**：项目文件仅保存照片在磁盘上的物理路径、EXIF 缓存、调色参数、蒙版和 Git 式提交历史，**不会复制或打包原始图像文件**。
-- **请勿移动源照片**：请始终妥善保管原始 RAW / 位图文件的存储位置。若移动或重命名了源文件所在的硬盘文件夹，项目将提示资源未找到。
-- **备份与共享**：备份工程时，只需备份 `.alcd` 文件以及对应的原始照片文件夹。
+如果检查失败，或者运行中 GPU 出了无法恢复的错误（设备丢失、显存耗尽等），你会看到下面这个对话框。可以重试的错误会多一个 **重试** 按钮；否则只能 **退出**。
 
----
+<GpuErrorDialogMock />
 
-## 可选资源与配套工具
+- **显示详细信息** 展开具体的错误，比如设备不支持 Vulkan 1.3。
+- **日志文件** 一行给出日志的完整路径，可以选中复制。
+- **复制详细信息** 把错误复制到剪贴板。提交问题时，请把它和日志文件夹里的文件一起附上。日志文件夹也可以在 `设置 > 关于 > 打开日志文件夹` 打开。
+- **上一版本** 打开 [0.3.8 预览版](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview) 的下载页。它是最后一个带 CUDA、OpenCL 和 Metal 后端的版本。显卡实在没有 Vulkan 1.3 驱动时，可以先用它。
 
-安装完成后，你还可以根据实际工作需求配置以下资源：
-
-1. **官方 3D LUT 胶片模拟包**  
-   为减小安装包体积，官方调色 LUT 库采用按需分发。进入 `设置（Settings） → LUT（LUTs）`，点击下载并校验官方推荐的电影色彩与经典胶片模拟包。详见 [LUT 库与胶片模拟](../editing/lut-library.md)。
-2. **本地 AI 离线视觉模型**  
-   如果你希望使用离线图像内容自动识别与自然语言语义搜索，可在 `设置（Settings） → 本地内容识别（Local Content Recognition）` 下载轻量化视觉模型。详见 [本地模型管理](../ai/model-management.md)。
-3. **命令行工具 `alcedo-cli`**  
-   Windows 下随安装程序释放于软件主程序同级目录，macOS 位于应用包内。可用于编写无头批处理脚本或连接 GUI 协同自动化工作。详见 [智能体与 CLI 教程](../automation/cli.md)。
+Vulkan 启动失败，程序就停在这个对话框，不会换别的后端接着跑。需要旧后端的话，请装回 0.3.8 预览版。
 
 ---
 
-有关工作区布局，请参阅 [界面总览](./interface-overview.md)。
+## `.alcd` 项目文件
+
+一个项目就是一个 `.alcd` 文件，里面是 DuckDB 数据库：照片的路径、EXIF、评分、标签、每张照片的完整编辑历史和版本。源照片不会被复制进去，也不会被改动。
+
+所以备份时要备份两样东西：`.alcd` 文件，以及照片所在的文件夹。
+
+照片挪了位置怎么办，取决于你是怎么把它们放进项目的：
+
+- **导入** 的照片按绝对路径记录。源文件移走后，项目会把它显示为缺失。
+- **挂载** 的文件夹跟着磁盘走。照片在挂载的文件夹里改名或移动，编辑记录都还在。
+
+两者的区别见 [导入、挂载与整理](../library/import-and-organize.md)。
+
+---
+
+## 装好之后可以下载的东西
+
+- **官方 LUT 包**：`设置 > LUT 和色彩管理`。见 [LUT 库](../editing/lut-library.md)。
+- **AI 模型**（AI 蒙版、AI 降噪、CLIP 搜索）：`设置 > AI 模型`。每个模型有自己的许可证，下载前请看卡片上的说明。见 [AI 模型](../ai/model-management.md)。
+
+下一步：[界面总览](./interface-overview.md)。

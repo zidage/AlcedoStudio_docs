@@ -22,7 +22,7 @@ function Home(): ReactNode {
       title: translate({id: 'homepage.entry.editing.title', message: '图像编辑与色彩分级'}),
       description: translate({
         id: 'homepage.entry.editing.description',
-        message: 'RAW 解码、局部蒙版节点、CAT02 创意白平衡、3D LUT 编码与 ACES/OpenDRT 显示变换。',
+        message: 'RAW 解码与 AI 降噪、带 AI 蒙版的调色节点、色调曲线、检视卡片与取色、ALDRT 显示变换。',
       }),
       to: '/docs/editing/raw-and-geometry',
       linkLabel: translate({id: 'homepage.entry.editing.link', message: '查看编辑文档 →'}),
@@ -31,7 +31,7 @@ function Home(): ReactNode {
       title: translate({id: 'homepage.entry.library.title', message: '图库与资产管理'}),
       description: translate({
         id: 'homepage.entry.library.description',
-        message: '使用图库管理虚拟集合、星级评分、筛选和批量调整复用。',
+        message: '导入或挂载文件夹、星级与颜色标签、项目维护，以及复制调整和编辑预设。',
       }),
       to: '/docs/library/import-and-organize',
       linkLabel: translate({id: 'homepage.entry.library.link', message: '管理图库照片 →'}),
@@ -40,7 +40,7 @@ function Home(): ReactNode {
       title: translate({id: 'homepage.entry.ai.title', message: '本地 AI 与自动化'}),
       description: translate({
         id: 'homepage.entry.ai.description',
-        message: '使用本地 CLIP 模型生成内容标签、进行语义搜索，以及通过 alcedo-cli 自动化编辑。',
+        message: '在本机运行的 AI 蒙版、AI 降噪和 CLIP 搜索，以及通过 alcedo-cli 自动化编辑。',
       }),
       to: '/docs/ai/overview',
       linkLabel: translate({id: 'homepage.entry.ai.link', message: '了解 AI 能力 →'}),
@@ -49,7 +49,7 @@ function Home(): ReactNode {
       title: translate({id: 'homepage.entry.developer.title', message: '架构与开发者文档'}),
       description: translate({
         id: 'homepage.entry.developer.description',
-        message: 'DAG 提交历史、GPU 加速管线（CUDA/Metal/OpenCL）与 alcedo-cli 自动化。',
+        message: '提交历史、Vulkan GPU 管线、alcedo-cli 自动化，以及教程与 QML 源码的对照。',
       }),
       to: '/docs/developer/architecture-overview',
       linkLabel: translate({
@@ -73,7 +73,7 @@ function Home(): ReactNode {
           </Heading>
           <p className="alcedo-home-subtitle">
             <Translate id="homepage.hero.subtitle">
-              非破坏性 RAW 照片编辑与图库管理软件，提供 GPU 加速、调色节点和本地 AI 功能。
+              RAW 照片编辑与图库管理软件。每一步调整都记录在可以回退、可以分叉的历史里，源照片原样留在磁盘上。
             </Translate>
           </p>
           <div className="alcedo-home-actions">
@@ -117,8 +117,8 @@ function Home(): ReactNode {
             </Heading>
             <p className="alcedo-home-focus-text">
               <Translate id="homepage.focus.text">
-                Alcedo Studio 在 DuckDB 项目数据库中保存照片引用、调整参数和版本记录。图像处理管线使用场景线性色彩空间，并提供 ACES 和 OpenDRT 显示变换、分支版本管理与 GPU 加速。
-              </Translate>
+              Alcedo Studio 在 DuckDB 项目文件里保存照片路径、调整和版本历史。调色在场景线性空间里计算，最后由 ALDRT、ACES 2.0 或胶片印片形成显示画面。0.3.8 起，Windows、macOS 和 Linux 都用 Vulkan 渲染。
+            </Translate>
             </p>
           </div>
         </section>

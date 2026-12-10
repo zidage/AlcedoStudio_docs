@@ -2,98 +2,80 @@
 sidebar_position: 1
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+# alcedo-cli
 
-# 智能体交互与 alcedo-cli 命令行
-
-Alcedo Studio 随附命令行工具 **`alcedo-cli`**，可供脚本或 AI 智能体连接应用窗口、编辑照片和执行批处理。
+`alcedo-cli` 和 Alcedo Studio 装在一起：Windows 在主程序旁边（`alcedo-cli.exe`），macOS 在应用包里（`AlcedoStudio.app/Contents/MacOS/alcedo-cli`）。界面上能做的事，它基本都能做，所以无论是脚本、AI 智能体，还是在终端里的你，都可以用它批量处理照片。
 
 ---
 
-## 核心运行模式
+## 两种会话
 
-`alcedo-cli` 支持两种运行模式：
+```powershell
+alcedo-cli --help
+alcedo-cli --json session list     # 正在运行的窗口和后台会话
+alcedo-cli schema                  # 每个命令的参数和返回值
+```
+
+**后台会话** 没有窗口，适合批处理：
+
+```powershell
+alcedo-cli session start --headless --project 'D:\Photos\Iceland 2026.alcd'
+alcedo-cli --session <会话名> call search.query '{"text": "海边的日落"}'
+alcedo-cli --session <会话名> session stop
+```
+
+**接管窗口**：连到你正在用的 Alcedo Studio。修改之前，先取得控制权：
+
+```powershell
+alcedo-cli --session <会话名> call control.acquire '{"holder_name":"photo-assistant"}'
+# ... 编辑 ...
+alcedo-cli --session <会话名> call control.release '{}'
+```
+
+控制期间，你的编辑控件被锁定，但仍能平移、缩放、看示波器。智能体的会话卡片出现在任务岛和后台任务对话框顶部，点 **停止智能体** 按钮立即收回控制权。它做的每一处编辑都会在历史里标出来，带着它的备注。
+
+---
+
+## 命令一览
+
+用 `alcedo-cli call <命令> '<JSON 参数>'` 调用。参数的完整说明用 `alcedo-cli schema` 查看。
+
+| 分组 | 命令 |
+| --- | --- |
+| 项目 | `project.create`、`project.open`、`project.save`、`project.close` |
+| 项目维护 | `project.maintenance.scan`、`project.maintenance.findings`、`project.maintenance.remove_selected` |
+| 图库 | `library.import`、`library.list`、`library.info`、`library.stats`、`library.rate`、`library.delete`、`library.thumbnail`、`library.thumbnails`、`library.selection.get`、`library.selection.set` |
+| 颜色标签与待删除 | `library.color_label`、`library.color_labels`、`library.color_label_name.set`、`library.delete_mark` |
+| 影集 | `library.folders`、`library.folder.create`、`library.folder.rename`、`library.folder.move`、`library.folder.delete`、`library.link` |
+| 挂载 | `library.mounts`、`library.mount`、`library.sync`、`library.unmount`、`library.mount.locate`、`library.mount.locate_photo`、`library.mount.remove_missing`、`library.mounts.wait_idle`、`library.volumes.arrived` |
+| 编辑 | `editor.open`、`editor.close`、`editor.get`、`editor.set`、`editor.batch_set`、`editor.catalog`、`editor.actions`、`editor.history`、`editor.undo`、`editor.redo` |
+| 节点、曲线、LUT、胶片 | `nodes.list`、`nodes.set_visibility`、`curve.presets`、`lut.list`、`film.list` |
+| AI 降噪 | `denoise.set`、`denoise.status` |
+| 版本与预设 | `versions.list`、`versions.create`、`versions.branch`、`versions.checkout`、`versions.rename`、`versions.remove`、`presets.list`、`presets.save`、`presets.apply` |
+| 复制与粘贴 | `adjustments.items`、`adjustments.copy`、`adjustments.paste` |
+| 输出 | `render.preview`、`export.options`、`export.run`、`export.status` |
+| 搜索与标签 | `search.query`、`search.prewarm`、`labels.generate`、`labels.status`、`labels.cancel`、`labels.install_model`、`labels.activate_model` |
+| 任务与会话 | `tasks.list`、`tasks.wait`、`tasks.cancel`、`control.acquire`、`control.get`、`control.release`、`state.get`、`session.describe`、`session.ping`、`session.shutdown` |
+
+几个最近加入的：
+
+- `denoise.set` 为照片开关 AI 降噪（0.3.7）。
+- `presets.list`、`presets.save`、`presets.apply` 对应版本面板里的预设（0.3.7）。
+- `library.mount` 等挂载命令和“磁盘”区的菜单做同样的事；`tasks.cancel` 可以取消一次扫描（0.3.7、0.3.8）。
+- `library.folder.*` 和 `library.link` 管理影集，把照片链接进影集（0.3.8）。
+- `library.color_label`、`library.delete_mark` 读写颜色标签和待删除标记（0.3.6）。
+- `film.list` 列出胶片印片可用的胶片（0.3.5）。
+- `render.preview` 按照片原始版本自身的显影设置输出原图，所以对比时能看到镜头校正的效果（0.3.6）。
+
+---
+
+## 给 AI 智能体用
+
+[alcedo-skills](https://github.com/zidage/alcedo-skills) 仓库里的 `alcedo` 技能把这些命令教给智能体，让它按“渲染预览、看画面、调参数”的循环修图，而不是机械地套一组固定参数。安装时直接对智能体说 “Install the skill zidage/alcedo-skills”；在 Claude Code 里也可以运行：
 
 ```text
-[ alcedo-cli 命令行中枢 ]
-         │
-         ├─▶ 模式 1：GUI 协同伴随模式 (Companion Mode)
-         │     通过本地 RPC 连接已打开的桌面窗口，实时协同修图并在屏幕上同步反馈
-         │
-         └─▶ 模式 2：无头后台流水线 (Headless Pipeline Mode)
-               无需渲染 GUI 界面，独立在后台或服务器环境加载项目并执行批量导出
+/plugin marketplace add zidage/alcedo-skills
+/plugin install alcedo@alcedo-skills
 ```
 
----
-
-## 快速定位与基础指令
-
-- **Windows**：随安装包释放于主程序同级目录（`alcedo-cli.exe`）。
-- **macOS**：位于应用包内部（`AlcedoStudio.app/Contents/MacOS/alcedo-cli`）。
-
-在终端中运行以下指令核验环境：
-
-```powershell
-# 打印帮助信息
-alcedo-cli --help
-
-# 列出当前活动的会话 (GUI 窗口或已启动的无头会话)
-alcedo-cli --json session list
-
-# 查看完整的 API 规范与参数 Schema
-alcedo-cli schema
-```
-
----
-
-## 模式 1：连接 GUI 窗口与智能体协同
-
-<InterfaceMock kind="history" />
-
-当你正在 Alcedo Studio 桌面端精修照片时，AI 智能体可以通过 `alcedo-cli` 接入当前窗口协助工作：
-
-### 1. 安全控制权锁协议（Control Lock Protocol）
-为防止人工鼠标拖拽与机器人指令发生写入冲突，系统设计了严格的锁控制协议：
-1. **获取控制权**：智能体在发起任何修改前，必须先调用 `control.acquire`：
-   ```powershell
-   alcedo-cli --session <SESSION_NAME> call control.acquire '{"holder_name":"photo-assistant"}'
-   ```
-2. **界面状态变化**：控制权生效期间，桌面端界面的参数滑块将暂时锁定，顶部任务栏亮起智能体会话卡片。**此时你依然可以自由平移、缩放画布或观察示波器**。
-3. **执行调色指令**：智能体执行参数微调、切换分支版本或挂载 LUT，并在提交中附带修改理由（如“提升暗部细节，营造冷调电影感”）。
-4. **释放控制权**：操作结束或异常中断时，智能体调用 `control.release` 立即归还桌面控制：
-   ```powershell
-   alcedo-cli --session <SESSION_NAME> call control.release '{}'
-   ```
-5. **停止智能体会话**：点击桌面端状态栏中的 `停止（Stop）` 可中断智能体会话并收回控制权。
-
----
-
-## 模式 2：无头后台流水线（Headless Batch）
-
-在没有显示器或需要编写自动化工作流的服务器环境中，可启动无头独立会话：
-
-```powershell
-# 1. 启动无头会话并指定项目
-alcedo-cli session start --headless --project 'D:\Photos\2026_Studio.alcd'
-
-# 2. 调用 tasks.wait 等待后台批处理导出完成
-alcedo-cli --session <HEADLESS_SESSION> call tasks.wait '{"task_id":"<task-id>"}'
-
-# 3. 处理完毕后安全关闭会话并保存
-alcedo-cli --session <HEADLESS_SESSION> session stop
-```
-
----
-
-## 常用 API 能力速查
-
-通过 `alcedo-cli call <method> '<json_payload>'`，你可以编排几乎所有核心功能：
-
-| 模块类别 | 核心功能与能力说明 |
-| --- | --- |
-| **项目与图库** | `project.open` / `save`、`library.import`、星级评分、元数据读取与全局搜索。 |
-| **暗房编辑** | 检索参数目录（`editor.catalog`）、读取或批量写入曝光/白平衡/曲线参数、挂载 3D LUT。 |
-| **分支版本** | 创建命名分支（`versions.branch`）、切换版本分支、执行选择性参数粘贴。 |
-| **批处理任务** | 触发导出队列、监控长耗时任务进度并等待返回（`tasks.wait`）。 |
-
-有关配合 AI 智能体使用的说明，请参阅 [alcedo skill](https://github.com/zidage/alcedo-skills)。
+完整的命令参考（英文）在 [同一个仓库](https://github.com/zidage/alcedo-skills/blob/main/skills/alcedo/references/README.md) 里。

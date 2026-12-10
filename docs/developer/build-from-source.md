@@ -2,84 +2,72 @@
 sidebar_position: 2
 ---
 
-# 从源码编译与构建指南
+# 从源码构建
 
-本文档介绍如何在 Windows 与 macOS 上从源码编译构建 Alcedo Studio 及其配套工具 `alcedo-cli`。
+这一页列出构建 0.3.8 的要点。最新、最完整的步骤以主仓库的 [docs/build_from_source.md](https://github.com/zidage/AlcedoStudio/blob/main/docs/build_from_source.md) 为准，它和顶层 `CMakeLists.txt`、`CMakePresets.json` 保持同步。
 
 ---
 
-## 获取源码与第三方依赖
+## 前置要求
 
-Alcedo Studio 使用 Git Submodule 管理部分第三方库（如 LibRaw 等），克隆时需添加 `--recursive` 标志：
+| 项 | 要求 |
+| --- | --- |
+| 平台 | Windows 10/11 x64（MSVC）、Apple Silicon 上的 macOS 13.3+、或 Linux x86_64 |
+| GPU 后端 | 只有 Vulkan。每个平台都构建 Vulkan 后端 |
+| Vulkan 工具 | Slang（`slangc`）、`spirv-val`、volk、VulkanMemoryAllocator。Windows 从 vcpkg 获取；macOS 和 Linux 用 `scripts/install_vulkan_tools_macos.sh` 或 `scripts/install_vulkan_tools_linux.sh` 安装，再设置 `ALCEDO_VULKAN_TOOLS_DIR` |
+| 构建工具 | CMake 3.21+、Ninja、Git |
+| Qt | 6.3+，需要 `Core`、`LinguistTools`、`Svg`、`Widgets`、`Quick`、`Qml`、`QuickControls2`、`QuickDialogs2`、`QuickEffects`、`ShaderTools`、`GuiPrivate`、`OpenGL`；构建测试时还要 `Test` |
+| Windows | Visual Studio 2022（MSVC x64） |
+| macOS | Xcode Command Line Tools 和 Homebrew 依赖 |
+
+---
+
+## 子模块
 
 ```bash
-git clone --recursive https://github.com/zidage/AlcedoStudio.git
-cd AlcedoStudio
-git submodule update --init --recursive
+git submodule update --init --recursive \
+  alcedo_studio/src/third_party/lensfun \
+  alcedo_studio/src/third_party/libultrahdr \
+  alcedo_studio/src/third_party/metal-cpp
+git submodule update --init alcedo_studio/src/third_party/QuickQanava
 ```
 
-### 必备基础环境
-- **C++20 兼容编译器**：
-  - Windows: Visual Studio 2022 (MSVC v143 或更高，推荐 17.8+)
-  - macOS: Xcode 15.0+ (Clang 15+)
-- **CMake** 3.28 或更高版本
-- **Ninja** 构建工具
-- **Qt 6.8+ / 6.9+**（必须包含 `qtdeclarative`、`qtquick`、`qtshadertools` 模块）
-- **GPU 开发套件**：
-  - Windows: NVIDIA CUDA Toolkit 12.0+（如启用 CUDA 模块）或 OpenCL 1.2 兼容 SDK
-  - macOS: macOS 13.3+ SDK (包含 Metal 支持)
+`metal-cpp` 在 macOS 上用于显示 Vulkan 的帧，不用于计算。
 
 ---
 
-## Windows 构建步骤 (MSVC + CUDA / OpenCL)
+## Windows
 
-在 Windows 上推荐使用仓库存放的 `msvc_env.cmd` 脚本初始化 Visual Studio 环境与 CMake 预设：
+先用封装脚本注入 MSVC 环境变量，再按预设配置和构建：
 
 ```powershell
-# 1. 配置 Debug 构建预设 (根据本机实际路径替换 CMAKE_PREFIX_PATH)
-cmd /c scripts\msvc_env.cmd --preset win_debug -DCMAKE_PREFIX_PATH="D:/Qt/6.9.3/msvc2022_64/lib/cmake"
+.\vcpkg\bootstrap-vcpkg.bat
+.\vcpkg\vcpkg.exe install "libarchive[lzma]:x64-windows"
 
-# 2. 编译主程序与 CLI 工具
-cmd /c scripts\msvc_env.cmd --build --preset win_debug --target alcedo_main alcedo_cli --parallel 8
-
-# 3. 运行目标模块单元测试 (例如曝光算子测试)
-ctest --test-dir build/debug -R test_exposure_op --output-on-failure
+cmd /c scripts\msvc_env.cmd --preset win_debug `
+  -DCMAKE_PREFIX_PATH="D:/Qt/6.9.3/msvc2022_64/lib/cmake"
+cmd /c scripts\msvc_env.cmd --build --preset win_debug --parallel 8
 ```
 
-### Release 与安装打包
-```powershell
-# 配置并编译 Release
-cmd /c scripts\msvc_env.cmd --preset win_release -DCMAKE_PREFIX_PATH="D:/Qt/6.9.3/msvc2022_64/lib/cmake"
-cmd /c scripts\msvc_env.cmd --build --preset win_release --parallel 8
-
-# 打包安装程序 (WiX / NSIS)
-powershell -ExecutionPolicy Bypass -File scripts/package_windows.ps1 -BuildDir build/release -Preset win_release
-```
+发布构建用 `win_release`（默认不构建测试），测试用 `win_release_test`。DuckDB 的 FTS 扩展从本地安装打包：找不到 `fts.duckdb_extension` 时，先运行 `duckdb -c "INSTALL fts;"`。
 
 ---
 
-## macOS 构建步骤 (Apple Silicon Metal)
+## Linux
 
 ```bash
-# 1. 配置与构建 Debug
-cmake --preset macos_debug
-cmake --build --preset macos_debug --target alcedo_main alcedo_cli
-
-# 2. 运行测试套件
-ctest --test-dir build/macos-debug --output-on-failure
-
-# 3. Release 打包为 DMG 镜像
-cmake --preset macos_release
-cmake --build --preset macos_release
-cd build/macos-release && cpack -G DragNDrop
+git submodule update --init alcedo_studio/src/third_party/lensfun alcedo_studio/src/third_party/QuickQanava
+git submodule update --init --recursive alcedo_studio/src/third_party/libraw alcedo_studio/src/third_party/libultrahdr alcedo_studio/src/third_party/grpc alcedo_studio/src/third_party/protobuf
+scripts/install_vulkan_tools_linux.sh "$HOME/vulkan_tools"
+export ALCEDO_VULKAN_TOOLS_DIR="$HOME/vulkan_tools"
+cmake --preset linux_release
+cmake --build --preset linux_release --target alcedo_main
 ```
+
+开始前用 `vulkaninfo --summary` 确认驱动提供 Vulkan 1.3。Lensfun 从子模块构建，请不要用系统的 Lensfun 代替。`scripts/package_linux_appimage.sh` 用同一个预设打 AppImage，`scripts/verify_linux_appimage.sh` 检查它；要让 AppImage 在 glibc 2.35 上启动，请在 Ubuntu 22.04 上构建。
 
 ---
 
-## 验证与输出路径
+## macOS
 
-编译完成后，二进制目标产物位于对应的构建目录中：
-- 主应用：`build/<preset>/bin/alcedo_main`
-- 命令行工具：`build/<preset>/bin/alcedo-cli`
-
-运行 `alcedo-cli --help` 或 `alcedo-cli schema` 即可验证底层 RPC 自动化服务接口是否正常就绪。
+macOS 的步骤（Homebrew 依赖、Vulkan 工具、预设）见主仓库文档。应用包里自带 MoltenVK，用户不需要另装 Vulkan。
