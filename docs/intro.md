@@ -27,7 +27,7 @@ RAW 文件（只读）
 
 除了最后两步，整条管线都在场景线性空间里计算，曝光加一挡就是光量翻倍。显示变换是最后才把画面压进你的显示器能显示的范围，所以同一套调整可以输出 SDR，也可以输出 HDR。
 
-所有 GPU 计算都走 Vulkan。Windows、macOS 和 Linux 用的是同一套着色器代码。
+Windows、macOS 和 Linux 都用 Vulkan 渲染，显卡和驱动需要支持 Vulkan 1.3。
 
 ---
 

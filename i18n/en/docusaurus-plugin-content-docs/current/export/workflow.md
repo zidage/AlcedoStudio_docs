@@ -119,6 +119,4 @@ Alcedo Studio natively supports the **Ultra HDR JPEG** standard:
 3. Each entry goes through **Queued**, **Exporting** and **Done**; on an error it shows **Failed**, and when the source file can't be found it shows **Missing**.
 4. When the source file of a photo is missing, the photo stays in the queue marked "Missing", and the other photos export as usual.
 
-Photos with [AI Denoise](../editing/raw-and-geometry.md) on run the model during export. Within one export, GPU memory and the AI Denoise session are kept between photos, so the more photos there are, the faster each one is on average; the first photo is a bit slower because the model session has to start. A photo with an AI Denoise error shows the cause in the queue and offers **Turn Off AI Denoise**; once you turn it off, the photo is queued again.
-
-Before the export starts, the editor releases the GPU memory it holds and gets it back after the export ends. The quality and resolution of the export aren't affected.
+Photos with [AI Denoise](../editing/raw-and-geometry.md) on run the model during export. The more photos there are, the faster each one is on average; the first photo is a bit slower. A photo with an AI Denoise error shows the cause in the queue and offers **Turn Off AI Denoise**; once you turn it off, the photo is queued again.

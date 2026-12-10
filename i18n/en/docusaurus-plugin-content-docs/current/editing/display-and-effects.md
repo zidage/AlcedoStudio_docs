@@ -32,19 +32,17 @@ The highlights of ALDRT (the Alcedo display transform) follow Kodak 5207 negativ
 
 | Slider | Range | Default | What it does |
 | --- | --- | --- | --- |
-| Contrast | 0.80 to 1.80 | 1.20 | Slope of the tone curve below the shoulder |
-| Mid Grey | 0.060 to 0.180 | 0.100 | The display output for a scene grey of 0.18, relative to reference white |
-| Purity | 0.50 to 2.00 | 1.28 | Purity factor before dye coupling |
-| Highlight Roll-off | 0.50 to 3.00 | 1.28 | The power applied to dye coupling: a higher value takes purity out of the highlights earlier |
-| Dye Coupling | 0.80 to 1.00 | 1.00 | How much of the dye coupling is applied |
-| Hue Flow | 0.00 to 2.00 | 0.80 | How fast hues shift while the shoulder compresses |
-| Gamut Hue Flow | 0.00 to 2.00 | 0.70 | How fast hues shift while the display gamut cuts purity |
+| Contrast | 0.80 to 1.80 | 1.20 | Contrast of the midtones |
+| Mid Grey | 0.060 to 0.180 | 0.100 | How bright 18% grey is on screen; a higher value gives a brighter image |
+| Purity | 0.50 to 2.00 | 1.28 | How much purity vivid colors keep |
+| Highlight Roll-off | 0.50 to 3.00 | 1.28 | A higher value makes bright colors fade toward white sooner |
+| Dye Coupling | 0.80 to 1.00 | 1.00 | How much bright colors fade; lower it for less fading |
+| Hue Flow | 0.00 to 2.00 | 0.80 | How fast hues shift as highlights are compressed, for example red turning orange-yellow in the highlights |
+| Gamut Hue Flow | 0.00 to 2.00 | 0.70 | How fast hues shift when colors outside the display gamut are brought back in |
 
-Highlight Roll-off has two defaults. A new display transform uses 1.28: before ALDRT shipped (2026-12-03) we lowered it from 1.90 so that skies and other bright colors keep a bit more purity. Documents saved before 0.3.8, including photos that used OpenDRT, have no stored value for it and read as 1.90. So the highlights of older photos may fade a little earlier than those of new photos; to make them match, drag it to 1.28. The lower limit of Dye Coupling is 0.80: below that, light colors near the peak would get darker as exposure goes up.
+Photos edited before 0.3.8 (including photos that used OpenDRT) show with Highlight Roll-off at 1.90; new photos start at 1.28. To make an older photo match the newer ones, drag it to 1.28.
 
 The sliders have no units. Double-click a slider to reset it.
-
-ALDRT is written from published papers and specifications. The acknowledgements are in the [README](https://github.com/zidage/AlcedoStudio#acknowledgements) of the main repository.
 
 ---
 

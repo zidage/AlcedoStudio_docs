@@ -9,7 +9,7 @@ import {ColorWheelsMock} from '@site/src/components/SourceMocks';
 
 **色调** 和 **外观** 两页是你花时间最多的地方。它们属于当前选中的节点：在 Develop 里调就作用于全图，在带蒙版的 Color Grade 里调就只作用于蒙版范围。
 
-调色在 ACEScc 里计算，场景值保留到最后一步才交给显示变换，所以曝光推过头的高光，往回拉时还在。
+调整的结果一直保留到最后一步才交给显示变换，所以曝光推过头的高光，往回拉时还在。
 
 ---
 

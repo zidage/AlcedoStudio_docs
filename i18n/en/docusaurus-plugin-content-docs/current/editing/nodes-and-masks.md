@@ -96,7 +96,7 @@ Expand **Luminance/Hue Range** in the mask panel:
 | Hue softness | 0.5° to 90° | 12° |
 | Saturation Threshold | 1.5 to 20 | 3 |
 
-The saturation threshold is measured as OkLCh chroma. Pixels paler than the threshold aren't selected by the hue range. That way grey walls and white clouds don't get pulled in because of a slight color cast.
+Pixels paler than the saturation threshold aren't selected by the hue range. That way grey walls and white clouds don't get picked up just because they have a slight tint.
 
 You can drag the handles of the range bar, hold `Shift` while you drag for fine control, or move them with the arrow keys and the mouse wheel. You can add a range while you create a new AI mask. You can also change the range of a saved AI mask by selecting it, without loading the model.
 

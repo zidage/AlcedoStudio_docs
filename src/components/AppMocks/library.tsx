@@ -30,7 +30,6 @@ export function LibrarySidebarMock(): ReactNode {
   const t = useT();
   const [selected, setSelected] = useState('m1');
   const [menu, setMenu] = useState<string | null>(null);
-  const [card, setCard] = useState(true);
 
   const rowButton = (r: Row) => <div key={r.id} style={{position: 'relative'}}>
     <button type="button" className={`${styles.treeRow} ${selected === r.id ? styles.treeRowOn : ''} ${r.offline ? styles.offline : ''}`}
@@ -75,12 +74,6 @@ export function LibrarySidebarMock(): ReactNode {
           <div className={styles.treeHeader}>{t(['影集', 'Collections'])}<span style={{marginLeft: 'auto'}} title={t(['新建影集', 'New collection'])}><Icon name="plus" size={13} /></span></div>
           {LIBRARY_ROWS.map(rowButton)}
           <div className={styles.treeHeader}>{t(['磁盘', 'Disk'])}<span style={{marginLeft: 'auto'}} title={t(['挂载文件夹', 'Mount Folder'])}><Icon name="plus" size={13} /></span></div>
-          {card && <div style={{margin: '0.2rem 0.35rem', padding: '0.45rem', border: '1px solid #3a3e43', borderRadius: 7, background: '#212121', display: 'grid', gap: 4}}>
-            <div className={styles.row} style={{padding: 0}}><span><Icon name="disk" size={14} /> NIKON Z 6III <span className={styles.muted}>F:</span></span>
-              <button type="button" className={styles.iconButton} aria-label={t(['关闭', 'Close'])} onClick={() => setCard(false)}><Icon name="x" size={12} /></button></div>
-            <span className={styles.chips}><span className={styles.chip}>DCIM</span></span>
-            <div className={styles.actions}><button type="button" className={styles.button}>{t(['导入...', 'Import...'])}</button><button type="button" className={styles.button}>{t(['挂载...', 'Mount...'])}</button></div>
-          </div>}
           {VOLUMES.map((v) => <div key={v.id}>
             <div className={`${styles.treeRow} ${v.offline ? styles.offline : ''}`} style={{cursor: 'default'}}>
               <Icon name="disk" size={15} /><span>{v.name}</span><span className={styles.treeCount}>{v.offline ? t(['离线', 'Offline']) : v.point}</span>
@@ -301,7 +294,7 @@ export function SettingsMock(): ReactNode {
   const t = useT();
   const [cat, setCat] = useState(1);
   return <Frame title={['设置', 'Settings']}
-    hint={['界面示意：左侧分类的顺序依据 SettingDialog.qml；只有“默认行为”和“加速”两页填了内容，设备名为示例', 'Interface demo: the category order follows SettingDialog.qml; only Default Behavior and Acceleration have content, and the device name is an example']}>
+    hint={['界面示意：只有“默认行为”和“加速”两页填了内容，设备名为示例', 'Interface demo: only Default Behavior and Acceleration have content, and the device name is an example']}>
     <div className={styles.panelDemo} style={{gridTemplateColumns: '170px minmax(0, 1fr)'}}>
       <div className={styles.tree}>{CATEGORIES.map((c, i) => <button type="button" key={i} className={`${styles.treeRow} ${i === cat ? styles.treeRowOn : ''}`} onClick={() => setCat(i)}>{t(c)}</button>)}</div>
       <div className={styles.panel}>

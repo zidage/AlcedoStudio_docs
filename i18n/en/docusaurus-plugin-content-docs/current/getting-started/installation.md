@@ -20,7 +20,7 @@ Alcedo Studio 0.3.8 runs on Vulkan 1.3 only. Before you install, check that your
 
 You need at least 8 GB of memory. With a large library, 16 GB gives you more room.
 
-So far the Linux build has only run on a software Vulkan driver (lavapipe). It hasn't been tested on a real GPU driver yet. If you try it on a Linux GPU, please tell me in [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues), whether it works or not. Linux has no AI features for now, and in-app updates don't cover the AppImage.
+The Linux build hasn't been tested on real GPU drivers yet. If you try it on Linux, whether it works or not, please report it on [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues). Linux has no AI features for now, and in-app updates don't cover the AppImage.
 
 ---
 

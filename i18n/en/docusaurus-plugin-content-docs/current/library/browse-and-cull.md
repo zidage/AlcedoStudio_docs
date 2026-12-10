@@ -22,8 +22,6 @@ Grouped views (for example, grouped by capture date) always use the classic grid
 
 The zoom slider at the top right of the grid has 8 steps. When you zoom, the photo you're looking at stays in place. `Ctrl` + scroll wheel zooms too: scroll forward to show fewer, larger photos.
 
-0.3.6 was measured on a test library of 2,943 photos: one scroll step in the justified rows layout went from 72 ms to 4.6 ms, and restoring cached thumbnails after a zoom went from 263 ms to 3 ms.
-
 ---
 
 ## Marks on a photo tile

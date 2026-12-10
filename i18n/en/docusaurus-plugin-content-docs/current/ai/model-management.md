@@ -6,11 +6,11 @@ sidebar_position: 3
 
 All the AI features of Alcedo Studio run on your computer, but the models don't ship with the installer: each model has its own license and size, and you decide which ones to install. They're all on one page, `Settings > AI Models`.
 
-| Model | Where it's used | Runs on |
-| --- | --- | --- |
-| AI Mask | [AI Mask](../editing/nodes-and-masks.md): selects the subject, people, sky, and objects you click, box or paint over | ONNX Runtime |
-| AI Denoise | [RAW Decode](../editing/raw-and-geometry.md): denoises and demosaics Bayer RAW | DirectML on Windows, Core ML (Neural Engine) on Apple Silicon |
-| CLIP | [Search](./search.md) and [AI Labels](./label-generation.md) | ONNX Runtime |
+| Model | Where it's used |
+| --- | --- |
+| AI Mask | [AI Mask](../editing/nodes-and-masks.md): selects the subject, people, sky, and objects you click, box or paint over |
+| AI Denoise | [RAW Decode](../editing/raw-and-geometry.md): denoises and demosaics Bayer RAW. On Windows it needs a graphics card with Direct3D 12; on a Mac it needs Apple silicon |
+| CLIP | [Search](./search.md) and [AI Labels](./label-generation.md) |
 
 The Linux version doesn't have these AI features yet.
 

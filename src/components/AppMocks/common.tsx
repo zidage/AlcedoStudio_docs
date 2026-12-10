@@ -68,7 +68,7 @@ export function Frame({title, hint, children, wide}: {title: Text; hint?: Text; 
       </header>
       {children}
       <figcaption>
-        {t(hint ?? ['界面示意：可以点击操作，数据为示例，布局依据 0.3.8 的 QML 源码', 'Interface demo: you can click it; the data are examples and the layout follows the 0.3.8 QML source'])}
+        {t(hint ?? ['界面示意：可以点击操作，数据为示例', 'Interface demo: you can click it; the data are examples'])}
       </figcaption>
     </figure>
   );

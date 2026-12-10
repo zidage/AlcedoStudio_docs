@@ -32,7 +32,6 @@ Other ways in:
 - **Import Images...** imports the single files you select into the collection that is selected now.
 - Dragging files or folders from File Explorer or Finder onto the grid or onto a collection also imports them. Dragging a folder always opens the dialog above.
 - The **+** next to the **Disk** heading always mounts.
-- When you insert a memory card or an external drive, a card appears at the top of the **Disk** section. It shows the disk name, the drive letter and whether there is a `DCIM` folder. Click **Import...** or **Mount...** to start from there.
 
 ### Duplicate files
 
@@ -100,8 +99,6 @@ A few rules protect you:
 - It removes entries from the project only. It never touches a photo file on disk.
 
 "Save source-change icons on Library thumbnails" is on by default. After a scan, source files that changed after the import carry a mark at the top left of the thumbnail.
-
-Project maintenance and duplicate import detection were contributed by ClearSights ([#1236](https://github.com/zidage/AlcedoStudio/pull/1236), [#798](https://github.com/zidage/AlcedoStudio/pull/798)).
 
 ---
 

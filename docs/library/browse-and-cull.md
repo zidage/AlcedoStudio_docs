@@ -22,8 +22,6 @@ import {LibraryInspectorDemo} from '@site/src/components/SourceMocks';
 
 网格右上方的缩放滑块有 8 档。缩放时，你正在看的那张照片会留在原位。`Ctrl` + 滚轮也能缩放：往前滚显示更少、更大的照片。
 
-0.3.6 在一个 2,943 张照片的测试图库上测过：自适应行布局滚动一格从 72 ms 降到 4.6 ms，缩放后恢复已缓存的缩略图从 263 ms 降到 3 ms。
-
 ---
 
 ## 照片卡片上的标记

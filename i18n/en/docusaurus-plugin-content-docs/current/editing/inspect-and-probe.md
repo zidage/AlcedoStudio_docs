@@ -21,7 +21,7 @@ There are five kinds of card:
 | Card | What it shows |
 | --- | --- |
 | Navigator | The whole photo. When you zoom in, a box marks the region the viewport shows. Click to move the view there, drag the box to pan, and scroll to zoom around the pointer |
-| Histogram | The distribution of the three RGB channels, filled and on a square-root scale, so one tall peak doesn't flatten everything else |
+| Histogram | The distribution of the three RGB channels, filled, and one tall peak doesn't flatten everything else |
 | Waveform | The horizontal axis is the horizontal position in the image; the vertical axis is the display-encoded RGB value, 0 at the bottom and 1 at the top, with guide lines at 25%, 50% and 75% |
 | RGB Parade | The three channels of the waveform drawn side by side, one column each for red, green and blue, so you can compare the heights of the channels |
 | Vectorscope | The distribution of hue and saturation, in a square. Click `1×` at the right of the title to switch to `2×`, which makes low-saturation images easier to read |

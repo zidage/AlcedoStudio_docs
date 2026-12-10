@@ -143,7 +143,7 @@ export function AldrtPanelMock(): ReactNode {
   }, [vals]);
 
   return <Frame title={['显示变换：ALDRT', 'Display Transform: ALDRT']}
-    hint={['界面示意：滑块范围和默认值来自 aldrt_params.hpp，双击滑块恢复默认。右侧曲线只是帮你感受“对比度、中灰、高光滚降”的方向，并非 ALDRT 的真实曲线', 'Interface demo: slider ranges and defaults come from aldrt_params.hpp; double-click a slider to reset it. The curve on the right only shows the direction of Contrast, Mid Grey and Highlight Roll-off; it is not the real ALDRT curve']}>
+    hint={['界面示意：双击滑块恢复默认。右侧曲线只是帮你感受“对比度、中灰、高光滚降”的方向，并非 ALDRT 的真实曲线', 'Interface demo: double-click a slider to reset it. The curve on the right only shows the direction of Contrast, Mid Grey and Highlight Roll-off; it is not the real ALDRT curve']}>
     <div className={styles.panelDemo}>
       <div className={styles.panel}>
         <div className={styles.panelHead}>{t(['显示变换', 'Display Transform'])}</div>
@@ -340,7 +340,7 @@ export function SelectiveColorMock(): ReactNode {
   const adjusted = (i: number) => hsl(BANDS[i].hue + bands[i].hue, clamp(70 + bands[i].chroma * 0.3, 0, 100) * 1, clamp(52 + bands[i].light * 0.25, 5, 95));
 
   return <Frame title={['外观：选择性色彩', 'Look: Selective Color']}
-    hint={['界面示意：色带名称、顺序、范围和默认色相平滑度来自源码；色块的颜色变化是近似的', 'Interface demo: band names, order, ranges and default hue smoothness follow the source; the color change of the swatches is approximate']}>
+    hint={['界面示意：色块的颜色变化是近似的', 'Interface demo: the color change of the swatches is approximate']}>
     <div className={styles.panelDemo}>
       <div className={styles.panel}>
         <div className={styles.panelHead}>{t(['选择性色彩', 'Selective Color'])}
@@ -432,7 +432,7 @@ export function AiMaskMock(): ReactNode {
   const weight = useMemo(() => (u: number, v: number) => (sel.has(regionAt(u, v)) ? 1 : 0), [sel]);
 
   return <Frame title={['蒙版：新建 AI 蒙版', 'Mask: New AI Mask']}
-    hint={['界面示意：模型在这里换成了按区域划分的示例图。点上方四个按钮，或在照片上点选，红色叠层显示当前选区', 'Interface demo: the model is replaced by an example image split into regions. Use the four buttons or click the photo; the red overlay shows the current selection']}>
+    hint={['界面示意：示例照片按天空、太阳、远山、近景划分。点上方四个按钮，或在照片上点选，红色叠层显示当前选区', 'Interface demo: the example photo is split into sky, sun, far hills and foreground. Use the four buttons or click the photo; the red overlay shows the current selection']}>
     <div className={styles.panelDemo}>
       <div className={styles.panel}>
         <div className={styles.panelHead}>{t(['新建 AI 蒙版', 'New AI Mask'])}<span className={styles.iconButton} title={t(['关闭且不保存', 'Close without saving'])}><Icon name="x" size={14} /></span></div>

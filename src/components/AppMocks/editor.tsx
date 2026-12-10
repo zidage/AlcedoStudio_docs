@@ -181,7 +181,7 @@ export function EditorShellMock(): ReactNode {
   const liveRgb = live ? sceneColor(live.u, live.v, compare && live.u > 0.5 ? 'B' : 'A') : null;
 
   return <Frame wide title={['编辑器工作区', 'Editor workspace']}
-    hint={['界面示意：可以点击左侧工具轨、右侧页面标签和视口左上角的“对比”；数据为示例，布局依据 0.3.8 的 EditorWorkspace.qml', 'Interface demo: click the rail on the left, the page tabs on the right, and Compare at the top left of the viewport. The data are examples; the layout follows EditorWorkspace.qml of 0.3.8']}>
+    hint={['界面示意：可以点击左侧工具轨、右侧页面标签和视口左上角的“对比”，数据为示例', 'Interface demo: click the rail on the left, the page tabs on the right, and Compare at the top left of the viewport. The data are examples']}>
     <div className={styles.shell}>
       <div className={styles.toolbar}>
         <Icon name="list" />

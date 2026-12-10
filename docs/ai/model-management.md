@@ -6,11 +6,11 @@ sidebar_position: 3
 
 Alcedo Studio 的 AI 功能全部在你的电脑上运行，但模型不随安装包附带：每个模型有自己的许可证和大小，由你决定装哪些。它们集中在 `设置 > AI 模型` 一页。
 
-| 模型 | 用在哪里 | 运行方式 |
-| --- | --- | --- |
-| AI 蒙版 | [AI 蒙版](../editing/nodes-and-masks.md)：选择主体、人物、天空，以及你点选、框选或涂抹经过的物体 | ONNX Runtime |
-| AI 降噪 | [RAW 解码](../editing/raw-and-geometry.md)：为 Bayer RAW 降噪并去马赛克 | Windows 上 DirectML，Apple Silicon 上 Core ML（神经网络引擎） |
-| CLIP | [搜索](./search.md) 和 [AI 标签](./label-generation.md) | ONNX Runtime |
+| 模型 | 用在哪里 |
+| --- | --- |
+| AI 蒙版 | [AI 蒙版](../editing/nodes-and-masks.md)：选择主体、人物、天空，以及你点选、框选或涂抹经过的物体 |
+| AI 降噪 | [RAW 解码](../editing/raw-and-geometry.md)：为 Bayer RAW 降噪并去马赛克。Windows 需要支持 Direct3D 12 的显卡，Mac 需要 Apple Silicon |
+| CLIP | [搜索](./search.md) 和 [AI 标签](./label-generation.md) |
 
 Linux 版暂时没有这些 AI 功能。
 

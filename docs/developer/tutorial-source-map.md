@@ -73,10 +73,3 @@ main.cpp ─ Vulkan 启动检查 ─ Alcedo.Main / Main.qml
 | `SettingsMock` | `SettingDialog.qml`、`RawImportLookSettingsSection.qml` |
 
 `src/components/InterfaceMock/` 和 `src/components/SourceMocks/` 是 0.3.3 时期的静态示意，部分页面（导出、LUT、蒙版组、复制调整、相册检查器）仍在使用。
-
----
-
-## 核对时发现的出入
-
-- 0.3.8 的更新说明写着“错误统一显示在一个提示中，包含原因和可复制的详细信息”。按源码，底部提示（`NotificationSnackbar`）只显示错误标题；“显示详细信息”和“复制”出现在视口的渲染错误提示（`ViewportRenderAlert`）和 GPU 错误对话框（`BackendErrorDialog`）里。教程按源码描述。
-- `AcceleratorPreparationOverlay.qml` 仍写着“正在准备 OpenCL”，`WelcomeDialog.qml` 仍有“CUDA unavailable”对话框。Vulkan 版本里前者不会再显示，教程没有提到它们。

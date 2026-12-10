@@ -9,7 +9,7 @@ import {ColorWheelsMock} from '@site/src/components/SourceMocks';
 
 The **Tone** and **Look** pages are where you spend most of your time. They belong to the selected node: adjust them in Develop and they apply to the whole image; adjust them in a Color Grade with a mask and they apply only to the masked area.
 
-Grading is computed in ACEScc, and scene values are kept until the last step, where they go to the display transform. So highlights you pushed too far with exposure are still there when you pull them back.
+Your adjustments are kept in full until the last step, where they go to the display transform. So highlights you pushed too far with exposure are still there when you pull them back.
 
 ---
 

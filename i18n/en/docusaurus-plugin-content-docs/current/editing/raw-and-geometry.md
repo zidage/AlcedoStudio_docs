@@ -52,13 +52,13 @@ The processing of Alcedo Studio differs from Adobe Camera Raw and from the camer
 | Option | Description |
 | --- | --- |
 | Auto | The default. LMMSE for Bayer sensors, Neural for Fujifilm X-Trans |
-| LMMSE | Implemented from the paper by Zhang and Wu (2005). On a 6064 × 4040 frame it takes 12.0 ms, where the former RCD took 36.9 ms, and it uses about one ninth of the GPU memory of RCD |
-| Neural | A small network that runs on the GPU, distilled from DemosaicNet. It works for both Bayer and X-Trans |
+| LMMSE | The default for Bayer photos since 0.3.8, faster than the former RCD |
+| Neural | A neural network that runs on the GPU. It works for both Bayer and X-Trans |
 | Legacy | The traditional X-Trans interpolation. It shows only for X-Trans photos |
 
 0.3.8 removed RCD. Older photos that used RCD now show with LMMSE, and fine detail may change slightly.
 
-**Enable Highlight Reconstruction** is on by default. When one color channel clips and the others don't, it fills in the missing values with a local truncated Gaussian estimate (after Zhang and Brainard, 2004). 0.3.8 changed to this algorithm, so the color and transitions in clipped areas of older photos may differ from before.
+**Enable Highlight Reconstruction** is on by default. When one color channel clips and the others don't, it fills in the clipped channel from the others. 0.3.8 replaced highlight reconstruction, so clipped areas of older photos may show different colors and transitions.
 
 ---
 
@@ -66,7 +66,7 @@ The processing of Alcedo Studio differs from Adobe Camera Raw and from the camer
 
 AI Denoise uses a neural network to denoise and demosaic in one step. It works on Bayer RAW only. It suits high ISO, dark scenes and photos whose shadows need a large lift. On a clean low-ISO photo you'll barely see a difference, but rendering gets slower.
 
-**Before you start**: download the AI Denoise model in `Settings > AI Models > Editor Models`. On Windows it runs through DirectML on graphics cards that support Direct3D 12. On Apple Silicon Macs it uses the Neural Engine. Linux isn't supported yet.
+**Before you start**: download the AI Denoise model in `Settings > AI Models > Editor Models`. On Windows it needs a graphics card with Direct3D 12; on a Mac it needs Apple silicon. Linux isn't supported yet.
 
 **Turn it on**: turn on **AI Denoise** in the **RAW Decode** part. With the switch on, Method changes to a locked "AI Denoise" option. Turn the switch off to go back to your previous method. If you haven't downloaded the model yet, the switch takes you to the AI Models page.
 
@@ -83,9 +83,9 @@ During the render you first see the library preview. The steps are "Reading RAW"
 | AI Denoise model not installed | The model isn't in the model folder | Click **Manage** to download it, or turn off AI Denoise |
 | This GPU is too slow for AI Denoise | The estimated time is over the limit | Turn off AI Denoise. Until you restart, this GPU stays marked as too slow |
 | AI Denoise does not support this sensor | Pasted settings landed on an X-Trans photo, a monochrome RAW or a raster image | Turn off AI Denoise |
-| AI Denoise failed | An error at run time, for example out of GPU memory | Read the details on the card. After you turn it off, the photo renders with the normal demosaic |
+| AI Denoise failed | Something went wrong while processing this photo | Read the details on the card. After you turn it off, the photo renders with the normal demosaic |
 
-**In batches**: turn on AI Denoise on one photo, right-click and choose **Copy Adjustments**, check **RAW Decode**, then use **Paste Adjustments** on the other photos. The RAW Decode item includes the denoise switch, the demosaic method and highlight reconstruction. On export, the model runs for each photo that has denoise turned on. Within one export queue, the model session and GPU memory are kept between photos, which is faster when there are many photos.
+**In batches**: turn on AI Denoise on one photo, right-click and choose **Copy Adjustments**, check **RAW Decode**, then use **Paste Adjustments** on the other photos. The RAW Decode item includes the denoise switch, the demosaic method and highlight reconstruction. On export, the model runs for each photo that has denoise turned on.
 
 Library thumbnails are made with the normal demosaic. Only the editor and export show the denoised image.
 

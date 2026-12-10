@@ -32,7 +32,6 @@ import {ImportFolderMock, LibrarySidebarMock, ProjectMaintenanceMock} from '@sit
 - **导入图像...** 导入你选中的单个文件，放进当前选中的影集。
 - 把文件或文件夹从资源管理器、访达拖到网格或某个影集上，也会导入。拖文件夹时总会弹出上面的对话框。
 - **磁盘** 标题旁的 **+** 总是挂载。
-- 插入一张存储卡或移动硬盘时，**磁盘** 区顶部会出现一张卡片，显示磁盘名、盘符，以及有没有 `DCIM` 文件夹。点 **导入...** 或 **挂载...** 就从那里开始。
 
 ### 重复的文件
 
@@ -100,8 +99,6 @@ Alcedo Studio 在打开项目、窗口重新回到前台、目录里有文件变
 - 它只从项目里移除条目，磁盘上的照片文件一个也不会动。
 
 “在资料库缩略图上保存源文件更改图标”默认开启：扫描后，导入后被改过的源文件会在缩略图左上角带一个标记。
-
-项目维护和重复导入检测由 ClearSights 贡献（[#1236](https://github.com/zidage/AlcedoStudio/pull/1236)、[#798](https://github.com/zidage/AlcedoStudio/pull/798)）。
 
 ---
 

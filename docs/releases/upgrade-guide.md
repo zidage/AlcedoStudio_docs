@@ -24,13 +24,13 @@ sidebar_position: 1
 
 ### 显卡要求
 
-0.3.8 只用 Vulkan 渲染。CUDA、OpenCL 和 Metal 后端都已移除，Windows、macOS（通过 MoltenVK）和 Linux 共用同一套代码。你的显卡和驱动需要支持 Vulkan 1.3，所以升级前请先更新显卡驱动。详见 [安装](../getting-started/installation.md)。
+0.3.8 只用 Vulkan 渲染，CUDA、OpenCL 和 Metal 都已移除，Windows、macOS 和 Linux 都一样。你的显卡和驱动需要支持 Vulkan 1.3，所以升级前请先更新显卡驱动。详见 [安装](../getting-started/installation.md)。
 
 Vulkan 启动失败时，Alcedo Studio 会显示错误和日志文件后退出，不会退回到别的后端。错误对话框里的“上一版本”按钮会打开 0.3.8 预览版的下载页，那是最后一个带 CUDA、OpenCL 和 Metal 的版本。
 
 ### 许可证
 
-从 0.3.8 起，Alcedo Studio 以 Apache License 2.0 发布。0.1.2 到 0.3.8 预览版用的是 GPL-3.0。为了换许可证，源自 GPLv3 项目的代码全部被重写：去马赛克和高光重建依据公开论文实现，ALDRT 取代 OpenDRT，自研的 EXIF/XMP 读取器取代 Exiv2。应用下载的 AI 模型仍然是 GPL-3.0。
+从 0.3.8 起，Alcedo Studio 以 Apache License 2.0 发布，0.1.2 到 0.3.8 预览版用的是 GPL-3.0。应用下载的 AI 模型仍然是 GPL-3.0。
 
 ---
 

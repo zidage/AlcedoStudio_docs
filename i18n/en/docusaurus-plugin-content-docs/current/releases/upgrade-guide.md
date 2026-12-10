@@ -24,13 +24,13 @@ For delivered work whose look must stay the same, export it in 0.3.7 first, then
 
 ### GPU requirement
 
-0.3.8 renders with Vulkan only. The CUDA, OpenCL and Metal backends are gone, and Windows, macOS (through MoltenVK) and Linux share the same code. Your GPU and driver need to support Vulkan 1.3, so update your graphics driver before you upgrade. See [Installation](../getting-started/installation.md) for details.
+0.3.8 renders with Vulkan only; CUDA, OpenCL and Metal are gone, on Windows, macOS and Linux alike. Your GPU and its driver need Vulkan 1.3, so update the driver before you upgrade. See [Installation](../getting-started/installation.md).
 
 When Vulkan fails to start, Alcedo Studio shows the error and the log file, then quits. It doesn't fall back to another backend. The "Previous Release" button in the error dialog opens the download page of the 0.3.8 preview, the last release with CUDA, OpenCL and Metal.
 
 ### License
 
-From 0.3.8 on, Alcedo Studio is released under the Apache License 2.0. 0.1.2 through the 0.3.8 preview used GPL-3.0. To change the license, all code derived from GPLv3 projects was rewritten: demosaicing and highlight reconstruction are implemented from published papers, ALDRT replaces OpenDRT, and our own EXIF/XMP reader replaces Exiv2. The AI models that the app downloads are still GPL-3.0.
+From 0.3.8 on, Alcedo Studio is released under the Apache License 2.0; 0.1.2 through the 0.3.8 preview used GPL-3.0. The AI models that the application downloads are still GPL-3.0.
 
 ---
 

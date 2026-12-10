@@ -28,7 +28,7 @@ function Frame({title, children}: {title: Text; children: ReactNode}) {
   return <figure className={styles.frame} aria-label={t(title)}>
     <header className={styles.title}><b>Alcedo Studio</b><span>{t(title)}</span></header>
     {children}
-    <figcaption>{t(['界面示意：示例数据，控件位置参考 QML', 'Interface schematic: example data; the control layout follows QML'])}</figcaption>
+    <figcaption>{t(['界面示意：数据为示例', 'Interface schematic: the data are examples'])}</figcaption>
   </figure>;
 }
 

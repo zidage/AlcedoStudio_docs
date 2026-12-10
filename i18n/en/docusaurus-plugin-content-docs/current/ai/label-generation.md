@@ -6,7 +6,7 @@ sidebar_position: 4
 
 Alcedo Studio uses a local CLIP model to generate content labels for photos, and you can then filter the library by label. Before you generate labels, download a CLIP model in `Settings > AI Models` and activate it for the current project; see [AI Models](./model-management.md).
 
-Since 0.3.6, labels are generated from the preview embedded by the camera, about 16 times faster than before. While labels are generated, the editor releases its GPU memory.
+Since 0.3.6, labels are generated from the preview embedded by the camera, about 16 times faster than before.
 
 ---
 

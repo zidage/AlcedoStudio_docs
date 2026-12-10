@@ -20,7 +20,7 @@ Alcedo Studio 0.3.8 只认 Vulkan 1.3。装之前先确认你的显卡驱动支�
 
 内存至少 8 GB；图库大的话，16 GB 用起来更从容。
 
-Linux 版目前只在软件 Vulkan 驱动（lavapipe）上跑过，还没在真实显卡驱动上验证。如果你在 Linux 显卡上试了，不管成功还是失败，都欢迎到 [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues) 告诉我。Linux 上暂时没有 AI 功能，应用内更新也不覆盖 AppImage。
+Linux 版还没在真实的显卡驱动上验证过。如果你在 Linux 上试了，不管成功还是失败，都欢迎到 [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues) 反馈。Linux 上暂时没有 AI 功能，应用内更新也不覆盖 AppImage。
 
 ---
 

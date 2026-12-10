@@ -73,10 +73,3 @@ The demo components are in `src/components/AppMocks/` of this documentation repo
 | `SettingsMock` | `SettingDialog.qml`, `RawImportLookSettingsSection.qml` |
 
 `src/components/InterfaceMock/` and `src/components/SourceMocks/` are static sketches from the 0.3.3 period. Some pages still use them (export, LUTs, Mask Groups, copying adjustments, the album inspector).
-
----
-
-## Differences found while checking
-
-- The 0.3.8 release notes say "Errors show in one notice with the cause and details that you can copy". In the source, the notice at the bottom (`NotificationSnackbar`) shows only the error title; "Show Details" and "Copy" appear in the render error alert of the viewport (`ViewportRenderAlert`) and in the GPU error dialog (`BackendErrorDialog`). The tutorials follow the source.
-- `AcceleratorPreparationOverlay.qml` still says "Preparing OpenCL", and `WelcomeDialog.qml` still has a "CUDA unavailable" dialog. In the Vulkan version the former no longer shows; the tutorials don't mention them.

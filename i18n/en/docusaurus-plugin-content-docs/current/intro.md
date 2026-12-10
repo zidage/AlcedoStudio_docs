@@ -27,7 +27,7 @@ Editor viewport / export queue
 
 Apart from the last two steps, the whole pipeline works in scene-linear space, so +1 EV of exposure doubles the light. The display transform comes last and fits the image into the range your display can show. That's why the same adjustments can output SDR or HDR.
 
-All GPU work runs on Vulkan. Windows, macOS and Linux use the same shader code.
+Windows, macOS and Linux all render with Vulkan, so your GPU and driver need Vulkan 1.3.
 
 ---
 
