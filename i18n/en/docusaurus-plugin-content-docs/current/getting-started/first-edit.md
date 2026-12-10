@@ -4,70 +4,128 @@ sidebar_position: 3
 
 # Your First Edit
 
-This page takes one RAW photo through the whole process: create a project, import, adjust, compare, export. Pick a photo you know well, ideally one where you know how it "should" look. That way you can judge the change at every step.
+## 1 Scope
 
----
+This page uses one RAW photo to show the full workflow from a new project to an export. The steps are: create a project, import, check the RAW decode, adjust the tone and the color, compare, rate and export. It applies to Alcedo Studio 0.3.8.
 
-## 1. Create a project
+## 2 Overview
 
-1. Start Alcedo Studio and click **New Project…** on the welcome screen.
-2. Enter a project name, choose a folder and click **Create Project**.
+For this workflow, use a photo that you know well, that is, a photo whose correct appearance you know. Then you can judge the change at each step.
 
-Alcedo Studio creates an `.alcd` file in that folder and opens the Library. The project records only the paths of the photos and your edits. The source files stay on disk as they are.
+For the names of the panels in this workflow (Collections sidebar, tool rail, viewport, adjustment stack, filmstrip, inspector), refer to [Interface Overview](./interface-overview.md) and [Terms](../glossary.md).
 
-## 2. Import a photo
+## 3 Prerequisites
 
-Click **Import** at the bottom of the sidebar, choose **Import Images...** and pick a RAW. You can also drag files from File Explorer or Finder straight onto the Library grid.
+- Alcedo Studio is installed as given in [Installation](./installation.md);
+- Before you use AI Denoise, the AI Denoise model is downloaded in **Settings > AI Models**. This is necessary only if you turn on AI Denoise in 4.3.
 
-The import runs in the background, and the task island on the toolbar shows the progress. When the thumbnail appears, double-click it to open the Editor.
+## 4 Procedures
 
-If you want to add a whole folder to the project, read [Import, Mount and Organize](../library/import-and-organize.md). Import and mount are two different relationships, and it's worth a minute to learn the difference before you choose.
+### 4.1 Create a project
 
-## 3. Check the RAW decode
+Do these steps to create a project:
 
-Switch the stack on the right to **RAW Decode**:
+1. Start Alcedo Studio.
+2. On the welcome page, click **New Project…**.
+3. Type a project name.
+4. Select a folder.
+5. Click **Create Project**.
 
-- **White Balance**: "As Shot" by default. If the photo has a color cast, click the eyedropper next to the title (or press `W`), then click a spot in the photo that should be neutral grey. The mode changes to "Custom" and sets temperature and tint in one go.
-- **Lens Calibration**: turn on **Enable Lens Calibration**. "Auto-detect lens" finds a profile from the lens name and focal length in the EXIF.
-- **Method**: leave it on **Auto**. Bayer sensors use LMMSE, and Fujifilm X-Trans uses Neural.
-- **AI Denoise**: turn it on for high-ISO photos or photos where you'll lift the shadows a lot. The first time, download the model in `Settings > AI Models`. See [RAW Decode and AI Denoise](../editing/raw-and-geometry.md).
+Result: Alcedo Studio makes a `.alcd` file in the selected folder and then opens the Library workspace. The project records only the paths of the photos and the edits. The source files stay on the disk without changes.
 
-## 4. Adjust the tone
+### 4.2 Import a photo
 
-Switch to **Tone**. RAW photos imported since 0.3.6 already carry the "Cl. Digit" tone curve, so the image looks fairly bright straight away. From there:
+Do these steps to import a photo:
 
-1. Set the overall brightness with **Exposure** first. The slider goes from −5 to +5 EV; typing a value reaches ±10 EV.
-2. Pull **Highlights** negative to bring the sky back, and push **Shadows** positive to lift the dark areas. Highlights go down to −150 and Shadows up to +150, for high-contrast scenes.
-3. **Whites / Blacks** act only on the neutral-grey side, up to 3 stops, and set the two ends of the image.
-4. For more specific contrast, add points on the **Tone Curve**. Right-click a point to delete it.
+1. Click **Import** at the bottom of the Collections sidebar.
+2. Select **Import Images...**.
+3. Select a RAW photo.
 
-Double-click any slider to return it to its default. You can also click the value and type a number.
+You can also drag files from File Explorer or Finder into the photo grid.
 
-## 5. Adjust the color
+Result: The import runs in the background. The background task island on the toolbar shows the progress. When the thumbnail appears, double-click the thumbnail to open the Editor workspace.
 
-Switch to **Look**:
+NOTE: There are two methods to add a full folder to a project: **Import** and **Mount**. The two methods have different relations to the folder on the disk. [Import, Mount and Organize](../library/import-and-organize.md) gives the differences.
 
-- **White Balance** (this group is in the grading node and uses CAT02) suits creative warm or cool shifts, such as making dusk bluer.
-- **Saturation** and **Vibrance**. Newly imported photos start with Saturation at +15 to go with ALDRT.
-- **Selective Color** has eight bands: Red, Orange, Yellow, Green, Aqua, Blue, Purple, Magenta. For skin tones, Orange is usually enough.
-- **Color wheels**: Shadows (Lift), Midtones (Gamma), Highlights (Gain), Offset.
+### 4.3 Check the RAW decode
 
-Watch the histogram card on the left as you adjust. Move the pointer over the photo and the row above the filmstrip shows the RGB values of that point. Press `P` to pin the point; after that you can see how its values change with every adjustment. See [Inspect Cards and Color Probe](../editing/inspect-and-probe.md).
+In the adjustment stack, select the **RAW Decode** page. Do these steps to check the settings:
 
-## 6. Make a comparison
+1. Examine **White Balance**. The default mode is **As Shot**.
+2. If the photo has a color cast, click the eyedropper next to the **White Balance** title, or press `W`.
+3. Click a point in the photo that is neutral grey in the real scene. Result: The mode changes to **Custom**, and the temperature and the tint are set in one operation.
+4. Turn on **Enable Lens Calibration**. Result: **Auto-detect lens** finds a profile from the lens name and the focal length in the EXIF data.
+5. Examine **Method** and keep **Auto**. Result: Bayer sensors use LMMSE, and Fujifilm X-Trans sensors use the neural network (Neural).
+6. If the photo has a high ISO, or if the dark areas need a large increase in brightness, you can turn on **AI Denoise**.
 
-Click **Compare** at the top left of the viewport. A is "Unadjusted", B is "Current working state", and a divider you can drag sits between them. You can still zoom and pan while comparing; press `Ctrl+1` for actual pixels. Press `Esc` or click **Close** to return to editing.
+For AI Denoise, refer to [RAW Decode, AI Denoise and Geometry](../editing/raw-and-geometry.md).
 
-To keep two treatments side by side, open **Versions** on the tool rail, click **Branch from current commit**, and try another style in the new version. You can compare versions too. See [History, Versions and Presets](./edit-history-and-versions.md).
+### 4.4 Adjust the tone
 
-## 7. Rate it
+Since 0.3.6, newly imported RAW photos have the **Cl. Digit** tone curve by default. Thus the image is already quite bright before any adjustment. From this start point, select the **Tone** page and do these steps:
 
-Press `1` to `5` to rate the current photo, and `0` to clear the rating. You can also click the stars on the filmstrip title bar.
+1. Drag **Exposure** to set the overall brightness.
+2. Drag **Highlights** in the negative direction to recover the detail in the sky.
+3. Drag **Shadows** in the positive direction to make the dark areas brighter.
+4. Drag **Whites** and **Blacks** to set the two ends of the image. Each of these two sliders applies only to one side of neutral grey.
+5. For more specific contrast, click the **Tone Curve** to add points. To remove a point, right-click it.
 
-## 8. Export
+Table 1 gives the range of each slider. Double-click a slider to set it back to its default value. Click the value to type a number.
 
-1. Right-click the photo in the filmstrip or the Library and choose **Add to > Export Queue**. Or click **Add to Export Queue** at the bottom of the Library inspector; it switches straight to the **Export** page.
-2. Choose one under **Preset**, such as "Web" or "16-bit TIFF".
-3. Choose a folder under **Destination** and click **Export N Files**.
+### 4.5 Adjust the color
 
-The export runs in the background, so you can go on to the next photo. See [Export](../export/workflow.md) for details.
+Select the **Look** page and do these steps:
+
+1. Adjust **White Balance** to set a creative warm or cool color, for example a bluer dusk. This group is in the grading node and uses CAT02.
+2. Adjust **Saturation** and **Vibrance**. Table 1 gives the default value of **Saturation**.
+3. Adjust single color bands in **Selective Color**. There are eight bands: red, orange, yellow, green, aqua, blue, purple and magenta. For skin tones, an adjustment of **Orange** is usually sufficient.
+4. Adjust the color wheels: **Shadows (Lift)**, **Midtones (Gamma)**, **Highlights (Gain)** and **Offset**.
+
+During the adjustments, monitor the histogram card in the left panel. When the pointer is on the photo, the row above the filmstrip shows the RGB values of that position. Press `P` to pin the color sample at that position. After that, each adjustment shows the change of the values at that position. For color samples, refer to [Inspect Cards and Color Probe](../editing/inspect-and-probe.md).
+
+### 4.6 Compare the image before and after the adjustments
+
+Do these steps to compare the image before and after the adjustments:
+
+1. Click **Compare** at the top left of the viewport. Result: A is **Unadjusted**, B is **Current working state**, and a divider that you can drag is between them.
+2. Drag the divider to compare the two sides. During the comparison, you can zoom and pan. Press `Ctrl+1` to see the actual pixels.
+3. Press `Esc` or click **Close** to go back to the edit.
+
+### 4.7 Keep two treatments
+
+Do these steps to keep two treatments at the same time:
+
+1. On the tool rail, click **Versions**.
+2. Click **Branch from current commit**.
+3. In the new version, try a different style.
+
+Result: The two versions have no effect on each other. You can also compare versions. Refer to [History, Versions and Presets](./edit-history-and-versions.md).
+
+### 4.8 Rate the photo
+
+Press `1` to `5` to give the current photo a star rating. Press `0` to clear the star rating. You can also click the stars on the title bar of the filmstrip to set the star rating.
+
+### 4.9 Export
+
+Do these steps to export the photo:
+
+1. Right-click the photo in the filmstrip or in the Library workspace, and select **Add to > Export Queue**. Alternatively, click **Add to Export Queue** at the bottom of the inspector in the Library workspace. Result: After a click on **Add to Export Queue**, the inspector shows the **Export** page.
+2. In **Preset**, select a preset, for example **Web** or **16-bit TIFF**.
+3. In **Destination**, select a folder.
+4. Click **Export N Files**.
+
+Result: The export runs in the background. During the export, you can continue with the edit of the next photo. For more information about export, refer to [Export](../export/workflow.md).
+
+## 5 Parameters
+
+**Table 1 Tone and color sliders**
+
+| Control | Range | Description |
+| --- | --- | --- |
+| **Exposure** | Drag: −5 EV to +5 EV; type: −10 EV to +10 EV | Overall brightness |
+| **Highlights** | Minimum value −150 | For scenes with a high contrast |
+| **Shadows** | Maximum value +150 | For scenes with a high contrast |
+| **Whites** / **Blacks** | Maximum 3 EV | Applies only to one side of neutral grey |
+| **Saturation** | Default value for newly imported photos: +15 | The default value is set to match ALDRT |
+
+See also: [Interface Overview](./interface-overview.md), [History, Versions and Presets](./edit-history-and-versions.md), [Export](../export/workflow.md).

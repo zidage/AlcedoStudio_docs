@@ -77,7 +77,7 @@ export function LutControlsMock() {
       <div className={styles.master}><span>{t(['强度', 'Strength'])}</span><span>70%</span></div>
       <div className={styles.lutEncoding}><span>{t(['输入', 'Input'])}</span><span>ACEScc <span aria-hidden="true">⌄</span></span></div>
       <div className={styles.lutEncoding}><span>{t(['输出', 'Output'])}</span><span>ACEScc <span aria-hidden="true">⌄</span></span></div>
-      <div className={styles.remember}><span aria-hidden="true">☑</span>{t(['为此 LUT 记住设置', 'Remember for this LUT'])}</div>
+      <div className={styles.remember}><span aria-hidden="true">☑</span>{t(['为此 LUT 记住该设置', 'Remember for this LUT'])}</div>
     </div>
     <div className={styles.footer}><span className={styles.action}>{t(['浏览 LUT', 'Browse LUTs'])}</span><span>{t(['移除', 'Remove'])}</span></div>
   </Frame>;

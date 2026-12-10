@@ -6,100 +6,224 @@ import {ImportFolderMock, LibrarySidebarMock, ProjectMaintenanceMock} from '@sit
 
 # Import, Mount and Organize
 
-There are two ways to bring a folder into a project: **import** and **mount**. In both cases the photos stay where they are. The difference is who decides the structure. After an import, you organize the collections. After a mount, the collections follow the folders on disk.
+## 1 Scope
 
-If your photos are already sorted on disk by year or event, and you'll keep sorting them in File Explorer or Finder, mount. If you like to bring photos in first and then group and cull them in the app, import.
+This page gives the two ways to put a folder into a project (import and mount). It also describes the Collections sidebar, the sync rules between mounted folders and the disk, and project maintenance. This page applies to Alcedo Studio 0.3.8.
 
----
+## 2 Overview
 
-## Import or mount
+### 2.1 Import and mount
 
-Click **Import > Import Folder...** at the bottom of the sidebar. After you choose a folder, this dialog opens:
+[Import and mount](../glossary.md) are the two ways to put a folder into a project. The two ways do not move the photo files. The photos stay at their location. The two ways differ in the source of the collection structure:
 
-<ImportFolderMock />
+- After an import, you organize the collection structure in the application.
+- After a mount, the collection structure is the same as the folders on the disk.
 
-| | Import into Collection | Mount Folder |
+Use a mount if the photos on the disk are in "Year/Event" folders and you will continue to organize them in File Explorer or Finder. Use an import if you first put the photos into the project and then group and cull them in the application. Table 1 gives the differences between the two ways.
+
+**Table 1 Differences between import and mount**
+
+| Item | Import into Collection | Mount Folder |
 | --- | --- | --- |
-| Where the photos go | The collection you pick in the tree | The **Disk** section, grouped by disk |
-| Arrange freely | Yes: move and group them as you like later | No: the collections are the folders on disk |
-| Sync folder structure | Read once, at the time of import | Always follows the disk: new files, renames, moves and deletions sync |
-| File types | You can pick by type tags such as RAW / JPEG / TIFF | Every supported image in the mounted folder |
+| Location of the photos | The collection that you select in the tree | The **Disk** section, in groups by disk |
+| Arrange freely | Yes. You can move and group the photos later | No. The collections are the folders on the disk |
+| Sync folder structure | Read one time, at the import | Continuous sync with the disk: new files, name changes, moves and deletions are synchronized |
+| File types | Selection with type tags, for example RAW, JPEG and TIFF | All supported images in the mounted folder |
 
-If you check **Remember my choice**, the next **Import Folder...** skips this dialog and does what you chose last time. To get the dialog back, go to `Settings > Default Behavior > Import` and check **Ask every time**.
+### 2.2 Collections sidebar
 
-Other ways in:
-
-- **Import Images...** imports the single files you select into the collection that is selected now.
-- Dragging files or folders from File Explorer or Finder onto the grid or onto a collection also imports them. Dragging a folder always opens the dialog above.
-- The **+** next to the **Disk** heading always mounts.
-
-### Duplicate files
-
-An import skips files that are already in the collection. The summary at the end of the import gives the count, for example "120 imported, 8 duplicates skipped". If you really want to import the same file twice, turn off **Skip duplicate imports** in `Settings > Default Behavior > Import`.
-
-If a file you import is already inside a mounted folder, it isn't imported a second time. That mount manages it, and a message tells you how many such files there are.
-
----
-
-## Sidebar
+The [Collections sidebar](../glossary.md) is on the left side of the Library workspace. It has a **Collections** section and a **Disk** section (Figure 1).
 
 <LibrarySidebarMock />
 
-In the **Collections** section, **Library** is the root of the project, with your collections under it. Collections can be nested, dragged, and created and renamed in place. Each row shows how many photos it holds. Deleting a collection deletes only that group; the photos stay in the project.
+**Figure 1 Collections sidebar**
 
-In the **Disk** section, each disk has a row, the mounted folders sit under it, and subfolders expand under the mount root. When you open a folder in the library, its subfolders show as cards above the photos. Click a card to go in.
+In the **Collections** section, **Library** is the root of the project. The collections that you make are below it. You can nest and drag collections, and you can create and rename them in place. Each row shows the number of photos in the collection. A deletion of a collection removes only that group. The photos stay in the project.
 
-Right-click a mount root to get this menu:
+In the **Disk** section, each disk has one row. The mounted folders are below the disk, and the subfolders expand below the mount root. When you open a folder in the Library workspace, its subfolders show as cards above the photos.
 
-| Menu item | What it does |
-| --- | --- |
-| Synchronize | Scans this folder now |
-| Locate Folder... | Tells Alcedo Studio the new location of a folder that moved. Available only while the mount is offline |
-| Show in File Manager | Opens this folder |
-| Remove Missing Photos | Removes the photos that are no longer on disk from the project, together with their edits. It asks you to confirm the count first |
-| Unmount | The photos become normal imported photos. Edits, ratings and labels stay |
+### 2.3 Sync of mounted folders
 
-### How a mounted folder follows the disk
+Alcedo Studio scans the mounted folders at these times:
 
-Alcedo Studio scans mounted folders when you open the project, when the window comes back to the front, after files in the folder change, and when you click Synchronize.
+- When you open the project.
+- When the window comes to the front again.
+- After a file in the folder changes.
+- When you click **Synchronize**.
 
-| What happens on disk | Result in the project |
+Table 2 gives the changes on the disk and the results in the project.
+
+**Table 2 Changes on the disk and results in the project**
+
+| Change on the disk | Result in the project |
 | --- | --- |
 | New file | New photo |
-| Renamed or moved inside the mounted folder | Still the same photo, with all its edits |
-| Folder renamed | The collection is renamed with it; the photos keep their edits |
-| Copied inside the mounted folder | One more photo |
-| File rewritten in place | Same photo, with a new thumbnail |
-| File deleted | The photo is marked missing; edits stay |
-| File comes back | The photo is back to normal |
+| Name change or move in the mounted folder | The same photo. The edits stay |
+| Name change of a folder | The name of the collection changes with it. The edits of the photos stay |
+| Copy in the mounted folder | One more photo |
+| File written again at the same location | The same photo. A new thumbnail is made |
+| File deleted | The photo is marked as missing. The edits stay |
+| File restored | The photo is normal again |
 
-A missing photo shows in the grid as a crossed-out photo icon. You can still change its rating, labels and Delete mark. Right-click it and choose **Locate Photo...** to point it to a new file.
+A missing photo shows in the grid as a crossed-out photo icon. You can still change the rating, the labels and the Delete mark of a missing photo.
 
-When you unplug an external drive, that disk and its mounts are dimmed and show "Offline". The photos are all still there. Plug it back in, even under a different drive letter, and Alcedo Studio finds it again by the identity of the disk.
+When you disconnect an external drive, the disk and its mounts become dim and show **Offline**. The photos stay in the project. When you connect the drive again, Alcedo Studio finds the disk by its identity. This is also true when the drive letter changes.
 
-Mounted collections follow a few rules. You can't create, rename, delete or drag them; they follow the folders. You can't drag files into them; copy the files into that folder instead. You can use **Add to** to link mounted photos into normal collections as well.
+Mounted collections have these limits:
 
----
+- You cannot create, rename, delete or drag mounted collections. They are the same as the folders.
+- You cannot drag files into a mounted collection. Copy the files into the related folder.
+- You can use **Add to** to link mounted photos to normal collections also.
 
-## Project maintenance
+### 2.4 Duplicate files
 
-A project used for a long time collects duplicate entries, photos whose source files are gone, and files that another program changed after the import. **Project Maintenance** at the top of the sidebar finds them. You decide which to remove.
+An import skips files that are already in the collection. The summary at the end of the import gives the number of skipped files.
+
+EXAMPLE: 120 imported, 8 duplicates skipped.
+
+If a file for import is already in a mounted folder, Alcedo Studio does not import it. That mount manages the file. A message gives the number of these files.
+
+### 2.5 Project maintenance
+
+After long use, a project can contain duplicate entries, photos without a source file, and files that other software changed after the import. **Project Maintenance** at the top of the Collections sidebar finds these entries. Then you decide which entries to remove.
+
+Project maintenance has these protection rules:
+
+- Entries with a rating or with edits are protected. Project maintenance does not select them automatically.
+- You must create and verify a backup of the project before a removal.
+- Project maintenance removes entries from the project only. It does not change the photo files on the disk.
+
+## 3 Procedures
+
+### 3.1 Import or mount a folder
+
+To put a folder into a project, do these steps:
+
+1. Click **Import** at the bottom of the Collections sidebar.
+2. Select **Import Folder...**.
+3. Select the folder.
+   The import dialog opens (Figure 2).
+4. Select **Import into Collection** or **Mount Folder**.
+5. If you select **Import into Collection**, select the target collection in **Import to**. You can also select the file types with the type tags, for example RAW, JPEG and TIFF.
+6. To skip this dialog in the future, select **Remember my choice**.
+7. Click **Import N photos** or **Mount N photos** (N is the number of photos).
+
+<ImportFolderMock />
+
+**Figure 2 Import Folder dialog**
+
+When **Remember my choice** is selected, the next **Import Folder...** does not show the dialog. It uses your last selection.
+
+### 3.2 Show the import dialog again
+
+To select import or mount again at each folder import, do these steps:
+
+1. Open **Settings > Default Behavior > Import**.
+2. Select **Ask every time**.
+
+### 3.3 Import single files
+
+To import single files that you select, do these steps:
+
+1. In the Collections sidebar, select the target collection.
+2. Click **Import**.
+3. Select **Import Images...**.
+4. Select the files.
+
+The selected files go into the selected collection.
+
+### 3.4 Import with drag and drop
+
+To import from File Explorer or Finder, do these steps:
+
+1. In File Explorer or Finder, select the files or folders.
+2. Drag the selected items onto the grid or onto a collection.
+
+The files go into the project. When you drag a folder, the import dialog always opens (Figure 2).
+
+### 3.5 Mount from the Disk section
+
+To mount a folder from the **Disk** section, do these steps:
+
+1. In the Collections sidebar, click **+** next to the **Disk** heading.
+2. Select the folder.
+
+Alcedo Studio mounts the folder. The **+** button always does a mount.
+
+### 3.6 Import a duplicate file
+
+To import the same file two times, do these steps:
+
+1. Open **Settings > Default Behavior > Import**.
+2. Turn off **Skip duplicate imports**.
+3. Import the file again.
+
+### 3.7 Manage a mount root
+
+To synchronize, locate, show, clean or unmount a mounted folder, do these steps:
+
+1. In the **Disk** section of the Collections sidebar, right-click the mount root.
+2. Select the necessary menu item. Table 3 gives the menu items.
+
+### 3.8 Locate a missing photo
+
+To assign a new file to a missing photo, do these steps:
+
+1. In the grid, right-click the missing photo.
+2. Select **Locate Photo...**.
+3. Select the new file.
+
+### 3.9 Add mounted photos to a normal collection
+
+To show mounted photos in a normal collection also, do these steps:
+
+1. Select the mounted photos.
+2. Use **Add to** to select the target collection.
+
+The photos are linked to that normal collection also. The photos stay in the mount.
+
+### 3.10 Clean the project
+
+To remove duplicate entries or entries without a source file, do these steps:
+
+1. Click **Project Maintenance** at the top of the Collections sidebar.
+   The Project Maintenance dialog opens (Figure 3).
+2. Click **Scan project**.
+3. In **Finding filter**, select one type of result: **Duplicates**, **Missing sources**, **Source problems**, **Project problems**, **Changed sources** or **Unverified source history**.
+4. Select the entries to remove, or click **Select removable duplicates** or **Select removable missing entries**.
+5. Select a backup folder. The default backup folder is the folder of the project.
+6. Click **Remove selected**.
+7. Click **Confirm removal**.
 
 <ProjectMaintenanceMock />
 
-1. Click **Scan project**.
-2. Use **Finding filter** to see one kind only: duplicates, missing sources, source problems, project problems, changed sources, unverified source history.
-3. Check the entries to remove, or click **Select removable duplicates** / **Select removable missing entries**.
-4. Choose a backup folder (by default the folder of the project), click **Remove selected**, then **Confirm removal**.
+**Figure 3 Project Maintenance**
 
-A few rules protect you:
+Alcedo Studio removes the selected entries from the project. The photo files on the disk do not change.
 
-- Rated or edited entries are protected and are never selected for you.
-- A project backup must be created and verified before removal.
-- It removes entries from the project only. It never touches a photo file on disk.
+## 4 Parameters
 
-"Save source-change icons on Library thumbnails" is on by default. After a scan, source files that changed after the import carry a mark at the top left of the thumbnail.
+Table 3 gives the right-click menu of a mount root.
 
----
+**Table 3 Right-click menu of a mount root**
 
-To learn how to cull and mark photos once they're in, see [Browse and Cull](./browse-and-cull.md).
+| Menu item | Description |
+| --- | --- |
+| **Synchronize** | Scans the folder one time immediately |
+| **Locate Folder...** | Sets the new location when the folder moves. Available only when the mount is offline |
+| **Show in File Manager** | Opens the folder |
+| **Remove Missing Photos** | Removes the photos that are not on the disk from the project, together with their edit records. Before the removal, you must confirm the number of photos |
+| **Unmount** | The photos become normal imported photos. The edits, ratings and labels stay |
+
+Table 4 gives the options for import and project maintenance.
+
+**Table 4 Options for import and project maintenance**
+
+| Option | Location | Default | Description |
+| --- | --- | --- | --- |
+| **Remember my choice** | Import dialog | Cleared | When selected, **Import Folder...** uses the last selection and does not show the dialog |
+| **Ask every time** | **Settings > Default Behavior > Import** | Selected | Shows the import dialog at each folder import |
+| **Skip duplicate imports** | **Settings > Default Behavior > Import** | On | An import skips files that are already in the collection |
+| **Save source-change icons on Library thumbnails** | **Project Maintenance** | On | After a scan, a source file that changed after the import shows a mark at the top left of its thumbnail |
+
+See also: [Browse and Cull](./browse-and-cull.md), [Terms](../glossary.md).

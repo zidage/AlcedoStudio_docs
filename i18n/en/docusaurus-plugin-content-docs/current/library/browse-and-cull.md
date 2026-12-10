@@ -7,80 +7,150 @@ import {LibraryInspectorDemo} from '@site/src/components/SourceMocks';
 
 # Browse and Cull
 
-A shoot can bring back a few hundred photos, of which only a dozen or so may be worth editing. This page covers how to view, mark and filter quickly in the library: star ratings, color labels, the Delete mark, and the filters in the inspector.
+## 1 Scope
 
----
+This page gives the procedures to browse, mark, select, filter and search photos in the Library workspace. It includes star ratings, color labels, the Delete mark and the filters in the inspector. This page applies to Alcedo Studio 0.3.8.
 
-## Two layouts
+## 2 Overview
 
-Choose one in `Settings > Language / Theme > Photo layout`:
+### 2.1 Photo layouts
 
-- **Justified rows**: every row has the same height, and the photos keep their original shape and fill the width. Hover over a photo to see the camera, ISO, aperture, date, labels and rating. Portrait and landscape photos both show in their own proportions, so they aren't cut to one shape while you judge the composition.
-- **Classic grid**: every photo is a card of the same size, with its details below the photo.
+The Library workspace has two photo layouts:
 
-Grouped views (for example, grouped by capture date) always use the classic grid.
+- **Justified rows**: All rows have the same height. The photos keep their original aspect ratio and fill the width. When the pointer is on a photo, the camera, ISO, aperture, date, labels and rating show. Portrait and landscape photos show in their original aspect ratio. Thus, the photos are not cropped to one shape when you examine the composition.
+- **Classic grid**: Each photo is a card of the same size. The information is below the photo.
 
-The zoom slider at the top right of the grid has 8 steps. When you zoom, the photo you're looking at stays in place. `Ctrl` + scroll wheel zooms too: scroll forward to show fewer, larger photos.
+Grouped views (for example, groups by capture date) always use the classic grid.
 
----
+The zoom slider at the top right of the grid has 8 steps. When you zoom, the photo that you look at stays at its position.
 
-## Marks on a photo tile
+### 2.2 Marks on a photo tile
+
+Figure 1 and Table 1 give the marks on a photo tile.
 
 <ThumbnailMarksMock />
 
-| Mark | Where | Meaning |
+**Figure 1 Marks on a photo tile**
+
+**Table 1 Marks on a photo tile**
+
+| Mark | Position | Description |
 | --- | --- | --- |
-| Edit mark | Top right | This photo has been edited. Hover to see when it was edited and the name of the current Version |
-| Rating | In the hover details or below the tile | At 6 columns per row or fewer, click a star to rate. Click the current rating again to clear it |
-| Color label dots | After the file name | Seven colors; one photo can have several |
-| Marked for deletion | The whole tile is dimmed and grayed, with a trash can in the middle | Only a mark; the photo is still there |
+| Edit mark | Top right | The photo has edits. When the pointer is on the mark, the edit time and the name of the current version show |
+| Rating | In the hover information or below the tile | At 6 columns or fewer in each row, click a star to set the rating. Click the current rating to clear it |
+| Color label dots | After the file name | Seven colors. One photo can have more than one |
+| Marked for deletion | The full tile becomes dim and grey, with a trash can in the center | A mark only. The photo stays in the project |
 | Source changed | Top left | A Project Maintenance scan found that the source file changed after the import |
 
-Above 8 columns per row, the text on the tiles is hidden. At 14 columns all of the text is hidden.
+At more than 8 columns in each row, the text on the tiles is hidden. At 14 columns in each row, all text is hidden.
 
----
+### 2.3 Ratings, color labels and the Delete mark
 
-## Ratings, color labels and Delete marks
+There are seven color labels: Red, Orange, Yellow, Green, Blue, Purple and Gray. You give each color a name for its purpose.
 
-**In the library**: select one or more photos, then use the **Rating**, **Label** and **Delete** rows at the bottom of the **Album** or **Image** page of the inspector to set them for the whole selection at once. When the values in the selection differ, the row shows "Mixed". The **Rating** submenu of the right-click menu works too.
+EXAMPLE: Client picks, To retouch, For social media.
 
-**In the editor**: press `1` to `5` to rate and `0` to clear, or click the stars in the title bar of the filmstrip.
+The Delete mark is for a "mark first, delete later" workflow. During the cull, you mark the photos. After the cull, you filter the marked photos in the inspector and process them together. You cannot delete mounted photos from the Library root. Use the Delete mark to examine them again.
 
-There are seven **color labels**: Red, Orange, Yellow, Green, Blue, Purple and Gray. You decide what they mean. Give each color a name in `Settings > Language / Theme > Library > Color Labels`, such as "Client picks", "To retouch" or "For social media". A name can be up to 40 characters long.
+### 2.4 Filter, sort and group
 
-The **Delete mark** suits a "mark first, delete later" workflow. While you cull, you only mark. When you're done, filter the marked photos in the inspector and deal with them together. Mounted photos can't be deleted directly from the Library root, so this mark is a good way to review them.
-
----
-
-## Filter, sort and group
-
-The **Album** page of the inspector on the right has sections for capture date, import time, edit time, camera, labels, custom labels, rating and lens. The example below shows four of them, and you can click it:
+The **Album** page of the [inspector](../glossary.md) has sections for capture date, import time, edit time, camera, labels, custom labels, rating and lens. Figure 2 shows four of these sections. You can click the controls in it.
 
 <LibraryInspectorDemo />
 
-- **Filter**: click a value in a section, such as a date, a camera or three stars. Click it again to clear it. Filters from different sections add up.
-- **Sort**: the up and down arrows next to a section heading sort in ascending and descending order. Click the active arrow again to clear sorting.
-- **Group**: the group icon in the heading groups the grid by that field. Grouping and sorting are independent.
+**Figure 2 Album page of the inspector**
 
-The overview part can be folded. The camera, labels and lens sections have a search box, which helps when you have many cameras.
+- **Filter**: Click a value in a section, for example a date, a camera or three stars. Filters from different sections combine.
+- **Sort**: The up arrow next to a section heading sorts in ascending order. The down arrow sorts in descending order.
+- **Group**: The group icon on the heading bar groups the grid by that field. Groups and sort order are independent.
 
-When the filter or search changes, photos that become hidden leave the selection. So deleting, rating, labeling and pasting adjustments act only on the photos in the list in front of you.
+You can collapse the overview part. The camera, labels and lens sections have a search box.
 
----
+When the filter or the search changes, the hidden photos are removed from the selection automatically. Thus, deletion, ratings, labels and **Paste Adjustments** apply only to the photos that show in the list.
 
-## Selection
+### 2.5 Search
+
+**Search** in the Collections sidebar opens the search panel. In the search panel, you can search by camera, lens, ISO, aperture and date. After you download the CLIP model, you can also search with a sentence.
+
+EXAMPLE: A wooden cabin in the snow.
+
+## 3 Procedures
+
+### 3.1 Change the photo layout
+
+To change the photo layout, do these steps:
+
+1. Open **Settings > Language / Theme > Photo layout**.
+2. Select **Justified rows** or **Classic grid**.
+
+### 3.2 Zoom the grid
+
+To change the size of the photos in the grid, do one of these steps:
+
+- Drag the zoom slider at the top right of the grid.
+- Hold `Ctrl` and turn the mouse wheel. Turn the wheel forward to show fewer and larger photos.
+
+### 3.3 Set ratings, color labels and the Delete mark in the Library workspace
+
+To set the rating, color labels or Delete mark of one or more photos at the same time, do these steps:
+
+1. Select one or more photos.
+2. In the inspector, open the **Album** page or the **Image** page.
+3. At the bottom of the page, set the value in the **Rating**, **Label** or **Delete** row.
+
+The value applies to the full selection. If the values in the selection are different, the row shows **Mixed**.
+
+NOTE: The **Rating** submenu of the right-click menu also sets the rating.
+
+### 3.4 Set the rating in the Editor workspace
+
+To set the rating in the Editor workspace, do one of these steps:
+
+- Press `1` to `5` to set the rating. Press `0` to clear it.
+- Click the stars on the title bar of the filmstrip.
+
+### 3.5 Name the color labels
+
+To give names to the color labels, do these steps:
+
+1. Open **Settings > Language / Theme > Library > Color Labels**.
+2. Type a name for each color. A name has a maximum of 40 characters.
+
+### 3.6 Filter, sort and group
+
+To filter, sort or group the photos in the grid, do these steps:
+
+1. In the inspector, open the **Album** page.
+2. Do the necessary actions:
+   - To filter by a value, click the value in a section. To cancel the filter, click the value again.
+   - To sort, click the up arrow or the down arrow next to a section heading. To cancel the sort order, click the current arrow again.
+   - To group by a field, click the group icon on the heading bar.
+
+### 3.7 Select photos
+
+To select photos, use the actions in Table 2.
+
+**Table 2 Select photos**
 
 | Action | Result |
 | --- | --- |
 | Click | Selects one photo |
-| `Shift` + click | Selects a range |
-| `Ctrl` + click | Adds to or removes from the selection |
-| `Ctrl+A` | Selects all photos in the current view, even more than 1,000 |
+| `Shift` + click | Selects a continuous range |
+| `Ctrl` + click | Adds a photo to the selection or removes it |
+| `Ctrl+A` | Selects all photos in the current view. This also applies to more than 1,000 photos |
 
-The right-click menu of the filmstrip acts on all selected photos. If you right-click a photo that isn't selected, it acts on that photo only.
+The right-click menu of the filmstrip applies to all selected photos. When you right-click a photo that is not selected, the menu applies only to that photo.
 
----
+### 3.8 Search photos
 
-## Search
+To search photos, do these steps:
 
-**Search** in the sidebar opens the search panel. You can search by camera, lens, ISO, aperture and date. After you download the CLIP model, you can also search with a sentence, such as "a wooden cabin in the snow". Press Enter to apply the results to the library. See [Search](../ai/search.md).
+Prerequisites: To search with a sentence, download the CLIP model first.
+
+1. Click **Search** in the Collections sidebar.
+2. Type the search conditions.
+3. Press `Enter`.
+
+The search results apply to the Library workspace.
+
+See also: [Import, Mount and Organize](./import-and-organize.md), [Search](../ai/search.md), [Terms](../glossary.md).

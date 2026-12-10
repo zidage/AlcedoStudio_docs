@@ -4,65 +4,74 @@ sidebar_position: 1
 
 # Architecture Overview & Core Design
 
-Alcedo Studio is a digital darkroom application engineered with **C++20** and **Qt 6 QML / Qt Quick**, designed for non-destructive RAW processing and asset management.
+## 1 Scope
 
----
+This page gives the layered architecture of Alcedo Studio and the responsibilities of the core subsystems. This page applies to Alcedo Studio 0.3.8. It is for developers who build and change Alcedo Studio from the source code.
 
-## Tiered System Architecture
+## 2 Overview
 
-The software architecture is decoupled into four distinct tiers:
+### 2.1 Technical base
+
+Alcedo Studio is a digital darkroom application for non-destructive RAW development and asset management. The application uses **C++20** and **Qt 6 QML / Qt Quick**.
+
+### 2.2 Layered architecture
+
+The application has four layers. Refer to Figure 1.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│                        Qt 6 QML / Qt Quick Presentation Tier           │
-│   (TopToolbar, WorkspaceHost, LibraryWorkspace, EditorWorkspace, RHI) │
+│                Qt 6 QML / Qt Quick presentation layer                  │
+│   (TopToolbar, WorkspaceHost, LibraryWorkspace, EditorWorkspace, RHI)  │
 └───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Q_PROPERTY & Signal/Slot Bindings
+                                    │ Q_PROPERTY / signal and slot bindings
 ┌───────────────────────────────────▼────────────────────────────────────┐
-│                       C++ Core Services & Ownership Tier (Services)    │
-│  ├─ AlbumService: DuckDB-backed Sleeve asset management & queries      │
-│  ├─ EditorSessionService: Working document, DAG commit graph & log     │
-│  ├─ ExportService: Asynchronous batch render queue scheduler           │
-│  └─ AutomationServer: Local RPC daemon serving alcedo-cli & AI agents  │
+│               C++ core services and owner layer (Services)             │
+│  ├─ AlbumService: Sleeve metadata and asset queries on DuckDB          │
+│  ├─ EditorSessionService: working document, DAG commit tree view,      │
+│  │                        recovery log                                 │
+│  ├─ ExportService: schedule of the async batch render pipeline         │
+│  └─ AutomationServer: local RPC service for alcedo-cli                 │
 └───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Native Compute & Shader Invocations
+                                    │ native compute and shader calls
 ┌───────────────────────────────────▼────────────────────────────────────┐
-│                    GPU Pipeline (Vulkan 1.3, Slang compute shaders)    │
-│  ├─ Windows / Linux: system Vulkan driver                              │
-│  └─ macOS: bundled MoltenVK, Vulkan runs on Metal                      │
+│               GPU pipeline (Vulkan 1.3, Slang compute shaders)         │
+│  ├─ Windows / Linux: Vulkan driver of the system                       │
+│  └─ macOS: MoltenVK in the app bundle, Vulkan runs on Metal            │
 └───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Low-Level Engines & Infrastructure
+                                    │ low-level libraries and infrastructure
 ┌───────────────────────────────────▼────────────────────────────────────┐
-│                       Third-Party Engines & Infrastructure             │
-│  ├─ LibRaw (RAW sensor decoding; demosaic runs on the GPU)             │
-│  ├─ DuckDB (Embedded relational metadata storage)                      │
-│  ├─ Lensfun (Optical database for lens and camera distortion profiles) │
+│            Third-party engines and infrastructure (Engines)            │
+│  ├─ LibRaw (RAW sensor decode; the demosaic runs on the GPU)           │
+│  ├─ DuckDB (embedded non-destructive relational metadata store)        │
+│  ├─ Lensfun (distortion calibration data of lenses and camera bodies)  │
 │  └─ ONNX Runtime / DirectML / Core ML (AI Mask, AI Denoise, CLIP)      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
----
+**Figure 1 Layered architecture of the system**
 
-## Core Subsystem Responsibilities
+### 2.3 Window and workspace routes
 
-### 1. UI Shell & Workspace Routing
-- `main.cpp` runs the Vulkan start check before it opens the window, then mounts DuckDB storage, registers QML types and singletons, and loads the main window via `engine.loadFromModule("Alcedo.Main", "Main")`.
-- `WorkspaceHost` coordinates transitions between `LibraryWorkspace` and `EditorWorkspace` and serializes pending transaction commits when leaving the editor.
+- `main.cpp` runs the Vulkan start check before it opens the window. After the check, `main.cpp` mounts the DuckDB storage and registers the QML singletons and types. Then it loads the main window with `engine.loadFromModule("Alcedo.Main", "Main")`.
+- `WorkspaceHost` is the workspace router. It changes the view between the Library workspace (`LibraryWorkspace`) and the Editor workspace (`EditorWorkspace`). Before the Editor workspace closes, `WorkspaceHost` makes sure that it archives all adjustment transactions that are not persisted.
 
-### 2. Sleeve Asset Management System (DuckDB Backend)
-- Located in `album_backend`. Replaces scattered per-image sidecar files (`.xmp`) with a centralized database, storing image records, cached EXIF properties, star ratings, and virtual collections in an `.alcd` project file.
-- Leverages DuckDB’s columnar vectorized query execution to support multi-dimensional filtering across dates, camera models, lens profiles, and ratings.
+### 2.4 Sleeve asset management system
 
-### 3. Editor Session & DAG Commit Tree (EditorSessionService)
-- Located in `editor_session`. Each edited photograph maps to a Directed Acyclic Graph (DAG) of commits.
-- Settling a slider writes an atomic commit; named Versions act as pointers to specific commit nodes in the DAG.
-- Employs a transactional dual-write mechanism: slider adjustments append to an in-memory recovery log to maintain responsive interaction, before being asynchronously materialized into DuckDB at defined checkpoints, protecting against data loss during abnormal terminations.
+- Sleeve is in the `album_backend` module and uses a central database. One `.alcd` project file contains the photo file index, the EXIF cache, the star ratings and the virtual collections. Alcedo Studio does not write separate `.xmp` sidecar files into the photo folders.
+- DuckDB has column storage and vectorized query execution. With these functions, the application filters and groups photos by many conditions: capture date, camera model, lens specification and star rating.
 
-### 4. GPU Scene-Referred Pipeline & RHI
-- After decoding, image data enters scene-linear space; grading nodes compute in ACEScc.
-- Using Qt Quick RHI (Rendering Hardware Interface), compute pipelines submit rendered floating-point textures directly to the scene graph viewport compositor, avoiding redundant host memory readbacks and maintaining responsive interaction.
-- The display rendering transform (ALDRT, ACES 2.0 or Film Print) operates at the tail of the pipeline to map colors into the target display space. For details of the GPU backend, see [GPU Backend](./gpu-backend.md).
+### 2.5 Edit session and DAG commit tree
 
----
+- The edit session is in the `editor_session` module (`EditorSessionService`). Each photo that you edit maps to a commit graph. This commit graph is a directed acyclic graph (DAG).
+- Each release of a slider makes one atomic commit. A version is a named branch pointer to a commit node.
+- The system uses a transactional dual write. First, a slider adjustment goes into the recovery log in memory, so that the operation responds quickly. Then, at a checkpoint, the adjustment is written to the DuckDB database asynchronously. This mechanism prevents the loss of unsaved edits after an abnormal exit. For more information, refer to [Edit History & Version Storage Architecture](./edit-history-architecture.md).
 
-To build Alcedo Studio from source, proceed to [Building from Source](./build-from-source.md).
+### 2.6 GPU scene-linear render pipeline
+
+- After the decode, the image data goes into scene-linear space. The grading nodes calculate in ACEScc.
+- The compute pipeline uses Qt Quick RHI (Rendering Hardware Interface). It sends the rendered floating-point textures to the viewport compositor of the scene graph. It does not read data back into host memory without necessity.
+- The display transform (ALDRT, ACES 2.0 or Film Print) runs at the end of the pipeline. It maps the colors to the color space of the target display. For the details of the GPU backend, refer to [GPU Backend: Vulkan](./gpu-backend.md).
+
+For the definitions of the terms, refer to [Terms](../glossary.md).
+
+See also: [Build from Source](./build-from-source.md), [Edit History & Version Storage Architecture](./edit-history-architecture.md), [GPU Backend: Vulkan](./gpu-backend.md).

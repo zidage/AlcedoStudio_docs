@@ -4,11 +4,22 @@ sidebar_position: 5
 
 # 教程与源码对照
 
-这份对照表记录每篇教程依据的 QML 文件，以及每个界面演示组件参照的源码。0.3.8 的教程从顶层 QML 往下核对，依据主仓库提交 `50833fd75`（0.3.8 发布之后的 `main`）。QML 源码在主仓库的 `alcedo_studio/src/ui/alcedo_main/qml/`，界面文字的中文取自 `alcedo_studio/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`。
+## 1 范围
 
----
+本页列出每篇教程依据的 QML 文件，以及每个界面演示组件参照的源码，适用于 Alcedo Studio 0.3.8。本页面向维护本文档的开发者。
 
-## 组件树
+## 2 概述
+
+### 2.1 依据
+
+0.3.8 的教程从顶层 QML 向下核对，依据主仓库提交 `50833fd75`（0.3.8 发布之后的 `main`）。
+
+- QML 源码位于主仓库的 `alcedo_studio/src/ui/alcedo_main/qml/`。
+- 界面文字的中文取自 `alcedo_studio/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`。
+
+### 2.2 组件树
+
+应用的 QML 组件树见图 1。
 
 ```text
 main.cpp ─ Vulkan 启动检查 ─ Alcedo.Main / Main.qml
@@ -25,9 +36,13 @@ main.cpp ─ Vulkan 启动检查 ─ Alcedo.Main / Main.qml
   └─ NotificationSnackbar
 ```
 
----
+**图 1　QML 组件树**
 
-## 教程对应的 QML
+### 2.3 教程对应的 QML
+
+各教程依据的 QML 组件见表 1。
+
+**表 1　教程对应的 QML**
 
 | 教程 | QML |
 | --- | --- |
@@ -46,11 +61,11 @@ main.cpp ─ Vulkan 启动检查 ─ Alcedo.Main / Main.qml
 | [搜索](../ai/search.md) | `SearchPalette` |
 | [设置](../settings/preferences.md) | `SettingDialog`、`RawImportLookSettingsSection`、`KeyboardSettingsPanel`、`LutSettingsPanel`、`AboutPage` |
 
----
+### 2.4 界面演示组件
 
-## 界面演示组件
+界面演示组件位于本文档仓库的 `src/components/AppMocks/`。这些组件是可点击的 React 组件，标签随页面语言切换。示例照片是程序生成的一张日落图（`scene.ts`）。示波器、导航器和取色读取的都是该图的真实像素，因此演示中的数值彼此一致。各组件参照的源码见表 2。
 
-演示组件位于本文档仓库的 `src/components/AppMocks/`，都是可以点击的 React 组件，标签随页面语言切换。示例照片是程序生成的一张日落图（`scene.ts`），示波器、导航器和取色读的都是这张图的真实像素，所以演示里的数值彼此一致。
+**表 2　界面演示组件参照的源码**
 
 | 组件 | 参照 |
 | --- | --- |
@@ -63,7 +78,7 @@ main.cpp ─ Vulkan 启动检查 ─ Alcedo.Main / Main.qml
 | `AldrtPanelMock` | `EditorDisplayTransformPanel.qml`；范围和默认值来自 `aldrt_params.hpp` |
 | `ToneCurveMock` | `EditorToneCurveSection.qml`；预设的形状是示意 |
 | `SelectiveColorMock` | `EditorLookPanel.qml`；范围来自 `hls_math.hpp`，默认平滑度来自 `hls_model.hpp` |
-| `AiMaskMock`、`MaskRangeMock` | `EditorAiMaskPanel.qml`、`EditorMaskRangeSection.qml`；模型换成了按区域划分的示例图 |
+| `AiMaskMock`、`MaskRangeMock` | `EditorAiMaskPanel.qml`、`EditorMaskRangeSection.qml`；模型换成按区域划分的示例图 |
 | `PresetsMock` | `EditorVersionsPanel.qml`、`EditorPresetsSection.qml`、`PresetBrowser.qml` |
 | `LibrarySidebarMock` | `CollectionsPanel.qml`、`LibraryFolderSection.qml` |
 | `ImportFolderMock` | `ImportFolderDialog.qml`、`ImportFolderChoiceCard.qml` |
@@ -72,4 +87,6 @@ main.cpp ─ Vulkan 启动检查 ─ Alcedo.Main / Main.qml
 | `GpuErrorDialogMock` | `BackendErrorDialog.qml` |
 | `SettingsMock` | `SettingDialog.qml`、`RawImportLookSettingsSection.qml` |
 
-`src/components/InterfaceMock/` 和 `src/components/SourceMocks/` 是 0.3.3 时期的静态示意，部分页面（导出、LUT、蒙版组、复制调整、相册检查器）仍在使用。
+注：`src/components/InterfaceMock/` 和 `src/components/SourceMocks/` 是 0.3.3 时期的静态示意，部分页面（导出、LUT、蒙版组、复制调整、相册检查器）仍在使用。
+
+参见：[架构总览与核心设计](./architecture-overview.md)、[术语](../glossary.md)。

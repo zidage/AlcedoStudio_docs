@@ -2,15 +2,25 @@
 sidebar_position: 1
 ---
 
-# Welcome to Alcedo Studio
+# Alcedo Studio User Documentation
 
-Alcedo Studio is a RAW photo editor and library manager. It records every adjustment as a history that you can step back through and branch, and keeps it in one `.alcd` project file. Your source photos stay on disk as they are.
+## 1 Scope
 
-These tutorials cover **0.3.8**. If you upgrade from 0.3.7 or earlier, read the [Upgrade Guide](./releases/upgrade-guide.md) first: 0.3.8 rewrites the project file when it opens a project, and older photos will look different.
+This page gives the purpose of Alcedo Studio, the process sequence of a photo and the structure of this documentation. It applies to Alcedo Studio 0.3.8.
 
----
+## 2 Overview
 
-## The steps a photo goes through
+### 2.1 Purpose
+
+Alcedo Studio is software for RAW photo edits and photo library management. Each adjustment is recorded as a history entry. You can go back to an earlier history entry, and you can start a new version from any history entry. The history entries and the versions are kept in the `.alcd` project file. The source photos stay on the disk without changes.
+
+:::danger[WARNING]
+Read the [Upgrade Guide](./releases/upgrade-guide.md) and make a copy of all `.alcd` files before you upgrade from 0.3.7 or an earlier version. When 0.3.8 opens a project, it writes changes to the project file, and you cannot undo these changes. Photos that you edited in an earlier version also look different in 0.3.8.
+:::
+
+### 2.2 Process sequence
+
+Alcedo Studio processes a photo in this sequence:
 
 ```text
 RAW file (read-only)
@@ -18,47 +28,53 @@ RAW file (read-only)
   ├─ RAW decode: LMMSE or Neural demosaic, AI Denoise, highlight reconstruction, lens correction
   ├─ Crop and rotation
   ├─ Develop node: exposure, tone, tone curve, color
-  ├─ Color Grade nodes (there can be many, each with its own mask)
+  ├─ Color Grade nodes (more than one is possible, each with its own mask)
   ├─ Display transform: ALDRT, ACES 2.0 or Film Print
-  └─ Post processing: diffusion, clarity, sharpening, grain, halation
+  └─ Post processing: diffusion, clarity, sharpen, grain, halation
   │
-Editor viewport / export queue
+Viewport of the Editor workspace / export queue
 ```
 
-Apart from the last two steps, the whole pipeline works in scene-linear space, so +1 EV of exposure doubles the light. The display transform comes last and fits the image into the range your display can show. That's why the same adjustments can output SDR or HDR.
+All steps before the display transform and the post processing are calculated in scene-linear space. In this space, an exposure increase of 1 EV doubles the quantity of light. At the end, the display transform compresses the image into the range that the display can show. Thus the same set of adjustments can give an SDR output or an HDR output.
 
-Windows, macOS and Linux all render with Vulkan, so your GPU and driver need Vulkan 1.3.
+### 2.3 Render requirements
 
----
+Alcedo Studio uses Vulkan to render on Windows, macOS and Linux. The graphics card and its driver must support Vulkan 1.3.
 
-## Tutorial guide
+## 3 Documentation pages
 
-### Getting started
-- [Installation](./getting-started/installation.md): the Vulkan 1.3 GPU requirement, installing on the three platforms, the `.alcd` project file
-- [Interface Overview](./getting-started/interface-overview.md): the Library and Editor workspaces and their panels
-- [Your First Edit](./getting-started/first-edit.md): from importing a RAW to exporting a JPEG
-- [History, Versions and Presets](./getting-started/edit-history-and-versions.md): undo, version branches, copying adjustments, edit presets
+### 3.1 First steps
 
-### Library
-- [Import, Mount and Organize](./library/import-and-organize.md): how importing and mounting a folder differ, collections, project maintenance
-- [Browse and Cull](./library/browse-and-cull.md): the Justified rows layout, star ratings, color labels, the deletion mark, filters
+- [Installation](./getting-started/installation.md): the Vulkan 1.3 requirement for the graphics card, the installation on the three platforms, the `.alcd` project file;
+- [Terms](./glossary.md): the names of the interface items and functions that this documentation uses;
+- [Interface Overview](./getting-started/interface-overview.md): the Library workspace and the Editor workspace, and the panels of each workspace;
+- [Your First Edit](./getting-started/first-edit.md): from the import of a RAW photo to the export of a JPEG;
+- [History, Versions and Presets](./getting-started/edit-history-and-versions.md): undo, version branches, copy of adjustments, edit presets.
 
-### Editing photos
-- [RAW Decode, AI Denoise and Geometry](./editing/raw-and-geometry.md)
-- [Nodes, Masks and AI Masks](./editing/nodes-and-masks.md)
-- [Tone, Curves and Color](./editing/tone-and-color.md)
-- [Inspect Cards and Color Probe](./editing/inspect-and-probe.md)
-- [LUT Library](./editing/lut-library.md)
-- [Film Simulation](./editing/film-simulation.md)
-- [Display Transform and Post Processing](./editing/display-and-effects.md)
-- [A/B Comparison](./editing/comparison.md)
+### 3.2 Library
 
-### Export, AI and automation
-- [Export](./export/workflow.md)
-- [AI Features](./ai/overview.md)
-- [alcedo-cli](./automation/cli.md)
+- [Import, Mount and Organize](./library/import-and-organize.md): the difference between import and mount of a folder, collections, project maintenance;
+- [Browse and Cull](./library/browse-and-cull.md): the Justified rows layout, star ratings, color labels, the deletion mark, filters.
 
-### Settings and versions
-- [Settings](./settings/preferences.md)
-- [Upgrade Guide](./releases/upgrade-guide.md)
-- [Developer Documentation](./developer/architecture-overview.md)
+### 3.3 Photo edits
+
+- [RAW Decode, AI Denoise and Geometry](./editing/raw-and-geometry.md);
+- [Nodes, Masks and AI Masks](./editing/nodes-and-masks.md);
+- [Tone, Curves and Color](./editing/tone-and-color.md);
+- [Inspect Cards and Color Probe](./editing/inspect-and-probe.md);
+- [LUT Library](./editing/lut-library.md);
+- [Film Simulation: Prints, Scans, and Reversal Film](./editing/film-simulation.md);
+- [Display Transform and Post Processing](./editing/display-and-effects.md);
+- [A/B Comparison](./editing/comparison.md).
+
+### 3.4 Export, AI and automation
+
+- [Export](./export/workflow.md);
+- [AI Features](./ai/overview.md);
+- [alcedo-cli](./automation/cli.md).
+
+### 3.5 Settings and versions
+
+- [Settings](./settings/preferences.md);
+- [Upgrade Guide](./releases/upgrade-guide.md);
+- [Architecture Overview & Core Design](./developer/architecture-overview.md) (developer documentation).

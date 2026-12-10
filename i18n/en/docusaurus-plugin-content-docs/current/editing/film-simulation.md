@@ -4,70 +4,121 @@ sidebar_label: Film Simulation
 
 # Film Simulation: Prints, Scans, and Reversal Film
 
-Film Print uses film data, including spectral response and characteristic curves, to simulate exposure on film and produce a print, negative scan, or reversal film image
+## 1 Scope
 
-This guide follows Alcedo Studio 0.3.8. Film Print runs on the GPU through Vulkan, and the film data it needs is included with the installer. For film LUT packages and custom LUTs, see the [3D LUT library](./lut-library.md)
+This page describes the **Film Print** method of the display transform. It includes the outputs, the style, the print settings, the negative scan and how the application keeps the settings. This page applies to Alcedo Studio 0.3.8.
 
-## Get started
+## 2 Overview
 
-1. Open a photo from the Library in the Editor
-2. Open **Display Transform** on the right and set **Method** to **Film Print**
-3. Select **Negative** or **Reversal**, then choose a stock under **Film**
-4. For a negative, choose a paper, cinema print stock, or **Negative Scan** under **Print**. A reversal film is shown as a slide on a light table
-5. Open **Style** and **Print Setting** to adjust the format, grain, halation, and scene light
+### 2.1 Film Print
 
-Click a film or print card to open its list. The negative and print material lists support name search and brand filters. Click the card again to close the list
+**Film Print** is an option of **Method** on the **Display Transform** page. Film Print uses film data, for example the spectral data and the characteristic curves, to simulate the exposure of the scene on film. It then makes a print, a negative scan or a reversal film look. The installer includes the necessary film data.
 
-Available stocks include Kodak Portra, Vision3, Fujifilm Pro, Eterna, Velvia, and Provia. Print choices include papers, cinema print stocks, display materials, and Negative Scan
+The available film stocks include Kodak Portra, Vision3, Fujifilm Pro, Eterna, Velvia and Provia. The print materials include photographic paper, cinema print film, display materials and the negative scan.
 
-## Choose an output
+For film LUTs and custom LUTs, see [LUT Library](./lut-library.md).
 
-| Selection | Image | Output |
+### 2.2 Outputs
+
+Film Print has four outputs (see Table 1).
+
+**Table 1 Outputs**
+
+| Selection | Look | Output |
 | --- | --- | --- |
-| **Negative → paper or display material** | Simulates a print from the negative | Rec.709 SDR |
-| **Negative → cinema print stock** | Simulates a projected cinema print | Rec.709 SDR |
-| **Negative → Negative Scan** | Scans and inverts the negative, then displays it with ALDRT | SDR or HDR, depending on encoding |
-| **Reversal** | Simulates a slide viewed on a light table | Rec.709 SDR |
+| **Negative** → paper or display material | Simulates a photo printed from the negative | Rec.709 SDR |
+| **Negative** → cinema print film | Simulates the projection of a cinema print | Rec.709 SDR |
+| **Negative** → **Negative Scan** | Simulates a scan and an inversion of the negative, then shows the result through ALDRT | SDR or HDR, as set by the encoding settings |
+| **Reversal** | Simulates a slide on a light table | Rec.709 SDR |
 
-Negative Scan shows the **Negative Scan**, **Scanner**, **ALDRT**, and **Color & Encoding** sections. The other choices use their fixed SDR output
+When you select the negative scan, the panel shows the **Negative Scan**, **Scanner**, **ALDRT** and **Color & Encoding** settings. Each of the other outputs uses its fixed SDR output.
 
-## Style
+### 2.3 Saved settings
 
-**Style** opens by default and contains these controls:
+The application remembers the Film Print settings that you select in the interface, for example the film, the print material and the scene light. When you select Film Print for another photo later, these settings can apply again.
 
-- **Format**: Select 16 mm, 35 mm, or 70 mm to set the simulated film frame size. A smaller frame makes grain, light spread, and halation appear larger within the same image
-- **Film Grain**: Adjust grain from 0% to 200%. At 100%, grain follows the granularity in the selected stock's data
-- **Halation**: Adjust the red glow around bright lights. A value of 1 is the standard strength
+When you change to Film Print, the application changes other settings by these rules:
 
-When switching to Film Print, a grain strength of 0 is set to 100%; an existing nonzero strength is kept. Switching to another display transform method sets grain to 0
+- When the film grain strength is 0, it changes to 100%. A grain strength that is not zero stays the same.
+- When the saturation of the default grading node is still the default value of the application, it changes to 0. Other saturation values stay the same.
 
-## Print Setting
+When you change to a different display transform method, the film grain strength changes to 0.
 
-Open **Print Setting** to adjust:
+You can review and reuse the adjustments of a photo through [History, Versions and Presets](../getting-started/edit-history-and-versions.md).
 
-- **Scene Light**: Choose the light that exposes the film, including Reference, Daylight, Tungsten, Fluorescent, LED, Sodium, and street or interior lighting. Changing the light changes the film's color response
-- **As Shot**: This Scene Light choice is available when RAW white balance is available. It uses the RAW white balance color temperature. When RAW white balance is unavailable, the interface uses **Reference**, the light the film is balanced for
-- **Light Spread**: Adjust light spread within the emulsion. A value of 1 corresponds to the stock's documented sharpness; higher values soften the image
-- **Enlarger Flare**: Adjust stray light from the enlarger lens. Higher values make print highlights grayer. This control is hidden for Negative Scan
-- **Loupe Flare**: Available for reversal film. Higher values lift the shadows of the slide
+## 3 Procedures
 
-## Negative Scan
+### 3.1 Apply Film Print
 
-Choose **Negative → Print → Negative Scan**, then open **Negative Scan** to adjust the inversion:
+To apply Film Print to a photo, do these steps.
 
-- **Auto Color**: Choose **Off**, **Neutral**, **Warm**, or **Cool**. Off keeps the cast from the scene light and film. The other modes adjust the cast using a prescan
-- **Auto Color Strength**: Set the amount of automatic color correction
-- **Auto Density**: Set how strongly the prescan moves average brightness toward the gray reference. Both automatic controls are inactive when Auto Color is Off
-- **Scan Contrast** and **Scan Exposure**: Adjust the contrast and brightness of the inversion
-- **Cyan**, **Magenta**, and **Yellow**: Fine-tune the positive image's color
-- **Black at Film Base**: Adjust how the film base maps to black. A value of 1 sets the film base to black
+1. In the Library workspace, open a photo. The Editor workspace opens.
+2. In the adjustment stack, click **Display Transform**.
+3. Set **Method** to **Film Print**.
+4. Select **Negative** or **Reversal**.
+5. In **Film**, select a film stock.
+6. For a negative, select a paper, a cinema print film or **Negative Scan** in **Print**.
+7. Expand **Style** and **Print Setting**. Adjust the format, the grain, the halation and the scene light for the photo.
 
-Open **Scanner** to set the center wavelengths of the red, green, and blue channels, the band width, and the scanner light. The defaults describe an ideal scanner. Changing these values rebuilds the data used for scanning
+Result: The viewport shows the photo with the selected film and print material. For a reversal film, the image shows as a slide on a light table.
 
-Open **ALDRT** to adjust its seven sliders; see [Display Transform](./display-and-effects.md) for what they do. Under **Color & Encoding**, select the encoding space, EOTF, and peak luminance for SDR or HDR output
+### 3.2 Find a film or a print material
 
-## Saved settings
+To find a film stock or a print material in a list, do these steps.
 
-The application remembers the film, print material, scene light, and other Film Print settings used in the interface. When you select Film Print on another photo, it can reuse those settings
+1. Click the film card or the print card to expand the list.
+2. Type a name in the search box, or filter the list by brand.
+3. Select a film stock or a print material.
+4. Click the card again to collapse the list.
 
-When switching to Film Print, the saturation of the default grading node is set to 0 if it still has the application's default value. Other saturation values are kept. You can also review and reuse photo adjustments through [edit history and versions](../getting-started/edit-history-and-versions.md)
+NOTE: The lists of negatives and print materials have a name search and a brand filter.
+
+### 3.3 Adjust the negative scan
+
+Prerequisites: **Negative** is selected, and **Negative Scan** is selected in **Print**.
+
+To adjust the result of the negative scan, do these steps.
+
+1. Expand **Negative Scan**. Adjust the inversion with the controls in Table 4.
+2. To change the characteristics of the scanner, expand **Scanner**. Set the center wavelengths of the red, green and blue channels, the channel bandwidth and the scanner light.
+3. Expand **ALDRT** and adjust the seven sliders. For their functions, see [Display Transform and Post Processing](./display-and-effects.md).
+4. In **Color & Encoding**, set the encoding space, the EOTF and the peak luminance for the SDR or HDR output.
+
+NOTE: The default values of **Scanner** are the values of an ideal scanner. When you change these parameters, the application calculates the scan data again.
+
+## 4 Parameters
+
+**Table 2 Style**
+
+| Control | Range or options | Default | Description |
+| --- | --- | --- | --- |
+| Format | 16 mm, 35 mm, 70 mm | — | The simulated film format. With a smaller format for the same image, the grain, the light spread and the halation look larger in the image |
+| Film Grain | 0% to 200% | See 2.3 | The grain strength. 100% is the granularity in the data of the selected film |
+| Halation | — | — | The red glow around bright lights. 1 is the standard strength |
+
+NOTE: **Style** is expanded by default.
+
+**Table 3 Print Setting**
+
+| Control | Description |
+| --- | --- |
+| Scene Light | The light at the exposure of the film: Reference, Daylight, Tungsten, Fluorescent, LED, Sodium, and street or interior light. A different scene light changes the response of the film to the colors of the image |
+| As Shot | An option of Scene Light, available when the RAW white balance is available. It uses the color temperature of the RAW white balance. When there is no RAW white balance, the interface uses **Reference**, the light for which the film is balanced |
+| Light Spread | The spread of light in the film emulsion. 1 is the sharpness in the film data. A higher value makes the image softer |
+| Enlarger Flare | The stray light of the enlarger lens when the print is made. A higher value makes the print highlights grayer. This control is hidden for the negative scan |
+| Loupe Flare | This control shows when **Reversal** is selected. It is the stray light of the loupe on the light table. A higher value makes the shadows brighter |
+
+**Table 4 Negative Scan**
+
+| Control | Description |
+| --- | --- |
+| Auto Color | The options are **Off**, **Neutral**, **Warm** and **Cool**. **Off** keeps the color cast from the scene light and the film. The other options adjust the color cast from a prescan |
+| Auto Color Strength | The amount of the automatic color correction |
+| Auto Density | How much the average brightness of the prescan moves toward the gray reference |
+| Scan Contrast, Scan Exposure | The contrast and the brightness after the inversion |
+| Cyan, Magenta, Yellow | Fine adjustment of the color of the positive image |
+| Black at Film Base | How much the film base maps to black. 1 sets the film base to black |
+
+NOTE: When **Auto Color** is **Off**, **Auto Color Strength** and **Auto Density** have no effect.
+
+See also: [LUT Library](./lut-library.md), [Display Transform and Post Processing](./display-and-effects.md), [History, Versions and Presets](../getting-started/edit-history-and-versions.md).

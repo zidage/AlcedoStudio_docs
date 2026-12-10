@@ -4,27 +4,76 @@ sidebar_position: 1
 
 # AI Features
 
-AI in Alcedo Studio comes in two kinds. One kind is the models that run on your computer and help you select areas, denoise and find photos. The other kind is external AI agents that operate Alcedo Studio through `alcedo-cli`.
+## 1 Scope
 
----
+This page gives the AI features of Alcedo Studio and the pages that describe each feature. This page applies to Alcedo Studio 0.3.8.
 
-## Local models
+## 2 Overview
 
-| Feature | What it does | Page |
+### 2.1 Types of features
+
+The AI features of Alcedo Studio are of two types:
+
+- Models that run on the local computer. These models select areas, remove noise and find photos.
+- External AI agents. These agents operate Alcedo Studio through `alcedo-cli`.
+
+An AI agent is an AI program that runs outside Alcedo Studio and sends commands through `alcedo-cli`. For the definitions of the terms, refer to [Terms](../glossary.md).
+
+### 2.2 Local models
+
+Table 1 gives the features of the local models.
+
+**Table 1 Features of the local models**
+
+| Feature | Description | Page |
 | --- | --- | --- |
-| AI Mask | Selects the subject, background, sky, people, or an object you click, box or paint over | [Nodes, Masks and AI Masks](../editing/nodes-and-masks.md) |
-| AI Denoise | Denoises and demosaics a Bayer RAW in one step | [RAW Decode and AI Denoise](../editing/raw-and-geometry.md) |
-| Natural language search | Finds photos from a sentence that describes the picture | [Search](./search.md) |
-| AI labels | Generates content labels for photos, for filtering | [AI Labels](./label-generation.md) |
+| AI Mask | Selects the subject, the background, the sky, people, or an object that you click, draw a box around or paint over | [Nodes, Masks and AI Masks](../editing/nodes-and-masks.md) |
+| AI Denoise | Removes the noise of a Bayer RAW photo and does the demosaic in one operation | [RAW Decode, AI Denoise and Geometry](../editing/raw-and-geometry.md) |
+| Natural language search | Finds photos with a sentence that describes the image | [Search](./search.md) |
+| AI labels | Generates content labels for photos. You use these labels to filter photos | [AI Labels](./label-generation.md) |
 
-All of these models run on your computer, and your photos aren't uploaded anywhere. You first download the models in `Settings > AI Models`; see [AI Models](./model-management.md). The Linux version doesn't have these features yet.
+These models run on the local computer. The photos are not uploaded. The installer does not include the models.
 
----
+The Linux version of 0.3.8 does not have these features.
 
-## Agents and alcedo-cli
+### 2.3 Agents and alcedo-cli
 
-`alcedo-cli` lets a script or an AI agent do what you can do in the interface: open a project, import, rate, read and write any adjustment, render a preview, export. An agent can batch-process in a background session with no window, or take over the window you're using. While it has control, your editing controls are locked, but you can still pan, zoom and look at the scopes. Click **Stop the agent** to take control back at once.
+With `alcedo-cli`, a script or an AI agent can do the operations of the interface. These operations are: open a project, import, rate, read and write all adjustments, render a preview and export.
 
-With the `alcedo` skill from [alcedo-skills](https://github.com/zidage/alcedo-skills), an agent can retouch in a loop: render a preview, look at the image, adjust parameters. See [alcedo-cli](../automation/cli.md).
+An agent works in one of two modes:
 
-0.3.5 removed Advanced Content Analysis (which sent photos to a cloud language model for analysis). Existing analysis results stay in the project. If you saved API keys for it, delete them in `Settings > Saved AI Keys`.
+- Batch work in a background session without a window.
+- Control of the window that is in use.
+
+While the agent has control, the edit controls are locked. Pan, zoom and the scopes are still available.
+
+With the `alcedo` skill from [alcedo-skills](https://github.com/zidage/alcedo-skills), an agent edits photos in a loop: render a preview, examine the image, adjust the parameters. For more information, refer to [alcedo-cli](../automation/cli.md).
+
+### 2.4 Advanced Content Analysis
+
+Version 0.3.5 removed Advanced Content Analysis. This feature sent photos to a cloud language model for analysis. The analysis results from before this change stay in the project.
+
+## 3 Prerequisites
+
+Before you use a feature of the local models, download the related model in **Settings > AI Models**. Refer to [AI Models](./model-management.md).
+
+## 4 Procedures
+
+### 4.1 Get control back from an agent
+
+To get control back after an agent took control of the window, do this step:
+
+1. Click **Stop the agent**.
+
+Control goes back to the user immediately. The edit controls are unlocked.
+
+### 4.2 Delete the saved AI keys
+
+If you saved an API key for Advanced Content Analysis, we recommend that you delete the key. To delete the key, do these steps:
+
+1. Open **Settings > Saved AI Keys**.
+2. Delete the saved API key.
+
+The API key is deleted from the local computer.
+
+See also: [AI Models](./model-management.md), [AI Labels](./label-generation.md), [Search](./search.md), [alcedo-cli](../automation/cli.md).

@@ -8,6 +8,7 @@ const releasePages = [
 const sidebars: SidebarsConfig = {
   docsSidebar: [
     'intro',
+    'glossary',
     {
       type: 'category', label: '快速上手',
       items: ['getting-started/installation', 'getting-started/interface-overview',

@@ -164,7 +164,7 @@ const mocks = {
       {label: ['LUT', 'LUT'], value: ['Portra 400', 'Portra 400']},
       {label: ['输入编码', 'Input encoding'], value: ['ACEScc', 'ACEScc']},
       {label: ['输出编码', 'Output encoding'], value: ['ACEScc', 'ACEScc']},
-      {label: ['为此 LUT 记住设置', 'Remember for this LUT'], kind: 'toggle', amount: 1},
+      {label: ['为此 LUT 记住该设置', 'Remember for this LUT'], kind: 'toggle', amount: 1},
       {label: ['强度', 'Strength'], value: ['70%', '70%'], kind: 'range', amount: 70},
     ],
   },
@@ -195,7 +195,7 @@ const mocks = {
       {label: ['格式', 'Format'], value: ['JPEG', 'JPEG']},
       {label: ['质量', 'Quality'], value: ['80', '80'], kind: 'range', amount: 80},
       {label: ['色彩空间', 'Color space'], value: ['sRGB', 'sRGB']},
-      {label: ['尺寸模式', 'Sizing mode'], value: ['最长边', 'Long Edge']},
+      {label: ['尺寸', 'Size'], value: ['最长边', 'Long Edge']},
       {label: ['最长边', 'Long edge'], value: ['2048 px', '2048 px']},
     ],
   },
@@ -204,7 +204,7 @@ const mocks = {
     rows: [
       {label: ['Ultra HDR JPEG', 'Ultra HDR JPEG'], kind: 'toggle', amount: 1},
       {label: ['HDR 质量', 'HDR quality'], value: ['90', '90'], kind: 'range', amount: 90},
-      {label: ['HDR 最长边', 'HDR long edge'], value: ['4096 px', '4096 px']},
+      {label: ['最长边（像素）', 'Max edge (px)'], value: ['4096', '4096']},
       {label: ['DSC_0001.NEF', 'DSC_0001.NEF'], value: ['已完成', 'Done'], kind: 'status'},
       {label: ['DSC_0002.NEF', 'DSC_0002.NEF'], value: ['已排队', 'Queued']},
     ],
@@ -253,7 +253,7 @@ const mocks = {
     ],
   },
   'search-conditions': {
-    title: ['搜索设置', 'Search Settings'],
+    title: ['搜索设置', 'Search settings'],
     rows: [
       {label: ['文件名', 'File name'], kind: 'toggle', amount: 1},
       {label: ['EXIF 信息', 'EXIF info'], kind: 'toggle', amount: 1},

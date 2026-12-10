@@ -6,118 +6,216 @@ import {RawDecodePanelMock, RenderProgressMock} from '@site/src/components/AppMo
 
 # RAW Decode, AI Denoise and Geometry
 
-The **RAW Decode** page sets the starting point of every later adjustment: where the white balance comes from, which demosaic algorithm runs, whether to denoise, and how the lens is corrected. The settings on this page apply to the whole photo, and every grading node works on top of its result.
+## 1 Scope
 
----
+This page describes the settings of the **RAW Decode** page (the **Input** page for raster images) and of the **Geometry** page. These settings include white balance, camera profile, demosaic, highlight reconstruction, AI Denoise, lens calibration, crop and rotation, and the input color of raster images. This page applies to Alcedo Studio 0.3.8.
 
-## Panel layout
+## 2 Overview
 
-For a RAW photo, the **RAW Decode** page has four parts from top to bottom: Camera Profile, White Balance, Lens Calibration and RAW Decode.
+### 2.1 RAW Decode page
+
+The **RAW Decode** page is in the [adjustment stack](../glossary.md). It sets the start point of all later adjustments: the source of the white balance, the demosaic algorithm, the denoise option and the lens correction method. The settings of this page apply to the full photo. All [grading nodes](../glossary.md) continue from its result.
+
+For a RAW photo, the **RAW Decode** page has four parts from top to bottom: camera profile, white balance, lens calibration and RAW decode (Figure 1).
 
 <RawDecodePanelMock />
 
-When you open a JPEG, PNG, TIFF or EXR, the page title changes to **Input**, and only two parts remain: **Input Color** and **Lens Calibration**. See the last section of this page.
+**Figure 1 RAW Decode page**
 
----
+When you open a JPEG, PNG, TIFF or EXR file, the page title changes to **Input**. The page then has only two parts: **Input Color** and **Lens Calibration** (see 2.8).
 
-## White balance
+### 2.2 White balance
 
-- **As Shot**: uses the white balance the camera recorded.
-- **Custom**: set **Temperature** (2000 to 15000 K, with 6000 K at the middle of the track) and **Tint** (−150 to +150) yourself.
+The white balance on the **RAW Decode** page has two modes:
 
-The fastest way is the eyedropper. Click the eyedropper button next to the **White Balance** heading (or press `W`), then click a spot in the photo that should be neutral grey, such as a white wall, grey concrete or clouds on an overcast day. The mode switches to Custom, and temperature and tint are set in one step, as one history entry. The eyedropper isn't available while a comparison is open.
+- **As Shot**: Uses the white balance that the camera recorded.
+- **Custom**: You set **Temperature** and **Tint**.
 
-Double-click the temperature or tint slider to go back to the camera's as-shot value.
+This white balance applies to the camera RGB image after the RAW process. The **Look** page has a second white balance. It is calculated with CAT02 in a grading node, and it is for local or creative warm and cool changes. See [Tone, Curves and Color](./tone-and-color.md).
 
-This white balance applies to the camera RGB image after RAW processing. The **Look** page has another set of white balance controls. It is computed with CAT02 inside a grading node and suits local or creative warming and cooling. See [Tone, Curves and Color](./tone-and-color.md).
+### 2.3 Camera profiles (DCP)
 
----
+Sources of DCP camera profiles include the `CameraProfiles` folder in the installation folder of Lightroom Classic. They also include files that you extract from Adobe DNG Converter. After you set the profile folder, the **Camera Profile** list shows the profiles for the current camera.
 
-## Camera profiles (DCP)
+- The default item is **Built-in**. If the DNG file contains its own profile, the default item is **Embedded**.
+- If a profile contains a tone curve, a **Tone Curve** switch is added. When you turn it on, the curve loads into the tone curve tool of [Tone, Curves and Color](./tone-and-color.md). You can continue to edit the curve there.
+- A DNG file with an external profile keeps its own calibration data.
 
-If you have DCP camera profiles (for example, `CameraProfiles` in the Lightroom Classic install folder, or profiles extracted from Adobe DNG Converter), set that folder in `Settings > LUTs and Color Management > Camera profiles`. The **Camera Profile** drop-down then lists the profiles that match the current camera.
+NOTE: Alcedo Studio processes images differently from Adobe Camera Raw and from the camera. Thus, the same profile can look different.
 
-- The default is **Built-in**. When a DNG file carries its own profile, the default is **Embedded**.
-- When a profile includes a tone curve, an extra **Tone Curve** switch appears. Turn it on to load that curve into the [Tone Curve](./tone-and-color.md) tool, where you can keep editing it.
-- A DNG file used with an external profile keeps its own calibration data.
+### 2.4 Demosaic and highlight reconstruction
 
-The processing of Alcedo Studio differs from Adobe Camera Raw and from the camera's own processing, so the same profile can look different.
+**Method** has four options (Table 2).
 
----
+0.3.8 removed RCD. Photos that used RCD now show with LMMSE. Fine detail can change slightly.
 
-## Demosaic
+**Enable Highlight Reconstruction** is on by default. If one color channel is clipped and other channels are not, highlight reconstruction fills the clipped channel from the other channels. 0.3.8 has a new highlight reconstruction algorithm. Thus, the clipped areas of older photos can have different colors and transitions.
 
-**Method** has four options:
+### 2.5 AI Denoise
 
-| Option | Description |
-| --- | --- |
-| Auto | The default. LMMSE for Bayer sensors, Neural for Fujifilm X-Trans |
-| LMMSE | The default for Bayer photos since 0.3.8, faster than the former RCD |
-| Neural | A neural network that runs on the GPU. It works for both Bayer and X-Trans |
-| Legacy | The traditional X-Trans interpolation. It shows only for X-Trans photos |
+AI Denoise uses one neural network to denoise and demosaic in one step. It applies only to Bayer RAW photos. AI Denoise is for photos with high ISO, dark scenes or shadows that need a large lift. Low-ISO photos have little noise. On these photos, AI Denoise changes the image very little, and the render time increases.
 
-0.3.8 removed RCD. Older photos that used RCD now show with LMMSE, and fine detail may change slightly.
+When the AI Denoise switch is on, **Method** shows a locked **AI Denoise** option. When the switch is off, the previous method comes back.
 
-**Enable Highlight Reconstruction** is on by default. When one color channel clips and the others don't, it fills in the clipped channel from the others. 0.3.8 replaced highlight reconstruction, so clipped areas of older photos may show different colors and transitions.
-
----
-
-## AI Denoise
-
-AI Denoise uses a neural network to denoise and demosaic in one step. It works on Bayer RAW only. It suits high ISO, dark scenes and photos whose shadows need a large lift. On a clean low-ISO photo you'll barely see a difference, but rendering gets slower.
-
-**Before you start**: download the AI Denoise model in `Settings > AI Models > Editor Models`. On Windows it needs a graphics card with Direct3D 12; on a Mac it needs Apple silicon. Linux isn't supported yet.
-
-**Turn it on**: turn on **AI Denoise** in the **RAW Decode** part. With the switch on, Method changes to a locked "AI Denoise" option. Turn the switch off to go back to your previous method. If you haven't downloaded the model yet, the switch takes you to the AI Models page.
-
-The first render takes a moment. The bottom left of the viewport shows the current step and its progress:
+The first render takes some time. During the render, the Library preview shows first. The bottom left of the viewport shows the current step and its progress (Figure 2). The steps are **Reading RAW**, **AI Denoise** (with the number of processed tiles) and **Developing**. Each segment of the progress bar at the bottom is one step.
 
 <RenderProgressMock />
 
-During the render you first see the library preview. The steps are "Reading RAW", "AI Denoise" (with the number of tiles done) and "Developing". Each segment of the progress bar at the bottom is one step.
+**Figure 2 Render progress of AI Denoise**
 
-**When something goes wrong**, a card appears on the viewport. It gives the reason and offers **Turn Off AI Denoise** (one history entry, followed by a new render):
+Library thumbnails use the usual demosaic. Only the Editor workspace and the export show the denoised image. During an export, the model runs for each photo that has AI Denoise on.
 
-| Card | Reason | What to do |
+### 2.6 Lens calibration
+
+- **Enable Lens Calibration**: Corrects distortion, vignetting and lateral chromatic aberration with Lensfun profiles. Lanczos-3 resamples the image for distortion and chromatic aberration.
+- **Auto-detect lens**: Finds the profile from the lens name and the focal length in the EXIF data. If no profile matches, it shows **Manual selection required**.
+- A profile that you select manually also applies across lens mounts. This is useful for adapted old lenses.
+- If the embedded correction of a DNG file corrects only lateral chromatic aberration, Lensfun can still correct distortion.
+- For fixed-lens cameras such as the Fujifilm GFX100RF, Ricoh GR III and GR IIIx, the automatic mode finds the profile of the built-in lens.
+
+### 2.7 Crop and rotation
+
+The **Geometry** page sets the crop frame, the aspect ratio and the rotation. These settings apply to the full photo. During a rotation, a finer reference grid shows, and the crop frame stays in the image area.
+
+### 2.8 Input color of raster images
+
+JPEG, PNG, TIFF and EXR files have no RAW decode step. You must set their color space. Table 3 gives the options of **Input Profile**.
+
+**Auto (from file)** reads the ICC profile, the PNG chromaticity data or the EXR primaries in the file.
+
+## 3 Procedures
+
+### 3.1 Set the white balance with the eyedropper
+
+To set the white balance from a neutral color in the image, do these steps:
+
+Prerequisites: The comparison is closed. When a comparison is open, the eyedropper is not available.
+
+1. Click the eyedropper button next to the **White Balance** heading, or press `W`.
+2. In the photo, click a position that must be neutral grey.
+
+EXAMPLE: A white wall, a grey concrete floor, clouds on an overcast day.
+
+The mode changes to **Custom**. The temperature and the tint are set at the same time, as one history entry.
+
+### 3.2 Set the white balance manually
+
+To set the white balance manually, do these steps:
+
+1. In **White Balance**, select **Custom**.
+2. Drag the **Temperature** and **Tint** sliders. Table 1 gives the ranges.
+
+To go back to the as-shot values of the camera, double-click the **Temperature** or **Tint** slider.
+
+### 3.3 Use a DCP camera profile
+
+To use an external DCP camera profile, do these steps:
+
+1. Open **Settings > LUTs and Color Management > Camera profiles**.
+2. Set the folder that contains the DCP files.
+3. On the **RAW Decode** page, select the profile in the **Camera Profile** list.
+4. To use the tone curve of the profile, turn on the **Tone Curve** switch.
+
+### 3.4 Turn on AI Denoise
+
+To use AI Denoise on a Bayer RAW photo, do these steps:
+
+Prerequisites:
+
+- The AI Denoise model is downloaded in **Settings > AI Models > Editor Models**.
+- On Windows, the computer has a graphics card with Direct3D 12 support. On a Mac, the computer has Apple silicon.
+
+1. In the **RAW Decode** part, turn on **AI Denoise**.
+2. Wait until the render is complete. Figure 2 shows the render progress.
+
+The viewport shows the denoised image.
+
+If the model is not downloaded, a click on the switch opens the AI Models page.
+
+NOTE: Linux does not support AI Denoise at this time.
+
+### 3.5 Apply AI Denoise to more than one photo
+
+To apply the AI Denoise settings to more than one photo, do these steps:
+
+1. Turn on **AI Denoise** on one photo.
+2. Right-click the photo. Select **Copy Adjustments**.
+3. Select **RAW Decode**.
+4. Select the other photos.
+5. Select **Paste Adjustments**.
+
+The denoise switch, the demosaic method and the highlight reconstruction of the **RAW Decode** item apply to the selected photos.
+
+### 3.6 Select the lens manually
+
+To set the lens profile manually, do these steps:
+
+1. In **Lens Calibration**, select the brand.
+2. Select the model.
+
+**Auto-detect lens** is cleared automatically.
+
+### 3.7 Crop and rotate
+
+To crop or rotate a photo, do these steps:
+
+1. Open the **Geometry** page.
+2. In **Aspect Ratio**, select a preset or type a custom width and height.
+3. To keep the ratio, lock the aspect ratio. When the ratio is locked, it does not change when you drag a corner of the crop frame.
+4. On the canvas, drag near the edges of the crop frame to change its size.
+5. Drag **outside** the four corners of the crop frame to rotate the image.
+
+To go back to the full image, click **Reset crop and rotation**.
+
+### 3.8 Set the input profile of a raster image
+
+To set the color space of a raster image without color information, do these steps:
+
+1. Open the **Input** page.
+2. In **Input Profile**, select the color space of the file.
+
+## 4 Parameters
+
+**Table 1 Parameters of white balance and geometry**
+
+| Control | Range | Description |
 | --- | --- | --- |
-| AI Denoise model not installed | The model isn't in the model folder | Click **Manage** to download it, or turn off AI Denoise |
-| This GPU is too slow for AI Denoise | The estimated time is over the limit | Turn off AI Denoise. Until you restart, this GPU stays marked as too slow |
-| AI Denoise does not support this sensor | Pasted settings landed on an X-Trans photo, a monochrome RAW or a raster image | Turn off AI Denoise |
-| AI Denoise failed | Something went wrong while processing this photo | Read the details on the card. After you turn it off, the photo renders with the normal demosaic |
+| **Temperature** | 2000 K to 15000 K | The center of the track is 6000 K |
+| **Tint** | −150 to +150 | |
+| Rotation | −180° to +180° | Step of 0.1° |
 
-**In batches**: turn on AI Denoise on one photo, right-click and choose **Copy Adjustments**, check **RAW Decode**, then use **Paste Adjustments** on the other photos. The RAW Decode item includes the denoise switch, the demosaic method and highlight reconstruction. On export, the model runs for each photo that has denoise turned on.
+**Table 2 Demosaic methods**
 
-Library thumbnails are made with the normal demosaic. Only the editor and export show the denoised image.
+| Option | Description |
+| --- | --- |
+| Auto | Default. LMMSE for Bayer sensors, Neural for Fujifilm X-Trans |
+| LMMSE | Default algorithm for Bayer photos since 0.3.8. Faster than the former RCD |
+| Neural | A neural network that runs on the GPU. Applies to Bayer and X-Trans |
+| Legacy | The traditional interpolation for X-Trans. Shows only for X-Trans photos |
 
----
+**Table 3 Options of Input Profile**
 
-## Lens calibration
+| Option | Description |
+| --- | --- |
+| Auto (from file) | Reads the color information in the file |
+| sRGB | |
+| Display P3 | |
+| Adobe RGB | |
+| Rec.2020 | |
+| ProPhoto | |
+| Linear Rec.709 | |
 
-- **Enable Lens Calibration**: corrects distortion, vignetting and lateral chromatic aberration with Lensfun profiles. Resampling for distortion and chromatic aberration uses Lanczos-3.
-- **Auto-detect lens**: matches by the lens name and focal length in the EXIF data. When nothing matches, it shows "Manual selection required".
-- When you pick a make and model by hand, "Auto-detect lens" is unchecked for you. A profile you pick by hand works across mounts, which helps with adapted vintage lenses.
-- When the embedded correction of a DNG covers lateral chromatic aberration only, Lensfun can still correct distortion.
-- For fixed-lens cameras such as the Fujifilm GFX100RF, Ricoh GR III and GR IIIx, auto mode finds their built-in lens profile.
+## 5 Troubleshooting
 
----
+If AI Denoise has an error, a card shows on the viewport. The card gives the cause and has a **Turn Off AI Denoise** button. A click on **Turn Off AI Denoise** makes one history entry. Then the image renders again. Table 4 gives the types of cards.
 
-## Crop and rotation
+**Table 4 AI Denoise error cards**
 
-The **Geometry** page sets the crop frame, aspect ratio and rotation for the whole photo.
+| Card | Cause | Action |
+| --- | --- | --- |
+| **AI Denoise model not installed** | The model is not in the model folder | Click **Manage** to download the model, or turn off AI Denoise |
+| **This GPU is too slow for AI Denoise** | The estimated time is more than the limit | Turn off AI Denoise. Until a restart, the GPU stays marked as too slow |
+| **AI Denoise does not support this sensor** | Pasted settings went to an X-Trans photo, a monochrome RAW photo or a raster image | Turn off AI Denoise |
+| **AI Denoise failed** | An error occurred when Alcedo Studio processed this photo | Read the description on the card. After you turn off AI Denoise, the photo renders with the usual demosaic |
 
-- **Aspect Ratio** offers presets, or you can enter a custom width and height. When it's locked, dragging a corner of the crop frame keeps the ratio.
-- On the canvas, drag near the edges of the crop frame to resize it. Drag **outside** the four corners to rotate the image. A finer guide grid shows while you rotate.
-- Rotation goes from −180° to +180° in steps of 0.1°. While you rotate, the crop frame stays inside the image.
-- **Reset crop and rotation** returns to the full frame.
-
----
-
-## Input color for raster images
-
-JPEG, PNG, TIFF and EXR files have no RAW decode step, so they need to know their color space. **Input Profile** has these options: Auto (from file), sRGB, Display P3, Adobe RGB, Rec.2020, ProPhoto, Linear Rec.709.
-
-Auto reads the ICC profile in the file, the PNG chromaticity data or the EXR primaries. If the file carries none of these and you know its color space, pick it by hand.
-
----
-
-Next page: [Nodes, Masks and AI Masks](./nodes-and-masks.md).
+See also: [Nodes, Masks and AI Masks](./nodes-and-masks.md), [Tone, Curves and Color](./tone-and-color.md), [Terms](../glossary.md).

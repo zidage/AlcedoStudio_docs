@@ -4,13 +4,19 @@ sidebar_position: 1
 
 # 架构总览与核心设计
 
-Alcedo Studio 是一款基于 **C++20** 与 **Qt 6 QML / Qt Quick** 构建的数字暗房应用，专为非破坏性 RAW 处理与资产管理设计。
+## 1 范围
 
----
+本页说明 Alcedo Studio 的分层架构和核心子系统的职责，适用于 Alcedo Studio 0.3.8。本页面向从源码构建和修改 Alcedo Studio 的开发者。
 
-## 系统分层架构
+## 2 概述
 
-应用在架构上划分为清晰的四层设计：
+### 2.1 技术基础
+
+Alcedo Studio 是一款数字暗房应用，用于非破坏性 RAW 处理和资产管理。应用基于 **C++20** 和 **Qt 6 QML / Qt Quick** 构建。
+
+### 2.2 分层架构
+
+应用分为四层，见图 1。
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -41,28 +47,30 @@ Alcedo Studio 是一款基于 **C++20** 与 **Qt 6 QML / Qt Quick** 构建的数
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
----
+**图 1　系统分层架构**
 
-## 核心子系统职责
+### 2.3 窗口与工作区路由
 
-### 1. 窗口与工作区路由（UI Shell & Navigation）
-- `main.cpp` 在打开窗口之前运行 Vulkan 启动检查，之后完成DuckDB 存储挂载、QML 单例与类型注册，通过 `engine.loadFromModule("Alcedo.Main", "Main")` 加载主窗口。
-- `WorkspaceHost` 作为工作区路由器，在 `图库工作区（LibraryWorkspace）` 与 `编辑器工作区（EditorWorkspace）` 之间进行视图切换，并在离开编辑器前确保未持久化的调整事务完整归档。
+- `main.cpp` 在打开窗口之前运行 Vulkan 启动检查。检查之后，`main.cpp` 挂载 DuckDB 存储，注册 QML 单例和类型，再通过 `engine.loadFromModule("Alcedo.Main", "Main")` 加载主窗口。
+- `WorkspaceHost` 是工作区路由器，在图库工作区（`LibraryWorkspace`）和编辑工作区（`EditorWorkspace`）之间切换视图。离开编辑工作区前，`WorkspaceHost` 确保未持久化的调整事务完整归档。
 
-### 2. Sleeve 数字资产管理系统（DuckDB Backend）
-- 位于 `album_backend` 模块。采用集中式数据库管理，将照片文件索引、EXIF 缓存、星级评分与虚拟集合统一存放在单个 `.alcd` 项目文件内，避免在照片目录生成分散的 `.xmp` 伴侣文件。
-- 利用 DuckDB 列式存储与向量化查询执行，支持对拍摄日期、相机型号、镜头规格与星级评分进行多维条件筛选与分组。
+### 2.4 Sleeve 资产管理系统
 
-### 3. 编辑会话与 DAG 提交树（EditorSessionService）
-- 位于 `editor_session` 模块。每个被编辑的照片都会映射为一个基于有向无环图（DAG）的提交图。
-- 每次释放滑块都会生成一个原子提交（Commit），Version 则是指向特定提交节点的命名分支指针。
-- 系统采用事务双写机制：滑块调整先追加记录至内存恢复日志以保证操作响应，随后在特定检查点异步持久化至 DuckDB 数据库，防止异常退出导致未保存的编辑丢失。
+- Sleeve 位于 `album_backend` 模块，采用集中式数据库。照片文件索引、EXIF 缓存、星级和虚拟集合统一存放在一个 `.alcd` 项目文件中，照片目录中不生成分散的 `.xmp` 伴侣文件。
+- DuckDB 的列式存储和向量化查询执行支持按拍摄日期、相机型号、镜头规格和星级做多条件筛选和分组。
 
-### 4. GPU 场景线性渲染管线（GPU Pipeline & RHI）
-- 图像解码后，数据进入场景线性空间；调色节点在 ACEScc 中计算。
-- 结合 Qt Quick RHI（Rendering Hardware Interface），计算管线将渲染完成的浮点纹理提交给场景图视口合成器，避免多余的主机内存回读。
-- 显示渲染变换（ALDRT、ACES 2.0 或胶片印片）运行在管线末端，完成到目标显示色彩空间的映射。GPU 后端的细节见 [GPU 后端](./gpu-backend.md)。
+### 2.5 编辑会话与 DAG 提交树
 
----
+- 编辑会话位于 `editor_session` 模块（`EditorSessionService`）。每张被编辑的照片映射为一个基于有向无环图（DAG）的提交图。
+- 每次释放滑块生成一个原子提交（Commit）。版本（Version）是指向某个提交节点的命名分支指针。
+- 系统采用事务双写机制：滑块调整先追加到内存中的恢复日志，以保证操作响应；之后在检查点异步持久化到 DuckDB 数据库。该机制防止异常退出时丢失未保存的编辑。详见 [编辑历史与版本存储架构](./edit-history-architecture.md)。
 
-开发者如需从源码编译构建 Alcedo Studio，请继续查阅 [从源码编译构建](./build-from-source.md)。
+### 2.6 GPU 场景线性渲染管线
+
+- 图像解码后，数据进入场景线性空间。调色节点在 ACEScc 中计算。
+- 计算管线结合 Qt Quick RHI（Rendering Hardware Interface），把渲染完成的浮点纹理提交给场景图视口合成器，不做多余的主机内存回读。
+- 显示变换（ALDRT、ACES 2.0 或胶片印片）运行在管线末端，完成到目标显示色彩空间的映射。GPU 后端的细节见 [GPU 后端：Vulkan](./gpu-backend.md)。
+
+术语的定义见 [术语](../glossary.md)。
+
+参见：[从源码构建](./build-from-source.md)、[编辑历史与版本存储架构](./edit-history-architecture.md)、[GPU 后端：Vulkan](./gpu-backend.md)。
