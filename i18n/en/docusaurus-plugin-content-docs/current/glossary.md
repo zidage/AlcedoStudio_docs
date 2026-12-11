@@ -104,7 +104,7 @@ NOTE 2: The term "selection" refers only to the current result in the AI mask to
 
 ### 2.18 Display transform
 
-The process at the end of the process sequence that compresses the scene-linear image into the range that the display can show.
+The process at the end of the process sequence that compresses the graded image into the range that the display can show.
 
 NOTE: The options are ALDRT, ACES 2.0 and Film Print.
 
@@ -135,5 +135,11 @@ The position on the photo below the pointer. The row above the filmstrip shows t
 A color sample that is fixed with the `P` key.
 
 NOTE: The values of a pinned sample update after each adjustment. `Shift+P` clears the pinned samples.
+
+### 2.24 ACEScc
+
+The working color space with AP1 primaries and logarithmic encoding. All grading modules calculate in this color space.
+
+NOTE: In ACEScc, an exposure increase of 1 EV adds a fixed value to the code values.
 
 See also: [Interface Overview](./getting-started/interface-overview.md), [History, Versions and Presets](./getting-started/edit-history-and-versions.md), [Import, Mount and Organize](./library/import-and-organize.md), [Nodes, Masks and AI Masks](./editing/nodes-and-masks.md).

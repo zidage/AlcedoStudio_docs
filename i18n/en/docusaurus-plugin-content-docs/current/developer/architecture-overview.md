@@ -66,9 +66,9 @@ The application has four layers. Refer to Figure 1.
 - Each release of a slider makes one atomic commit. A version is a named branch pointer to a commit node.
 - The system uses a transactional dual write. First, a slider adjustment goes into the recovery log in memory, so that the operation responds quickly. Then, at a checkpoint, the adjustment is written to the DuckDB database asynchronously. This mechanism prevents the loss of unsaved edits after an abnormal exit. For more information, refer to [Edit History & Version Storage Architecture](./edit-history-architecture.md).
 
-### 2.6 GPU scene-linear render pipeline
+### 2.6 GPU render pipeline
 
-- After the decode, the image data goes into scene-linear space. The grading nodes calculate in ACEScc.
+- RAW decode, lens correction and geometry calculate in linear light. The camera color conversion changes the image to ACEScc (AP1 primaries). The grading nodes calculate in ACEScc. Before the display transform, the diffusion filter step decodes the image back to linear AP1.
 - The compute pipeline uses Qt Quick RHI (Rendering Hardware Interface). It sends the rendered floating-point textures to the viewport compositor of the scene graph. It does not read data back into host memory without necessity.
 - The display transform (ALDRT, ACES 2.0 or Film Print) runs at the end of the pipeline. It maps the colors to the color space of the target display. For the details of the GPU backend, refer to [GPU Backend: Vulkan](./gpu-backend.md).
 

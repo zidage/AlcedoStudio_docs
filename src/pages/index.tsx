@@ -117,7 +117,7 @@ function Home(): ReactNode {
             </Heading>
             <p className="alcedo-home-focus-text">
               <Translate id="homepage.focus.text">
-              Alcedo Studio 在 DuckDB 项目文件里保存照片路径、调整和版本历史。调色在场景线性空间里计算，最后由 ALDRT、ACES 2.0 或胶片印片形成显示画面。0.3.8 起，Windows、macOS 和 Linux 都用 Vulkan 渲染。
+              Alcedo Studio 在 DuckDB 项目文件里保存照片路径、调整和版本历史。调色在 ACEScc 中计算，最后由 ALDRT、ACES 2.0 或胶片印片形成显示画面。0.3.8 起，Windows、macOS 和 Linux 都用 Vulkan 渲染。
             </Translate>
             </p>
           </div>

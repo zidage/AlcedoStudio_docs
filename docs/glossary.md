@@ -122,7 +122,7 @@ Mask
 ### 2.18 显示变换
 Display transform
 
-在处理顺序的最后，把场景线性画面压缩到显示器能显示的范围的处理。
+在处理顺序的最后，把调色后的画面压缩到显示器能显示的范围的处理。
 
 注：可选 ALDRT、ACES 2.0 或胶片印片。
 
@@ -158,5 +158,12 @@ Pin
 按 `P` 固定下来的取色点。
 
 注：固定点的数值在每次调整后更新显示；按 `Shift+P` 清除固定点。
+
+### 2.24 ACEScc
+ACEScc
+
+使用 AP1 原色和对数编码的工作色彩空间。各调色模块在该空间中计算。
+
+注：在 ACEScc 中，曝光增加 1 EV 即编码值增加一个固定量。
 
 参见：[界面总览](./getting-started/interface-overview.md)、[历史、版本与预设](./getting-started/edit-history-and-versions.md)、[导入、挂载与整理](./library/import-and-organize.md)、[节点、蒙版与 AI 蒙版](./editing/nodes-and-masks.md)。

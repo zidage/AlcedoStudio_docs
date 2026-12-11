@@ -35,7 +35,7 @@ RAW file (read-only)
 Viewport of the Editor workspace / export queue
 ```
 
-All steps before the display transform and the post processing are calculated in scene-linear space. In this space, an exposure increase of 1 EV doubles the quantity of light. At the end, the display transform compresses the image into the range that the display can show. Thus the same set of adjustments can give an SDR output or an HDR output.
+RAW decode, lens correction and geometry are calculated in linear light. Then the image is converted to ACEScc (AP1 primaries, logarithmic encoding). All grading modules calculate in ACEScc. In ACEScc, an exposure increase of 1 EV adds a fixed value to the code values. The result is the same as two times the quantity of light. Before the display transform, the image is decoded back to linear AP1. Then the display transform compresses the image into the range that the display can show. Thus the same set of adjustments can give an SDR output or an HDR output.
 
 ### 2.3 Render requirements
 
