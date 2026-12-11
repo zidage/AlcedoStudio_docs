@@ -2,78 +2,79 @@
 sidebar_position: 1
 ---
 
-# Welcome to Alcedo Studio
+# Alcedo Studio User Documentation
 
-Alcedo Studio is a non-destructive RAW photo editor and library manager. It is built with C++20 and Qt 6 QML, uses a scene-referred image processing pipeline, and supports GPU acceleration (CUDA and OpenCL 1.2 on Windows; Metal on macOS).
+## 1 Scope
 
----
+This page gives the purpose of Alcedo Studio, the process sequence of a photo and the structure of this documentation. It applies to Alcedo Studio 0.3.8.
 
-## How It Works
+## 2 Overview
 
-The project and image processing workflow is organized as follows:
+### 2.1 Purpose
+
+Alcedo Studio is software for RAW photo edits and photo library management. Each adjustment is recorded as a history entry. You can go back to an earlier history entry, and you can start a new version from any history entry. The history entries and the versions are kept in the `.alcd` project file. The source photos stay on the disk without changes.
+
+:::danger[WARNING]
+Read the [Upgrade Guide](./releases/upgrade-guide.md) and make a copy of all `.alcd` files before you upgrade from 0.3.7 or an earlier version. When 0.3.8 opens a project, it writes changes to the project file, and you cannot undo these changes. Photos that you edited in an earlier version also look different in 0.3.8.
+:::
+
+### 2.2 Process sequence
+
+Alcedo Studio processes a photo in this sequence:
 
 ```text
-[ Source Files (Read-Only) ] 
-       │ File Reference
-       ▼
-[ DuckDB Catalog & Version Tree (.alcd) ] ── (Non-destructive history & named branches)
-       │
-[ GPU Scene-Referred Color Pipeline ]
-  ├─ 1. RAW Decode & Lens Correction (LibRaw / RCD / Neural Engine / Lensfun)
-  ├─ 2. Geometry & Crop (Aspect ratio preservation & rotation containment)
-  ├─ 3. Node-Based Color Grading (Develop base + multiple masked Color Grade nodes)
-  ├─ 4. Display Transform (ACES 2.0 / OpenDRT / Film Print)
-  └─ 5. Post Processing (Diffusion / Clarity / Film Grain / Halation)
-       │
-[ Real-Time Viewport (RHI) / Batch Export Queue (SDR / Ultra HDR) ]
+RAW file (read-only)
+  │
+  ├─ RAW decode: LMMSE or Neural demosaic, AI Denoise, highlight reconstruction, lens correction
+  ├─ Crop and rotation
+  ├─ Develop node: exposure, tone, tone curve, color
+  ├─ Color Grade nodes (more than one is possible, each with its own mask)
+  ├─ Display transform: ALDRT, ACES 2.0 or Film Print
+  └─ Post processing: diffusion, clarity, sharpen, grain, halation
+  │
+Viewport of the Editor workspace / export queue
 ```
 
-1. **Non-Destructive Editing**
-   The project references RAW or raster source files on disk and stores import records, ratings, virtual collections, adjustment parameters, and edit history in a DuckDB-based `.alcd` project database.
-2. **Scene-Referred Color Science**  
-   The grading pipeline uses a scene-referred wide-gamut space. It includes exposure and tone-curve adjustments and ACES 2.0 and OpenDRT display transforms.
-3. **Node-Based Grading & Mask Groups**  
-   You can use multiple Color Grade nodes, each with its own adjustments, 3D LUT, and local masks. Radial and linear gradient masks support feathering and inversion.
-4. **Git-Like Versioning (DAG Commits & Branches)**  
-   Completed adjustments are recorded as history commits. You can branch from the current commit, switch between versions, and compare them in A/B view.
-5. **On-Device AI & Agent Automation**  
-   A local CLIP model running through ONNX Runtime generates content tags and supports natural language search. External scripts and agents can use `alcedo-cli` and local RPC to edit photos and run batch jobs.
+RAW decode, lens correction and geometry are calculated in linear light. Then the image is converted to ACEScc (AP1 primaries, logarithmic encoding). All grading modules calculate in ACEScc. In ACEScc, an exposure increase of 1 EV adds a fixed value to the code values. The result is the same as two times the quantity of light. Before the display transform, the image is decoded back to linear AP1. Then the display transform compresses the image into the range that the display can show. Thus the same set of adjustments can give an SDR output or an HDR output.
 
----
+### 2.3 Render requirements
 
-## Documentation Roadmap
+Alcedo Studio uses Vulkan to render on Windows, macOS and Linux. The graphics card and its driver must support Vulkan 1.3.
 
-Follow the documentation in the order of a complete photographic workflow:
+## 3 Documentation pages
 
-### Getting Started
-- [Installation & Hardware Acceleration](./getting-started/installation.md): Installation packages, GPU backend setup, and `.alcd` project structure.
-- [Interface Overview](./getting-started/interface-overview.md): Single-window layout, toolbar navigation, library browser, and adjustment inspector.
-- [Your First Edit](./getting-started/first-edit.md): End-to-end tutorial: creating a project, importing RAW files, tone grading, and exporting.
-- [Edit History, Versions & Transferring Adjustments](./getting-started/edit-history-and-versions.md): Non-linear undo/redo, named version branches, and selective parameter copy/paste.
+### 3.1 First steps
 
-### Library & Asset Management
-- [Import, Collections, Ratings & Filtering](./library/import-and-organize.md): Format support, virtual albums, star ratings, dynamic grouping, and timeline filtering.
+- [Installation](./getting-started/installation.md): the Vulkan 1.3 requirement for the graphics card, the installation on the three platforms, the `.alcd` project file;
+- [Terms](./glossary.md): the names of the interface items and functions that this documentation uses;
+- [Interface Overview](./getting-started/interface-overview.md): the Library workspace and the Editor workspace, and the panels of each workspace;
+- [Your First Edit](./getting-started/first-edit.md): from the import of a RAW photo to the export of a JPEG;
+- [History, Versions and Presets](./getting-started/edit-history-and-versions.md): undo, version branches, copy of adjustments, edit presets.
 
-### Creative Editing & Color Science
-- [Input Decoding & Geometry](./editing/raw-and-geometry.md): RAW demosaicing (RCD / Neural Engine), raster color profiles, lens correction, and crop/rotation.
-- [Grading Nodes, Layers & Masks](./editing/nodes-and-masks.md): Node pipeline logic, layer stacks, radial and gradient mask drawing and feathering.
-- [Tone, Curves & Color Grading](./editing/tone-and-color.md): Exposure, local contrast, Camera WB vs. CAT02 creative white balance, selective color, and Lift/Gamma/Gain/Offset wheels.
-- [3D LUT Library & Color Space Encoding](./editing/lut-library.md): Official film packages, custom `.cube` imports, input/output color encoding transforms, and strength blending.
-- [Film Simulation](./editing/film-simulation.md): Choose negatives, print materials, and reversal films; adjust format, grain, scene light, and negative scanning
-- [Display Transform, HDR & Post-Processing](./editing/display-and-effects.md): ACES 2.0 / OpenDRT color management, Ultra HDR preview, real-time GPU scopes, and film diffusion/grain/halation.
-- [A/B Comparison](./editing/comparison.md): Side-by-side and split slider modes to evaluate before/after or compare distinct version branches.
+### 3.2 Library
 
-### Delivery & Export
-- [Export Workflow: Batch Queue & Presets](./export/workflow.md): Batch export queue, dynamic token naming, dimension resampling, SDR and Ultra HDR formats, and GPS privacy settings.
+- [Import, Mount and Organize](./library/import-and-organize.md): the difference between import and mount of a folder, collections, project maintenance;
+- [Browse and Cull](./library/browse-and-cull.md): the Justified rows layout, star ratings, color labels, the deletion mark, filters.
 
-### AI & Automation
-- [AI Capabilities Overview](./ai/overview.md): On-device vision models and semantic search architecture.
-- [Local AI Model Management](./ai/model-management.md): Mirrors, downloading, and activating local vision models.
-- [AI Content Tagging](./ai/label-generation.md): Automated tagging on import and batch catalog analysis.
-- [AI Semantic & Structured Search](./ai/search.md): Natural language search queries and metadata filtering.
-- [Automation with alcedo-cli](./automation/cli.md): Headless batch processing and interactive companion scripting.
+### 3.3 Photo edits
 
-### System & Architecture
-- [Preferences & System Settings](./settings/preferences.md): Disk cache, custom keyboard shortcuts, and signed software updates.
-- [Upgrade Guide & Format Evolution](./releases/upgrade-guide.md): Project compatibility and pipeline updates.
-- [Architecture & Source Mapping](./developer/architecture-overview.md): Core C++ / QML engine architecture and developer guidelines.
+- [RAW Decode, AI Denoise and Geometry](./editing/raw-and-geometry.md);
+- [Nodes, Masks and AI Masks](./editing/nodes-and-masks.md);
+- [Tone, Curves and Color](./editing/tone-and-color.md);
+- [Inspect Cards and Color Probe](./editing/inspect-and-probe.md);
+- [LUT Library](./editing/lut-library.md);
+- [Film Simulation: Prints, Scans, and Reversal Film](./editing/film-simulation.md);
+- [Display Transform and Post Processing](./editing/display-and-effects.md);
+- [A/B Comparison](./editing/comparison.md).
+
+### 3.4 Export, AI and automation
+
+- [Export](./export/workflow.md);
+- [AI Features](./ai/overview.md);
+- [alcedo-cli](./automation/cli.md).
+
+### 3.5 Settings and versions
+
+- [Settings](./settings/preferences.md);
+- [Upgrade Guide](./releases/upgrade-guide.md);
+- [Architecture Overview & Core Design](./developer/architecture-overview.md) (developer documentation).

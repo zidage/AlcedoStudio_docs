@@ -2,78 +2,156 @@
 sidebar_position: 1
 ---
 
-# 安装与环境准备
+import {GpuErrorDialogMock} from '@site/src/components/AppMocks';
 
-本文介绍 Alcedo Studio 的系统需求、安装步骤以及首次启动时的 GPU 硬件加速配置。
+# 安装
 
----
+## 1 范围
 
-## 系统与硬件需求
+本页说明系统要求、三个平台的安装步骤、首次启动时的 Vulkan 启动检查、`.alcd` 项目文件的备份，以及启动失败时的处理，适用于 Alcedo Studio 0.3.8。
 
-以下列出支持的操作系统和推荐的硬件及加速后端：
+## 2 概述
 
-| 平台 | 操作系统 | 推荐硬件与加速后端 |
+### 2.1 渲染后端
+
+Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1.3 是 0.3.8 最常见的启动问题，通常更新一次显卡驱动即可解决。
+
+### 2.2 安装内容
+
+安装包包含主程序和 `alcedo-cli`。Windows 上 `alcedo-cli` 位于主程序旁边，macOS 上位于应用包中。用法见 [alcedo-cli](../automation/cli.md)。
+
+### 2.3 项目文件
+
+一个 [项目](../glossary.md) 是一个 `.alcd` 文件，文件内是 DuckDB 数据库，保存照片的路径、EXIF、评分、标签，以及每张照片的完整编辑历史和版本。源照片不复制进项目，也不被修改。
+
+照片移动位置后的结果取决于照片放入项目的方式：
+
+- **导入** 的照片按绝对路径记录。源文件移走后，项目把该照片显示为缺失。
+- **挂载** 的文件夹跟随磁盘上的文件夹。照片在挂载的文件夹中改名或移动后，编辑记录保留。
+
+两种方式的区别见 [导入、挂载与整理](../library/import-and-organize.md)。
+
+## 3 前提条件
+
+安装前，计算机应满足表 1 的要求。
+
+**表 1　系统要求**
+
+| 平台 | 系统 | 显卡 |
 | --- | --- | --- |
-| **Windows** | Windows 10 / 11 64-bit (x64) | **NVIDIA GPU**（计算能力 6.0+，GTX 10 系列及以上 / RTX 系列），启用 **CUDA** 后端；<br/>其他独显或核显可使用 **OpenCL 1.2** 后端。 |
-| **macOS** | macOS 13.3 (Ventura) 或更高版本 | **Apple Silicon**（M1 / M2 / M3 / M4 系列芯片），原生搭载 **Metal** 统一内存加速。 |
+| Windows | Windows 10 或 11，x64 | 显卡和驱动支持 Vulkan 1.3 |
+| macOS | 13.3 或更高，Apple Silicon（M1 或更新） | 应用自带 MoltenVK，在 Metal 上运行 Vulkan |
+| Linux（实验性） | x86_64，glibc 2.35 及以上，Wayland 或 X11 | Vulkan 1.3 驱动；需要发行版的 `libvulkan1` 和 `libopengl0` |
 
-:::tip 关于内存与存储建议
-建议配备至少 16 GB 内存（处理 4500 万像素以上高解析度 RAW 建议 32 GB 以上）。图像库与缓存推荐存放在 NVMe 固态硬盘上，以降低缩略图加载与大图解码的 I/O 延迟。
-:::
+内存应不少于 8 GB；图库较大时，宜使用 16 GB。
 
----
+安装前宜确认显卡驱动支持 Vulkan 1.3。
 
-## 下载与安装
+注 1：Linux 版尚未在实际的显卡驱动上验证。在 Linux 上试用后，无论成功或失败，宜到 [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues) 反馈。
 
-请前往官方发布渠道 [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases) 下载最新安装包：
+注 2：Linux 版暂时没有 AI 功能，应用内更新不覆盖 AppImage。
 
-### Windows 安装
-1. 下载最新版 Windows 安装包（例如 `AlcedoStudio-Setup-x64.exe`）。
-2. 运行安装程序，按向导选择安装路径完成安装。
-3. 从开始菜单或桌面快捷方式启动 **Alcedo Studio**。
+## 4 操作
 
-### macOS 安装
-1. 下载适合 Apple Silicon 的 `.dmg` 镜像文件。
-2. 双击打开镜像，将 **Alcedo Studio** 拖入系统的 `Applications`（应用程序）文件夹。
-3. 在启动台或访达中打开软件。
+### 4.1 下载安装包
 
----
+按下列步骤取得安装包：
 
-## 检查并配置 GPU 硬件加速
+1. 打开 [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases)。
+2. 下载对应平台的安装包。
 
-Alcedo Studio 的核心图像渲染引擎依托 GPU 着色器与并行计算核。首次启动时，建议检查加速状态：
+### 4.2 在 Windows 上安装
 
-1. 打开顶部菜单栏的 `设置（Settings）`，或在欢迎页点击右上角齿轮图标。
-2. 在左侧分类中选择 `加速（Acceleration）`。
-3. 查看当前激活的图像处理后端：
-   - **CUDA (Windows)**：针对 NVIDIA 显卡优化，基于原生 CUDA 核函数执行 FP32 浮点运算，支持神经网络去马赛克（Neural Engine）与多尺度滤波渲染。若系统检测到驱动不匹配或环境缺失，页面会给出明确的诊断日志。
-   - **Metal (macOS)**：利用 Apple Silicon 的统一内存架构与 Metal 计算着色器，减少主机与设备间的数据拷贝。
-   - **OpenCL (Windows / 通用)**：基于 OpenCL 1.2 标准实现，支持 AMD Radeon、Intel Arc 以及各类兼容显卡，提供基础硬件兼容性。
-4. **生效规则**：若切换了加速后端，请点击应用并**重启软件**，底层计算上下文与编译管线将在下次启动时重新加载。
+按下列步骤安装：
 
----
+1. 运行安装程序。
+2. 按向导完成安装。
 
-## 认识 `.alcd` 项目文件
+### 4.3 在 macOS 上安装
 
-Alcedo Studio 使用 `.alcd` 单文件项目管理你的工作空间：
+按下列步骤安装：
 
-- **引用型目录结构**：项目文件仅保存照片在磁盘上的物理路径、EXIF 缓存、调色参数、蒙版和 Git 式提交历史，**不会复制或打包原始图像文件**。
-- **请勿移动源照片**：请始终妥善保管原始 RAW / 位图文件的存储位置。若移动或重命名了源文件所在的硬盘文件夹，项目将提示资源未找到。
-- **备份与共享**：备份工程时，只需备份 `.alcd` 文件以及对应的原始照片文件夹。
+1. 打开 `.dmg` 文件。
+2. 把 Alcedo Studio 拖进“应用程序”。
 
----
+### 4.4 在 Linux 上运行
 
-## 可选资源与配套工具
+按下列步骤运行 AppImage：
 
-安装完成后，你还可以根据实际工作需求配置以下资源：
+1. 给 AppImage 添加执行权限：
 
-1. **官方 3D LUT 胶片模拟包**  
-   为减小安装包体积，官方调色 LUT 库采用按需分发。进入 `设置（Settings） → LUT（LUTs）`，点击下载并校验官方推荐的电影色彩与经典胶片模拟包。详见 [LUT 库与胶片模拟](../editing/lut-library.md)。
-2. **本地 AI 离线视觉模型**  
-   如果你希望使用离线图像内容自动识别与自然语言语义搜索，可在 `设置（Settings） → 本地内容识别（Local Content Recognition）` 下载轻量化视觉模型。详见 [本地模型管理](../ai/model-management.md)。
-3. **命令行工具 `alcedo-cli`**  
-   Windows 下随安装程序释放于软件主程序同级目录，macOS 位于应用包内。可用于编写无头批处理脚本或连接 GUI 协同自动化工作。详见 [智能体与 CLI 教程](../automation/cli.md)。
+   ```sh
+   chmod +x AlcedoStudio-0.3.8-Linux-x86_64.AppImage
+   ```
 
----
+2. 运行 AppImage：
 
-有关工作区布局，请参阅 [界面总览](./interface-overview.md)。
+   ```sh
+   ./AlcedoStudio-0.3.8-Linux-x86_64.AppImage
+   ```
+
+### 4.5 首次启动
+
+首次启动时，Alcedo Studio 在显卡上运行一次 Vulkan 启动检查，因此启动时间比平时多几秒。显卡驱动或 Alcedo Studio 更新后，启动检查再运行一次。
+
+需要查看启动检查的结果时，按下列步骤操作：
+
+1. 点击 **设置**。
+2. 选择 **加速** 页。
+
+结果：页面列出后端（Vulkan）、设备名、驱动版本和启动检查的结果。该页只用于查看，没有可切换的选项。
+
+启动检查失败时，见第 5 章。
+
+### 4.6 备份项目
+
+备份时应同时备份下列两项：
+
+- `.alcd` 项目文件；
+- 照片所在的文件夹。
+
+### 4.7 下载可选内容
+
+安装完成后，可下载下列内容：
+
+- **官方 LUT 包**：在 **设置 > LUT 和色彩管理** 中下载，见 [LUT 库](../editing/lut-library.md)；
+- **AI 模型**（AI 蒙版、AI 降噪、CLIP 搜索）：在 **设置 > AI 模型** 中下载，见 [AI 模型](../ai/model-management.md)。每个模型有各自的许可证，下载前应阅读卡片上的说明。
+
+## 5 故障处理
+
+### 5.1 GPU 错误对话框
+
+启动检查失败，或运行中 GPU 发生无法恢复的错误（设备丢失、显存耗尽等）时，Alcedo Studio 显示 GPU 错误对话框，见图 1。可以重试的错误显示 **重试** 按钮；其他错误只能点击 **退出**。
+
+<GpuErrorDialogMock />
+
+**图 1　GPU 错误对话框**
+
+对话框中的控件见表 2。
+
+**表 2　GPU 错误对话框的控件**
+
+| 控件 | 说明 |
+| --- | --- |
+| **显示详细信息** | 展开具体的错误，例如设备不支持 Vulkan 1.3 |
+| **日志文件** | 一行给出日志的完整路径，可选中复制 |
+| **复制详细信息** | 把错误复制到剪贴板 |
+| **上一版本** | 打开 [0.3.8 预览版](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview) 的下载页 |
+| **重试** | 只在可以重试的错误中显示 |
+| **退出** | 退出 Alcedo Studio |
+
+### 5.2 报告问题
+
+需要报告启动错误时，按下列步骤操作：
+
+1. 在 GPU 错误对话框中点击 **复制详细信息**。
+2. 打开日志文件夹。日志的完整路径见对话框的 **日志文件** 一行；也可在 **设置 > 关于** 中点击 **打开日志文件夹**。
+3. 提交问题时附上复制的详细信息和日志文件夹中的文件。
+
+### 5.3 显卡没有 Vulkan 1.3 驱动
+
+Vulkan 启动失败后，Alcedo Studio 显示 GPU 错误对话框，关闭对话框后退出，不改用其他后端。
+
+0.3.8 预览版是最后一个带 CUDA、OpenCL 和 Metal 后端的版本。显卡没有 Vulkan 1.3 驱动时，可点击 **上一版本**，下载并安装 0.3.8 预览版。
+
+参见：[界面总览](./interface-overview.md)、[术语](../glossary.md)。

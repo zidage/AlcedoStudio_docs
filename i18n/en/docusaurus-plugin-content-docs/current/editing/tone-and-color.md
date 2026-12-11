@@ -2,91 +2,186 @@
 sidebar_position: 3
 ---
 
-import InterfaceMock from '@site/src/components/InterfaceMock';
+import {ToneCurveMock, SelectiveColorMock} from '@site/src/components/AppMocks';
 import {ColorWheelsMock} from '@site/src/components/SourceMocks';
 
-# Tone, Curves & Color Grading
+# Tone, Curves and Color
 
-Alcedo Studio’s grading pipeline uses a **scene-referred, wide-gamut linear color space (ACEScg)**. This page covers tone, white balance, saturation, selective color, and color wheels.
+## 1 Scope
 
----
+This page describes the controls of the **Tone** page and the **Look** page. These controls include the tone sliders, the tone curve, color, selective color and the color wheels. This page applies to Alcedo Studio 0.3.8.
 
-## Base Tone: Linear Exposure & Dynamic Range
+## 2 Overview
 
-Under the active grading node, open the `Tone` panel. The controls follow a photographic progression from global illumination to localized contrast:
+### 2.1 Tone page and Look page
 
-<InterfaceMock kind="tone" />
+The **Tone** page and the **Look** page belong to the selected [node](../glossary.md). In Develop, the adjustments apply to the full image. In a grading node with a mask, the adjustments apply only to the mask area.
 
-| Control | Physics & Algorithm Mechanics | Practical Tuning Guidelines |
-| --- | --- | --- |
-| **Exposure** | Scaled in real photographic exposure values (EV / stops), applying a linear `2^(ΔEV)` multiplier to scene radiance. | Establish global scene brightness first while monitoring highlight headroom on the histogram. |
-| **Contrast** | Adjusts contrast around 18% middle gray ($0.18$), using a Hue Constancy algorithm. | Adjust overall contrast as needed. |
-| **Highlights** | Compresses bright dynamic range via edge-preserving bilateral filtering. | Adjust bright areas such as skies and reflections, and check edge transitions. |
-| **Shadows** | Localized gradient lifting across low-key regions. | Reveals backlit facial details and architectural shadows while preserving a clean black floor on the waveform. |
-| **Whites / Blacks** | Adjusts white and black levels in the image. | Adjust highlights and shadows while watching the histogram. |
-| **Tone Curve** | Interactive multi-point cubic spline curve. | Left-click to add and drag points; right-click to delete; double-click the curve area to reset. Ideal for fine-tuning S-curve contrast. |
+The adjustment result is kept until the last step, where it goes to the [display transform](../glossary.md). Thus, highlights that become too bright after an exposure increase come back when you decrease the exposure.
 
-:::tip Slider Reset
-Double-clicking any slider handle in the interface immediately resets the parameter to its default value.
-:::
+All sliders have these common controls:
 
----
+- The handle is in the track.
+- Click the value to type a number.
+- Double-click the slider to reset the default value.
 
-## Core Color Science: Two Distinct White Balances
+### 2.2 Tone
 
-`RAW Decode` and `Look` have separate white balance controls that operate at different stages:
+The **Tone** page has six sliders. Table 1 gives the ranges.
 
-<InterfaceMock kind="look" />
+- **Exposure** is in stops. +1 doubles the light.
+- **Shadows** keeps the black point when it makes the image brighter. With a large increase, the dark areas stay below the midtones, and the image does not become flat and grey.
+- **Highlights** and **Shadows** are calculated **before** the tone curve (since 0.3.6).
 
-```text
-[ Camera White Balance ] ──▶ Adjusts channel gains on the camera RGB image after RAW processing is complete
-[ CAT02 Look White Balance ] ──▶ Adjusts white balance in the grading node
-```
+### 2.3 Tone curve
 
-1. **Camera White Balance (Camera WB)**:
-   - **Pipeline Stage**: Operates on the camera RGB image after RAW processing is complete.
-   - **Method**: Applies white balance gains to the color channels of the camera RGB image.
-   - **Use**: Adjusts the white balance of the RAW image.
-2. **Creative Look White Balance (Look WB)**:
-   - **Pipeline Stage**: Operates inside the scene-referred linear grading node.
-   - **Method**: Uses the **CAT02 (CIECAM02 Chromatic Adaptation Transform)** matrix to adjust color.
-   - **Use**: Adjusts temperature and tint within the node, including masked adjustments to a subject or background. It is available for RAW and raster images (JPEG/TIFF).
+Figure 1 shows the tone curve. Table 3 gives its controls.
 
----
+<ToneCurveMock />
 
-## Saturation & Selective Color
+**Figure 1 Tone Curve**
 
-In the `Look` panel, you can independently refine overall vibrance and isolate individual color ranges:
+- The channels are **RGB**, **R**, **G** and **B**. An edited channel has a mark. The curves of the other channels show faintly behind.
+- Behind the curve is the histogram of the curve input. The **Histogram** button on the title bar hides this histogram.
+- The grid lines are at every 2 stops from 18% grey. At the pointer, **In** and **Out** show the values in EV.
+- **Fit to photo range** sets the horizontal axis to −7 EV to +5 EV.
 
-- **Vibrance**: Adjusts color saturation with a stronger effect on less saturated colors.
-- **Saturation**: Linear chroma scaling across all color channels.
+The tone curve has 8 presets (Table 2). If the points of the curve do not agree with a preset, the preset button shows **Custom**.
 
-### 8-Hue Selective Color Isolation
-Expand `Selective Color` to perform 3D geometric shifts across 8 primary hue families (Red, Orange, Yellow, Green, Cyan, Blue, Purple, Magenta):
+The tone curve of a DCP profile also loads into the tone curve tool. See [RAW Decode, AI Denoise and Geometry](./raw-and-geometry.md).
 
-1. **Target Hue**: Select the color family to manipulate (e.g. Green for foliage, Orange for portraits).
-2. **Hue Shift**: Rotates the color direction (e.g. shifting dry yellow-green grass toward deep emerald, or golden sunsets toward rose peach).
-3. **Lightness**: Modulates reflectance brightness of the isolated color (e.g. darkening blue skies for richer cloud separation).
-4. **Chroma**: Independently boosts or desaturates purity for the selected color band.
-5. **Hue Smoothness**: Adjusts the transition width into neighboring hues.
+### 2.4 Look
 
----
+The **Look** page has three parts: **Color**, **Selective Color** and **Color Wheels**.
 
-## Four-Way Color Wheels (Lift / Gamma / Gain / Offset)
+#### 2.4.1 Color
 
-The Look panel arranges four wheels in a two-by-two grid:
+- **White Balance**: Contains temperature and tint. Table 4 gives the ranges. This white balance is calculated in the node with CAT02 chromatic adaptation. The camera white balance in RAW Decode calibrates the colors. This white balance changes the colors for a creative purpose, and with a mask it can apply to a part of the image only. It also applies to JPEG and TIFF files.
+- **Saturation** and **Vibrance**: Table 4 gives the ranges. For newly imported photos, the default saturation is +15. This value is for use with the ALDRT display transform.
+
+#### 2.4.2 Selective Color
+
+Selective color has eight bands, in this order: **Red**, **Orange**, **Yellow**, **Green**, **Aqua**, **Blue**, **Purple** and **Magenta** (Figure 2). Table 5 gives the sliders of each band.
+
+<SelectiveColorMock />
+
+**Figure 2 Selective Color**
+
+The track of each slider shows the real colors of its band. Thus, the track shows the color change for each direction of the drag.
+
+The **HSL Eyedropper** is next to the heading. The **HSL Eyedropper** only selects a band and does not write an adjustment.
+
+0.3.8 split Orange into a separate band. The HSL adjustments in older photos keep their original bands and effects.
+
+#### 2.4.3 Color wheels
+
+The four color wheels are in two rows and two columns: **Shadows (Lift)**, **Midtones (Gamma)**, **Highlights (Gain)** and **Offset** (Figure 3).
 
 <ColorWheelsMock />
 
-- **Shadows (Lift)**: Primarily changes color and brightness near black, with less effect on highlights.
-- **Midtones (Gamma)**: Primarily changes midtones, with less effect at the darkest and brightest ends.
-- **Highlights (Gain)**: Primarily changes color and brightness near white, with less effect on shadows.
-- **Offset**: Changes all tonal ranges, like an exposure adjustment per color channel.
-- **Master**: Each wheel has its own brightness control in EV below the disc. Offset is a fourth wheel; Master is the control beneath each wheel.
+**Figure 3 Color Wheels**
 
-Double-click a disc to reset that wheel, or choose Reset wheels to reset all four.
+- Lift applies mostly to the areas near black. Gain applies mostly to the areas near white. Gamma applies mostly to the midtones.
+- Offset applies to all tones. It is equivalent to an exposure increase or decrease for each color channel separately.
+- Below each color wheel is **Master**. It adjusts the brightness of that tonal range. Table 4 gives the range.
 
+## 3 Procedures
 
----
+### 3.1 Edit the tone curve
 
-For LUT instructions, see [3D LUT Library & Color Space Encoding](./lut-library.md).
+To edit the tone curve, do these steps:
+
+1. On the **Tone** page, select a channel: **RGB**, **R**, **G** or **B**.
+2. Click the curve to add a point.
+3. Drag a point to change the curve.
+4. To type an exact value, select the point. Then type the values in the **In** and **Out** boxes.
+
+To delete an interior point, do one of these steps:
+
+- Double-click the point.
+- Right-click the point.
+- Select the point. Then press `Delete`.
+
+NOTE: The end points of the curve cannot be deleted.
+
+### 3.2 Apply a tone curve preset
+
+To use a tone curve preset, do these steps:
+
+1. Click the preset button.
+2. Select a preset. Table 2 gives the presets.
+
+### 3.3 Change the default curve for newly imported RAW photos
+
+To change the tone curve preset for newly imported RAW photos, do these steps:
+
+1. Open **Settings > Default Behavior > RAW Import**.
+2. Select a preset.
+
+### 3.4 Select a band with the HSL Eyedropper
+
+To select a band from a color in the image, do these steps:
+
+1. Click **HSL Eyedropper** next to the **Selective Color** heading.
+2. In the photo, click a color.
+
+The panel selects the band of that color.
+
+### 3.5 Reset the color wheels
+
+To reset the color wheels, do one of these steps:
+
+- Double-click the disc of a color wheel to reset that color wheel.
+- Click **Reset wheels** to reset all four color wheels.
+
+## 4 Parameters
+
+**Table 1 Tone sliders**
+
+| Control | Drag range | Typed range | Description |
+| --- | --- | --- | --- |
+| **Exposure** | −5 EV to +5 EV | −10 EV to +10 EV | In stops. +1 doubles the light |
+| **Contrast** | −100 to +100 | Same as the drag range | Changes the contrast around middle grey |
+| **Highlights** | −100 to +100 | −150 to +100 | Local tone mapping. Makes the bright areas darker |
+| **Shadows** | −100 to +100 | −100 to +150 | Local tone mapping. Makes the dark areas brighter |
+| **Whites** | −100 to +100 | Same as the drag range | Applies only above neutral grey, with a maximum of 3 stops. Negative values can make the highlights darker |
+| **Blacks** | −100 to +100 | Same as the drag range | Applies only below neutral grey, with a maximum of 3 stops |
+
+**Table 2 Tone curve presets**
+
+| Preset | Description |
+| --- | --- |
+| Linear | Does not change the tones |
+| Soft Contrast, Medium Contrast, Strong Contrast | S-curves at three levels |
+| Cl. Digit | Designed with reference to the default curve of RawTherapee. The image without edits is brighter and clearer. Since 0.3.6, the default curve for newly imported RAW photos |
+| Kodak 2383, Velvia 50, Ektachrome E100 | Sampled from the characteristic curves of these three films |
+
+**Table 3 Tone curve controls**
+
+| Control | Description |
+| --- | --- |
+| Channels **RGB**, **R**, **G**, **B** | Selects the channel to edit |
+| **Histogram** | Shows or hides the input histogram behind the curve |
+| **Fit to photo range** | Sets the horizontal axis to −7 EV to +5 EV |
+| **In**, **Out** | Show the EV values of the selected point. You can also type the values |
+
+**Table 4 Parameters of color and color wheels**
+
+| Control | Range | Default |
+| --- | --- | --- |
+| White balance temperature | 2000 K to 15000 K | |
+| White balance tint | −150 to +150 | |
+| **Saturation** | −100 to +100 | +15 for newly imported photos |
+| **Vibrance** | −100 to +100 | |
+| **Master** | −2 EV to +2 EV | |
+
+**Table 5 Selective color sliders**
+
+| Control | Range | Default |
+| --- | --- | --- |
+| **Hue Shift** | −30° to +30° | 0 |
+| **Lightness** | −100 to +100 | 0 |
+| **Chroma** | −100 to +100 | 0 |
+| **Hue Smoothness** | 1° to 180° | Different for each band: Red 30°, Orange 21°, Yellow 21°, Green 34°, Aqua 45°, Blue 22°, Purple 22°, Magenta 22° |
+
+See also: [Nodes, Masks and AI Masks](./nodes-and-masks.md), [Inspect Cards and Color Probe](./inspect-and-probe.md), [Terms](../glossary.md).

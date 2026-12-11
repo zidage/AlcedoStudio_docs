@@ -2,13 +2,18 @@
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
-Default locale is **简体中文** (`zh-Hans`). The v0.3.3 tutorials and complete v0.2.0–v0.3.3 release archive are available in Chinese and English (`en`).
+Default locale is **简体中文** (`zh-Hans`). The tutorials for Alcedo Studio 0.3.8 and the complete v0.2.0 to v0.3.8 release archive are available in Chinese and English (`en`).
 
-The tutorials began from the production QML entry points at source tag v0.3.3. The Film Simulation guide follows v0.3.5. The input, color wheels, LUTs, scopes, adjustment transfer, mask groups, and library sections were checked against local application commit `2c3bf87b0`. Tutorials use responsive HTML/CSS interface schematics instead of screenshots, with labels that follow the documentation locale. See `docs/developer/tutorial-source-map.md` for the corresponding application components and implementation references.
+The 0.3.8 tutorials were checked from the top-level QML files down (`Main.qml`, `WorkspaceHost.qml`, `LibraryWorkspace.qml`, `EditorWorkspace.qml`) against application commit `50833fd75`. `docs/developer/tutorial-source-map.md` lists the QML files behind each page.
 
-## Interface schematics
+## Interface demos
 
-`src/components/InterfaceMock/` contains the shared React component, bilingual labels, and CSS. Import it in a tutorial with `import InterfaceMock from '@site/src/components/InterfaceMock';`, then insert a named example such as `<InterfaceMock kind="tone" />`. Select a kind that shows the controls discussed in that section. Most schematics are static teaching examples. Source-based layouts and interactive Mask Groups, Adjustment Transfer, and Album Inspector examples live in `src/components/SourceMocks/`. Mask Groups calculates exposure and coverage mixing only; it does not render a photograph. Verified application files and the local source revision are recorded in the bilingual tutorial source map.
+Tutorials use interactive HTML/CSS/React demos instead of screenshots, with labels that follow the page locale.
+
+- `src/components/AppMocks/`: the 0.3.8 demos (editor layout, Inspect cards, color probe, comparison, AI Denoise progress, RAW Decode, ALDRT, tone curve, selective color, AI masks, ranges, presets, sidebar, Import Folder, Project Maintenance, thumbnail marks, GPU error dialog, settings). Import them with `import {EditorShellMock} from '@site/src/components/AppMocks';`. The example photo is generated in `scene.ts`; the scopes, the navigator and the color probe read its pixels, so their numbers agree.
+- `src/components/InterfaceMock/` and `src/components/SourceMocks/`: the older static schematics that some pages still use.
+
+Each label is a `['中文', 'English']` pair taken from the app's `alcedo_main_zh_CN.ts`. Do not use the middle dot character in labels or text.
 
 ## Installation
 

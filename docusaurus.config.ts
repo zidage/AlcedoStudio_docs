@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Alcedo Studio',
-  tagline: '使用教程与 v0.2.x–v0.3.3 更新记录',
+  tagline: 'Alcedo Studio 0.3.8 使用教程与 v0.2.0 至 v0.3.8 更新记录',
   favicon: 'img/favicon.ico',
 
   future: {

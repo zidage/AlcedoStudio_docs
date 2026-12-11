@@ -12,7 +12,7 @@
     "message": "Local AI & Automation"
   },
   "homepage.entry.ai.description": {
-    "message": "Use a local CLIP model for content tags and semantic search, and automate editing with alcedo-cli."
+    "message": "AI masks, AI Denoise and CLIP search that run on your computer, and editing automation through alcedo-cli."
   },
   "homepage.entry.ai.link": {
     "message": "View AI documentation →"
@@ -21,7 +21,7 @@
     "message": "Architecture & Developer Docs"
   },
   "homepage.entry.developer.description": {
-    "message": "DAG commit history, the GPU-accelerated pipeline (CUDA/Metal/OpenCL), and alcedo-cli automation."
+    "message": "Commit history, the Vulkan GPU pipeline, alcedo-cli automation, and the map from tutorials to QML source."
   },
   "homepage.entry.developer.link": {
     "message": "View Architecture Docs →"
@@ -33,7 +33,7 @@
     "message": "Official Alcedo Studio Documentation & User Guide"
   },
   "homepage.hero.subtitle": {
-    "message": "A non-destructive RAW photo editor and library manager with GPU acceleration, grading nodes, and local AI features."
+    "message": "A RAW photo editor and library. Every adjustment is kept in a history you can step back through and branch from, and the source photos stay untouched on disk."
   },
   "homepage.section.entries": {
     "message": "Documentation"
@@ -42,7 +42,7 @@
     "message": "How It Works"
   },
   "homepage.focus.text": {
-    "message": "Alcedo Studio stores photo references, adjustment parameters, and version history in a DuckDB project database. Its image pipeline uses a scene-referred linear color space and provides ACES and OpenDRT display transforms, branching versions, and GPU acceleration."
+    "message": "Alcedo Studio keeps photo paths, adjustments and version history in a DuckDB project file. Grading runs in ACEScc, and ALDRT, ACES 2.0 or Film Print forms the display image at the end. Since 0.3.8, Windows, macOS and Linux all render with Vulkan."
   },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
@@ -375,7 +375,7 @@
     "message": "Image Editing & Color Grading"
   },
   "homepage.entry.editing.description": {
-    "message": "RAW decoding, masked grading nodes, CAT02 creative white balance, 3D LUT color transforms, and ACES/OpenDRT display transforms."
+    "message": "RAW decoding and AI Denoise, grading nodes with AI masks, the tone curve, Inspect cards and the color probe, and the ALDRT display transform."
   },
   "homepage.entry.editing.link": {
     "message": "View editing documentation →"
@@ -384,7 +384,7 @@
     "message": "Library & Asset Management"
   },
   "homepage.entry.library.description": {
-    "message": "Manage virtual collections, star ratings, filters, and batch adjustment transfers in the library."
+    "message": "Import or mount folders, ratings and color labels, Project Maintenance, copied adjustments and edit presets."
   },
   "homepage.entry.library.link": {
     "message": "Manage Library Photos →"
@@ -393,7 +393,7 @@
     "message": "Versions and Upgrading"
   },
   "homepage.entry.versions.description": {
-    "message": "Complete v0.2.0–v0.3.3 notes, project compatibility and workflow changes."
+    "message": "Upgrade notes and the complete release notes from v0.2.0 to v0.3.8."
   },
   "homepage.entry.versions.link": {
     "message": "Read the upgrade guide"

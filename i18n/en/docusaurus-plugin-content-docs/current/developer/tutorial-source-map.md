@@ -2,62 +2,93 @@
 sidebar_position: 5
 ---
 
-# UI Components & C++ Source Map Reference
+# Tutorials and Source Map
 
-This reference index links Alcedo Studio’s QML presentation components to their underlying C++ business logic services, providing a clear map for customization, extensions, and code navigation.
+## 1 Scope
 
----
+This page lists the QML files that each tutorial is based on. It also lists the source code that each interface demo component follows. This page applies to Alcedo Studio 0.3.8. It is for developers who maintain this documentation.
 
-## Front-End QML Views to Architecture Mapping
+## 2 Overview
 
-The application entry point `main.cpp` loads `Alcedo.Main / Main.qml`. The component tree branches as follows:
+### 2.1 Basis
 
-| Functional Tier | Primary QML Components | Underlying Subsystem & Documentation |
-| --- | --- | --- |
-| **Window & Project Shell** | `Main`, `AppDialogs`, `ProjectLaunchController`, `WelcomeDialog`, `TopToolbar` | Catalog load, welcome launcher & [Interface Overview](../getting-started/interface-overview.md) |
-| **Workspace Routing** | `WorkspaceHost`, `LibraryWorkspace`, `EditorWorkspace`, `EditorWorkspaceNavigation` | View transitions & [Your First Edit](../getting-started/first-edit.md) |
-| **Collections & Ingestion** | `CollectionsPanel`, `FolderImportConfirmDialog`, `ImportProgressOverlay` | Folder scanning & [Library Management](../library/import-and-organize.md) |
-| **Library Inspector** | `InspectorPanel`, `AlbumInspectorPanel`, `ImageInspectorPanel`, `AlbumSectionView` | Multi-dimensional culling & [Library Management](../library/import-and-organize.md) |
-| **RAW Input & Geometry** | `EditorRawDecodePanel`, `LensCatalogPicker`, `EditorGeometryPanel` | Sensor decode & [Input & Geometry](../editing/raw-and-geometry.md) |
-| **Tool Rails & Drawers** | `EditorWorkspaceRail`, `EditorAdjustmentStack`, `EditorAdjustmentHeader` | Tool drawer routing & [Interface Overview](../getting-started/interface-overview.md) |
-| **Grading Nodes & Masks** | `EditorNodesPanel`, `EditorMaskGroupsPanel`, `EditorNodeMaskDrawer`, `EditorMasksContextPanel` | DAG pipeline & [Grading Nodes & Masks](../editing/nodes-and-masks.md) |
-| **Tone & Creative Look** | `EditorTonePanel`, `EditorLookPanel`, `EditorWhiteBalanceSection` | Color math & [Tone, Curves & Color Grading](../editing/tone-and-color.md) |
-| **3D LUT Film Library** | `EditorLutBrowserPanel`, `EditorLutControlPanel`, `LutSettingsPanel` | Film packages & [3D LUT Library](../editing/lut-library.md) |
-| **Display & Post Processing** | `EditorDisplayTransformPanel`, `EditorPostProcessPanel`, `EditorScopePanel` | ACES/OpenDRT & [Display Transform & Effects](../editing/display-and-effects.md) |
-| **Film Print (v0.3.5)** | `EditorDisplayTransformPanel`, `FilmStockPicker`, `FilmSwatch` | Stock selection in [Film Simulation](../editing/film-simulation.md) |
-| **History & Version Branches** | `EditorHistoryTransactionsPanel`, `EditorVersionsPanel`, `AdjustmentTransferDialog` | Commit DAG & [Edit History & Versions](../getting-started/edit-history-and-versions.md) |
-| **A/B Comparison** | `EditorComparisonPanel`, `EditorComparisonView`, `EditorComparisonCanvas` | Dual-buffer viewport & [A/B Comparison](../editing/comparison.md) |
-| **Batch Export** | `ExportInspectorPanel`, `ExportPresetPicker`, `ExportNamingEditor` | Render queue & [Export Workflow](../export/workflow.md) |
-| **AI Vision & Global Search** | `GlobalSearchDialog`, `SemanticGenerationSettingsPanel` | Vector search & [AI Overview](../ai/overview.md) |
-| **Preferences & Monitoring** | `SettingDialog`, `CacheSettingsPanel`, `KeyboardSettingsPanel`, `BackgroundTaskBar` | System preferences & [Settings & Preferences](../settings/preferences.md) |
+The 0.3.8 tutorials were checked from the top-level QML down. The basis is the main repository commit `50833fd75` (`main` after the 0.3.8 release).
 
-Front-end QML sources are located in `alcedo_studio/src/ui/alcedo_main/qml`.
+- The QML source code is in `alcedo_studio/src/ui/alcedo_main/qml/` of the main repository.
+- The Chinese interface text comes from `alcedo_studio/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`.
 
----
+### 2.2 Component tree
 
-## Core C++ Services & Engine Source Locations
+Figure 1 shows the QML component tree of the application.
 
-- **Export Recipe Builder & Pipeline Delivery**: `alcedo_studio/src/album_backend/export_recipe_builder.cpp`
-- **CLI Commands & Schema Registration**: `alcedo_studio/src/alcedo_cli/cli_commands.cpp`
-- **Agent Session Control & Command Dispatch**: `alcedo_studio/src/automation/commands/control_commands.cpp`
-- **Node-Based Color Pipeline & ACES Encodings**: `alcedo_studio/src/gpu_pipeline/`
-- **DuckDB Sleeve Catalog & Version Branches**: `alcedo_studio/src/album_backend/`
+```text
+main.cpp ─ Vulkan start check ─ Alcedo.Main / Main.qml
+  ├─ TopToolbar ─ EditorWorkspaceNavigation (Library / Editor), BackgroundTaskBar, InspectorToggleButton
+  ├─ CollectionsRail / CollectionsPanel (Collections, Disk, Project Maintenance entry)
+  ├─ WorkspaceHost
+  │    ├─ LibraryWorkspace ─ ThumbnailGridView (Classic grid / Justified rows), LibraryFolderSection, InspectorPanel
+  │    └─ EditorWorkspace
+  │         ├─ EditorWorkspaceRail ─ EditorInspectPhotoStrip, EditorInspectCards, History / Versions / Nodes / Mask Groups / LUTs pages
+  │         ├─ Viewport ─ EditorComparisonView, EditorColorProbeMarkers, EditorRenderProgress, ViewportRenderAlert
+  │         ├─ EditorColorProbeReadout, EditorFilmstrip
+  │         └─ EditorAdjustmentStack ─ RAW Decode, Geometry, Tone, Look, LUT, Display Transform, Post Processing, Mask, Compare
+  ├─ AppDialogs ─ SettingDialog, ImportFolderFlow, ProjectMaintenanceDialog, ApplyPresetDialog, BackendErrorDialog
+  └─ NotificationSnackbar
+```
 
-## Implementation references for this revision
+**Figure 1 QML component tree**
 
-Checked against local application commit `2c3bf87b0`. Paths below are relative to the application repository’s alcedo_studio/.
+### 2.3 QML for each tutorial
 
-| Topic | Source | Verified behavior |
-| --- | --- | --- |
-| Demosaicing | `src/include/decoders/processor/raw_demosaic_method.hpp`；`src/edit/runtime/cuda/cuda_sensor_demosaic.cpp`；`src/decoders/processor/operators/gpu/cuda_xtrans_interpolate.cu` | Default / Legacy / Neural Engine; X-Trans Legacy: neighborhood interpolation. |
-| Four color wheels | `src/ui/alcedo_main/qml/EditorLookPanel.qml` | Lift, Gamma, Gain, Offset; 2 × 2; independent Master. |
-| Official LUT packages | `src/ui/alcedo_main/qml/LutSettingsPanel.qml`；`src/ui/alcedo_main/qml/PackageCard.qml` | Package cards: origin, LUT count, revision, archive size, status, actions. |
-| LUT encodings | `src/edit/runtime/lut_bake.cpp` | LmtEncodingConversion::Compose → BakeLmtCompositeTable → ResolveLmtSampledTable. |
-| Copy and Paste | `src/ui/alcedo_main/qml/AdjustmentTransferDialog.qml`；`src/ui/alcedo_main/album_backend/adjustment_transfer_dialog_model.cpp` | Copy: 3 panes; Paste: 2 read-only panes; masks selected per node; AI masks excluded. |
-| Waveform | `src/edit/scope/cuda_scope_analyzer.cu`；`src/edit/scope/opencl_shader/scope_analyzer.cl`；`src/ui/alcedo_main/album_backend/editor_scope_item.cpp` | RGB clamped to 0–1; 25% / 50% / 75% guides; no IRE conversion. |
-| Mask Groups | `src/ui/alcedo_main/qml/EditorMaskGroupsPanel.qml`；`src/ui/alcedo_main/qml/EditorMaskGroupDelegate.qml`；`src/ui/alcedo_main/qml/EditorMaskGroupMaskRow.qml`；`src/ui/alcedo_main/qml/EditorMasksContextPanel.qml`；`src/include/edit/mask/grade_mask_coverage.hpp` | Empty list: full coverage. Nonempty all-disabled list: zero coverage. Enabled masks: per-pixel maximum. |
-| Filter, Sort, Group | `src/ui/alcedo_main/qml/AlbumInspectorPanel.qml`；`src/ui/alcedo_main/qml/InspectorFieldActions.qml`；`src/ui/alcedo_main/qml/StarRatingFilter.qml` | Filter within sections; separate sort/group actions in the section header. |
+Table 1 gives the QML components that each tutorial is based on.
 
-The interactive examples in this documentation repository’s src/components/SourceMocks/ use example values. Mask Groups calculates exposure and coverage mixing only; it does not render a photograph.
+**Table 1 QML for each tutorial**
 
-The Mask Groups calculator also follows src/edit/runtime/cuda/cuda_primary_grade_pass.cu: Exposure adds EV / CE_ACESCC_B; MixGradePixel mixes the adjusted and original ACEScc values using R8 coverage. For the exposure-only example, this gives local EV = layer EV × coverage.
+| Tutorial | QML |
+| --- | --- |
+| [Interface Overview](../getting-started/interface-overview.md) | `Main`, `TopToolbar`, `WorkspaceHost`, `EditorWorkspace`, `EditorWorkspaceRail`, `EditorAdjustmentStack`, `EditorPanelResizeHandle` |
+| [Installation](../getting-started/installation.md) | `BackendErrorDialog`; the **Acceleration** page of `SettingDialog` |
+| [History, Versions and Presets](../getting-started/edit-history-and-versions.md) | `EditorHistoryTransactionsPanel`, `EditorVersionsPanel`, `EditorPresetsSection`, `PresetBrowser`, `PresetTile`, `ApplyPresetDialog`, `AdjustmentTransferDialog` |
+| [Import, Mount and Organize](../library/import-and-organize.md) | `CollectionsPanel`, `ImportFolderFlow`, `ImportFolderDialog`, `ImportFolderChoiceCard`, `LibraryFolderSection`, `ProjectMaintenanceDialog` |
+| [Browse and Cull](../library/browse-and-cull.md) | `ThumbnailGridView`, `JustifiedThumbnailTile`, `ThumbnailStarRating`, `ThumbnailColorLabelDots`, `ThumbnailDeleteMark`, `ThumbnailEditMark`, `LibraryMarksControl`, `AlbumInspectorPanel` |
+| [RAW Decode, AI Denoise and Geometry](../editing/raw-and-geometry.md) | `EditorRawDecodePanel`, `EditorCameraProfileSection`, `EditorWhiteBalanceSection`, `EditorRenderProgress`, `EditorAiDenoiseErrorCard`, `EditorGeometryPanel` |
+| [Nodes, Masks and AI Masks](../editing/nodes-and-masks.md) | `EditorNodesPanel`, `EditorMaskGroupsPanel`, `EditorMaskGroupDelegate`, `EditorMasksContextPanel`, `EditorAiMaskPanel`, `EditorMaskRangeSection` |
+| [Tone, Curves and Color](../editing/tone-and-color.md) | `EditorTonePanel`, `EditorToneCurveSection`, `EditorLookPanel` |
+| [Inspect Cards and Color Probe](../editing/inspect-and-probe.md) | `EditorInspectCards`, `EditorInspectCard`, `EditorInspectNavigatorBody`, `EditorInspectScopeBody`, `EditorColorProbeReadout`, `EditorColorProbeMarkers` |
+| [Display Transform and Post Processing](../editing/display-and-effects.md) | `EditorDisplayTransformPanel`, `EditorPostProcessPanel` |
+| [A/B Comparison](../editing/comparison.md) | `EditorComparisonPanel`, `EditorComparisonView` |
+| [AI Models](../ai/model-management.md) | `AiModelsSettingsPanel` |
+| [Search](../ai/search.md) | `SearchPalette` |
+| [Settings](../settings/preferences.md) | `SettingDialog`, `RawImportLookSettingsSection`, `KeyboardSettingsPanel`, `LutSettingsPanel`, `AboutPage` |
+
+### 2.4 Interface demo components
+
+The interface demo components are in `src/components/AppMocks/` of this documentation repository. These components are clickable React components. Their labels change with the language of the page. The example photo is a generated sunset image (`scene.ts`). The scopes, the navigator and the color probe all read the real pixels of this image. Thus the values in the demos agree with each other.
+
+Table 2 gives the source code that each component follows.
+
+**Table 2 Source code that the interface demo components follow**
+
+| Component | Follows |
+| --- | --- |
+| `EditorShellMock` | `EditorWorkspace.qml`, `EditorWorkspaceRail.qml`, `EditorAdjustmentStack.qml`, `EditorFilmstrip.qml` |
+| `InspectCardsMock` | `EditorInspectCards.qml`, `EditorInspectCard.qml`, `editor_inspect_cards_model.hpp` (three cards at most) |
+| `ColorProbeMock` | `EditorColorProbeReadout.qml`, `EditorColorProbeMarkers.qml`, `editor_color_probe_model.hpp` (four pinned samples at most) |
+| `ComparisonMock` | `EditorComparisonPanel.qml`, `EditorComparisonView.qml` |
+| `RenderProgressMock` | `EditorRenderProgress.qml`, `EditorAiDenoiseErrorCard.qml`, `error_record_service.cpp` |
+| `RawDecodePanelMock` | `EditorRawDecodePanel.qml`, `EditorWhiteBalanceSliders.qml`. The method options come from `editor_parameter_catalog.cpp` |
+| `AldrtPanelMock` | `EditorDisplayTransformPanel.qml`. The ranges and the default values come from `aldrt_params.hpp` |
+| `ToneCurveMock` | `EditorToneCurveSection.qml`. The preset shapes are sketches |
+| `SelectiveColorMock` | `EditorLookPanel.qml`. The ranges come from `hls_math.hpp`. The default smoothness comes from `hls_model.hpp` |
+| `AiMaskMock`, `MaskRangeMock` | `EditorAiMaskPanel.qml`, `EditorMaskRangeSection.qml`. An example image with regions replaces the model |
+| `PresetsMock` | `EditorVersionsPanel.qml`, `EditorPresetsSection.qml`, `PresetBrowser.qml` |
+| `LibrarySidebarMock` | `CollectionsPanel.qml`, `LibraryFolderSection.qml` |
+| `ImportFolderMock` | `ImportFolderDialog.qml`, `ImportFolderChoiceCard.qml` |
+| `ProjectMaintenanceMock` | `ProjectMaintenanceDialog.qml` |
+| `ThumbnailMarksMock` | `JustifiedThumbnailTile.qml` and the `Thumbnail*` mark components |
+| `GpuErrorDialogMock` | `BackendErrorDialog.qml` |
+| `SettingsMock` | `SettingDialog.qml`, `RawImportLookSettingsSection.qml` |
+
+NOTE: `src/components/InterfaceMock/` and `src/components/SourceMocks/` are static sketches from the 0.3.3 period. Some pages still use them: export, LUTs, Mask Groups, the copy of adjustments and the Album inspector.
+
+See also: [Architecture Overview & Core Design](./architecture-overview.md), [Terms](../glossary.md).
