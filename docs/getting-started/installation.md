@@ -47,7 +47,7 @@ AltRaw 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1.3 是 
 
 安装前宜确认显卡驱动支持 Vulkan 1.3。
 
-注 1：Linux 版尚未在实际的显卡驱动上验证。在 Linux 上试用后，无论成功或失败，宜到 [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues) 反馈。
+注 1：Linux 版尚未在实际的显卡驱动上验证。在 Linux 上试用后，无论成功或失败，宜到 [GitHub Issues](https://github.com/zidage/AltRaw/issues) 反馈。
 
 注 2：Linux 版暂时没有 AI 功能，应用内更新不覆盖 AppImage。
 
@@ -57,7 +57,7 @@ AltRaw 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1.3 是 
 
 按下列步骤取得安装包：
 
-1. 打开 [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases)。
+1. 打开 [GitHub Releases](https://github.com/zidage/AltRaw/releases)。
 2. 下载对应平台的安装包。
 
 ### 4.2 在 Windows 上安装
@@ -136,7 +136,7 @@ AltRaw 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1.3 是 
 | **显示详细信息** | 展开具体的错误，例如设备不支持 Vulkan 1.3 |
 | **日志文件** | 一行给出日志的完整路径，可选中复制 |
 | **复制详细信息** | 把错误复制到剪贴板 |
-| **上一版本** | 打开 [0.3.8 预览版](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview) 的下载页 |
+| **上一版本** | 打开 [0.3.8 预览版](https://github.com/zidage/AltRaw/releases/tag/v0.3.8-preview) 的下载页 |
 | **重试** | 只在可以重试的错误中显示 |
 | **退出** | 退出 AltRaw |
 

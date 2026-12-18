@@ -10,7 +10,7 @@ sidebar_position: 2
 
 ## 2 概述
 
-最新、最完整的构建步骤以主仓库的 [docs/build_from_source.md](https://github.com/zidage/AlcedoStudio/blob/main/docs/build_from_source.md) 为准。该文档与顶层 `CMakeLists.txt`、`CMakePresets.json` 保持同步。
+最新、最完整的构建步骤以主仓库的 [docs/build_from_source.md](https://github.com/zidage/AltRaw/blob/main/docs/build_from_source.md) 为准。该文档与顶层 `CMakeLists.txt`、`CMakePresets.json` 保持同步。
 
 GPU 后端只有 Vulkan。每个平台都构建 Vulkan 后端，见 [GPU 后端：Vulkan](./gpu-backend.md)。
 
@@ -122,7 +122,7 @@ Lensfun 从子模块构建，不应用系统的 Lensfun 代替。
 
 ### 4.4 在 macOS 上构建
 
-macOS 的构建步骤（Homebrew 依赖、Vulkan 工具、预设）见主仓库的 [docs/build_from_source.md](https://github.com/zidage/AlcedoStudio/blob/main/docs/build_from_source.md)。
+macOS 的构建步骤（Homebrew 依赖、Vulkan 工具、预设）见主仓库的 [docs/build_from_source.md](https://github.com/zidage/AltRaw/blob/main/docs/build_from_source.md)。
 
 注：应用包中自带 MoltenVK，用户不需要另外安装 Vulkan。
 
