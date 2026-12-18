@@ -17,7 +17,7 @@ const config: Config = {
   // GitHub Pages config is now set via deployment workflow, but we keep
   // organizationName/projectName for the trailing-slash behavior of the
   // classic preset. The docs site lives in its own repo (AlcedoStudio_docs),
-  // while the software source is at github.com/zidage/AlcedoStudio.
+  // while the software source is at github.com/zidage/AltRaw.
   organizationName: 'zidage',
   projectName: 'AlcedoStudio_docs',
 
@@ -82,7 +82,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/zidage/AlcedoStudio',
+          href: 'https://github.com/zidage/AltRaw',
           label: 'GitHub',
           position: 'right',
         },
@@ -105,7 +105,7 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/zidage/AlcedoStudio',
+              href: 'https://github.com/zidage/AltRaw',
             },
           ],
         },

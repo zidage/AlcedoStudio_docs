@@ -47,7 +47,7 @@ The computer must have a minimum of 8 GB of memory. For a large library, 16 GB o
 
 Before the installation, make sure that the graphics driver supports Vulkan 1.3.
 
-NOTE 1: The Linux build is not yet tested on real graphics drivers. Reports of your results on Linux, both success and failure, are welcome on [GitHub Issues](https://github.com/zidage/AlcedoStudio/issues).
+NOTE 1: The Linux build is not yet tested on real graphics drivers. Reports of your results on Linux, both success and failure, are welcome on [GitHub Issues](https://github.com/zidage/AltRaw/issues).
 
 NOTE 2: At this time, the Linux build has no AI functions. In-app updates do not apply to the AppImage.
 
@@ -57,7 +57,7 @@ NOTE 2: At this time, the Linux build has no AI functions. In-app updates do not
 
 Do these steps to get the installation package:
 
-1. Open [GitHub Releases](https://github.com/zidage/AlcedoStudio/releases).
+1. Open [GitHub Releases](https://github.com/zidage/AltRaw/releases).
 2. Download the installation package for your platform.
 
 ### 4.2 Install on Windows
@@ -136,7 +136,7 @@ Table 2 gives the controls of the dialog.
 | **Show Details** | Shows the specific error, for example that the device does not support Vulkan 1.3 |
 | **Log file** | Gives the full path of the log on one line. You can select and copy the path |
 | **Copy Details** | Copies the error to the clipboard |
-| **Previous Release** | Opens the download page of the [0.3.8 preview](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview) |
+| **Previous Release** | Opens the download page of the [0.3.8 preview](https://github.com/zidage/AltRaw/releases/tag/v0.3.8-preview) |
 | **Retry** | Shows only for errors that you can try again |
 | **Quit** | Closes AltRaw |
 

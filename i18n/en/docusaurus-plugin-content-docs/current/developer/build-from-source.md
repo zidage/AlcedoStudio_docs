@@ -10,7 +10,7 @@ This page gives the main points to build AltRaw from the source code. This page 
 
 ## 2 Overview
 
-The reference for the latest and most complete build steps is [docs/build_from_source.md](https://github.com/zidage/AlcedoStudio/blob/main/docs/build_from_source.md) in the main repository. That document stays in agreement with the top-level `CMakeLists.txt` and `CMakePresets.json`.
+The reference for the latest and most complete build steps is [docs/build_from_source.md](https://github.com/zidage/AltRaw/blob/main/docs/build_from_source.md) in the main repository. That document stays in agreement with the top-level `CMakeLists.txt` and `CMakePresets.json`.
 
 The only GPU backend is Vulkan. Each platform builds the Vulkan backend. Refer to [GPU Backend: Vulkan](./gpu-backend.md).
 
@@ -122,7 +122,7 @@ If the AppImage must start on glibc 2.35, build on Ubuntu 22.04.
 
 ### 4.4 Build on macOS
 
-For the macOS build steps (Homebrew dependencies, Vulkan tools, presets), refer to [docs/build_from_source.md](https://github.com/zidage/AlcedoStudio/blob/main/docs/build_from_source.md) in the main repository.
+For the macOS build steps (Homebrew dependencies, Vulkan tools, presets), refer to [docs/build_from_source.md](https://github.com/zidage/AltRaw/blob/main/docs/build_from_source.md) in the main repository.
 
 NOTE: The app bundle contains MoltenVK. Users do not need to install Vulkan separately.
 

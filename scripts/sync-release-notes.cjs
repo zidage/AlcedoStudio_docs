@@ -63,7 +63,7 @@ for (const lang of ['zh', 'en']) {
       }
     }
     body = body.trimEnd();
-    const url = `https://github.com/zidage/AlcedoStudio/blob/${sourceRef}/${sourceFile}`;
+    const url = `https://github.com/zidage/AltRaw/blob/${sourceRef}/${sourceFile}`;
     const links = guides[version].map(id => `- [${id}](../${id}.md)`).join('\n');
     const intro = lang === 'zh'
       ? `本页保留主仓库的完整版本说明，包括功能、改进、性能与修复。[原始记录](${url})。历史说明中的旧入口或限制仅适用于当时版本；当前操作以 v0.3.3 教程为准。`
