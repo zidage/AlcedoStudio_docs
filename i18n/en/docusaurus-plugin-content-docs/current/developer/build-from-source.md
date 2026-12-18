@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## 1 Scope
 
-This page gives the main points to build Alcedo Studio from the source code. This page applies to Alcedo Studio 0.3.8.
+This page gives the main points to build AltRaw from the source code. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -40,10 +40,10 @@ To initialize the submodules, do this step:
 
    ```bash
    git submodule update --init --recursive \
-     alcedo_studio/src/third_party/lensfun \
-     alcedo_studio/src/third_party/libultrahdr \
-     alcedo_studio/src/third_party/metal-cpp
-   git submodule update --init alcedo_studio/src/third_party/QuickQanava
+     altraw/src/third_party/lensfun \
+     altraw/src/third_party/libultrahdr \
+     altraw/src/third_party/metal-cpp
+   git submodule update --init altraw/src/third_party/QuickQanava
    ```
 
 The submodules are checked out into the source tree.
@@ -94,8 +94,8 @@ Prerequisite: `vulkaninfo --summary` shows that the driver supports Vulkan 1.3.
 1. Initialize the submodules:
 
    ```bash
-   git submodule update --init alcedo_studio/src/third_party/lensfun alcedo_studio/src/third_party/QuickQanava
-   git submodule update --init --recursive alcedo_studio/src/third_party/libraw alcedo_studio/src/third_party/libultrahdr alcedo_studio/src/third_party/grpc alcedo_studio/src/third_party/protobuf
+   git submodule update --init altraw/src/third_party/lensfun altraw/src/third_party/QuickQanava
+   git submodule update --init --recursive altraw/src/third_party/libraw altraw/src/third_party/libultrahdr altraw/src/third_party/grpc altraw/src/third_party/protobuf
    ```
 
 2. Install the Vulkan tools and set `ALCEDO_VULKAN_TOOLS_DIR`:

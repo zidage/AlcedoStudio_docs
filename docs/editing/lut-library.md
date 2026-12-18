@@ -9,7 +9,7 @@ import {LutBakeFlow} from '@site/src/components/SourceMocks';
 
 ## 1 范围
 
-本页说明 LUT 库的使用，包括官方 LUT 包的下载与移除、自定义 `.cube` 文件的导入、LUT 的浏览与应用，以及输入编码、输出编码和强度的设置。本页适用于 Alcedo Studio 0.3.8。
+本页说明 LUT 库的使用，包括官方 LUT 包的下载与移除、自定义 `.cube` 文件的导入、LUT 的浏览与应用，以及输入编码、输出编码和强度的设置。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 

@@ -8,7 +8,7 @@ import {AldrtPanelMock} from '@site/src/components/AppMocks';
 
 ## 1 Scope
 
-This page describes the settings on the **Display Transform** page and the **Post Processing** page. It includes the three display transform methods, the ALDRT sliders, the color and encoding settings, and diffusion, detail and texture. This page applies to Alcedo Studio 0.3.8.
+This page describes the settings on the **Display Transform** page and the **Post Processing** page. It includes the three display transform methods, the ALDRT sliders, the color and encoding settings, and diffusion, detail and texture. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -20,7 +20,7 @@ All adjustments before the display transform (see [Terms](../glossary.md)) opera
 
 ### 2.2 ALDRT
 
-The highlights of ALDRT (the Alcedo display transform) follow the look of Kodak 5207 negative printed on 2383 print film. Bright colors change smoothly to white, and their hue stays the same.
+The highlights of ALDRT (the AltRaw display transform) follow the look of Kodak 5207 negative printed on 2383 print film. Bright colors change smoothly to white, and their hue stays the same.
 
 EXAMPLE: The brightest parts of a sunset sky or of stage lights change to white in an even gradient.
 

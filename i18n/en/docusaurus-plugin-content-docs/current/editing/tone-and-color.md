@@ -9,7 +9,7 @@ import {ColorWheelsMock} from '@site/src/components/SourceMocks';
 
 ## 1 Scope
 
-This page describes the controls of the **Tone** page and the **Look** page. These controls include the tone sliders, the tone curve, color, selective color and the color wheels. This page applies to Alcedo Studio 0.3.8.
+This page describes the controls of the **Tone** page and the **Look** page. These controls include the tone sliders, the tone curve, color, selective color and the color wheels. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 

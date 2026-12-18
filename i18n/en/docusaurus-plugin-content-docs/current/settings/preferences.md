@@ -8,7 +8,7 @@ import {SettingsMock} from '@site/src/components/AppMocks';
 
 ## 1 Scope
 
-This page gives the categories, the options and the default shortcuts of the Settings dialog. This page applies to Alcedo Studio 0.3.8.
+This page gives the categories, the options and the default shortcuts of the Settings dialog. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -63,7 +63,7 @@ To set whether **Import Folder...** asks for the import method each time, do the
 1. Open **Settings > Default Behavior**.
 2. In **Import**, select or clear **Ask every time** after **Import Folder**.
 
-When **Ask every time** is selected, each **Import Folder...** shows a dialog. In this dialog, you select import or mount. When **Ask every time** is cleared, Alcedo Studio uses the method of the selected card below and shows no dialog.
+When **Ask every time** is selected, each **Import Folder...** shows a dialog. In this dialog, you select import or mount. When **Ask every time** is cleared, AltRaw uses the method of the selected card below and shows no dialog.
 
 NOTE: **Skip duplicate imports** is on by default. An import then skips the files that are already in the project. For import and mount, refer to [Import, Mount and Organize](../library/import-and-organize.md).
 
@@ -74,9 +74,9 @@ To set the action when you add a mask on a locked node, do these steps:
 1. Open **Settings > Default Behavior**.
 2. In **Adding a Mask on a locked node**, select one option: **Ask every time**, **Create a new layer, then draw** or **Draw on the current node**.
 
-When you add a mask on a locked node after this change, Alcedo Studio uses the selected option.
+When you add a mask on a locked node after this change, AltRaw uses the selected option.
 
-NOTE 1: The default adjustment node contains the default adjustments of Alcedo. Thus this node is locked. If you draw a mask on this node, the mask also limits these default adjustments.
+NOTE 1: The default adjustment node contains the default adjustments of AltRaw. Thus this node is locked. If you draw a mask on this node, the mask also limits these default adjustments.
 
 NOTE 2: This option has no effect on layers that you add. For the definitions of node and layer, refer to [Terms](../glossary.md).
 
@@ -121,7 +121,7 @@ When you report a problem, we recommend that you attach the log files. To find t
 1. Open **Settings > About**.
 2. Click **Open Log Folder**.
 
-The folder of the logs opens. The AI process also writes its logs to this folder. Alcedo Studio deletes old log sessions automatically.
+The folder of the logs opens. The AI process also writes its logs to this folder. AltRaw deletes old log sessions automatically.
 
 ### 3.7 Examine or cancel background tasks
 

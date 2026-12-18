@@ -8,13 +8,13 @@ import {EditorShellMock, LibrarySidebarMock} from '@site/src/components/AppMocks
 
 ## 1 Scope
 
-This page gives the parts of the Alcedo Studio window and the panels of the Library workspace and the Editor workspace. It also gives the procedures for the panel width and the viewport, and the keyboard shortcuts of the Editor workspace. It applies to Alcedo Studio 0.3.8.
+This page gives the parts of the AltRaw window and the panels of the Library workspace and the Editor workspace. It also gives the procedures for the panel width and the viewport, and the keyboard shortcuts of the Editor workspace. It applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
 ### 2.1 Parts of the window
 
-Alcedo Studio has only one window. The window has two workspaces: the Library workspace and the Editor workspace. The pill button **Library** / **Editor** in the middle of the top toolbar changes between the two workspaces.
+AltRaw has only one window. The window has two workspaces: the Library workspace and the Editor workspace. The pill button **Library** / **Editor** in the middle of the top toolbar changes between the two workspaces.
 
 ### 2.2 Top toolbar
 

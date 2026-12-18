@@ -1,12 +1,12 @@
-/* Interface demos. Colors follow the Alcedo QML theme (see src/css/custom.css). */
+/* Interface demos. Colors follow the AltRaw QML theme (see src/css/custom.css). */
 
 .frame {
   margin: 1.5rem 0;
   overflow: hidden;
   border: 1px solid #3c4148;
   border-radius: 8px;
-  background: var(--alcedo-panel);
-  color: var(--alcedo-text);
+  background: var(--altraw-panel);
+  color: var(--altraw-text);
   font-size: 0.8125rem;
   line-height: 1.45;
   user-select: none;
@@ -18,7 +18,7 @@
   align-items: center;
   padding: 0.55rem 0.9rem;
   border-bottom: 1px solid #33373c;
-  background: var(--alcedo-base);
+  background: var(--altraw-base);
   font-weight: 600;
 }
 
@@ -30,7 +30,7 @@
 .frame figcaption {
   padding: 0.5rem 0.9rem;
   border-top: 1px solid #2f3337;
-  color: var(--alcedo-text-muted);
+  color: var(--altraw-text-muted);
   font-size: 0.75rem;
 }
 
@@ -44,7 +44,7 @@
 }
 
 .muted {
-  color: var(--alcedo-text-muted);
+  color: var(--altraw-text-muted);
 }
 
 .keycap {
@@ -69,7 +69,7 @@
   border: 1px solid #44494f;
   border-radius: 6px;
   background: #2a2a2a;
-  color: var(--alcedo-text);
+  color: var(--altraw-text);
   font: inherit;
   cursor: pointer;
 }
@@ -221,7 +221,7 @@
   border: 1px solid #3d4146;
   border-radius: 6px;
   background: #222;
-  color: var(--alcedo-text);
+  color: var(--altraw-text);
   font: inherit;
 }
 
@@ -688,7 +688,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: var(--alcedo-text);
+  color: var(--altraw-text);
   font: inherit;
   text-align: left;
   cursor: pointer;

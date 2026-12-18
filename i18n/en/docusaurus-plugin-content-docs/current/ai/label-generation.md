@@ -6,11 +6,11 @@ sidebar_position: 4
 
 ## 1 Scope
 
-This page gives the procedures to generate, examine and filter the content labels of photos with a local CLIP model. This page applies to Alcedo Studio 0.3.8.
+This page gives the procedures to generate, examine and filter the content labels of photos with a local CLIP model. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
-Alcedo Studio uses a CLIP model on the local computer to generate content labels for photos. After the labels are generated, you can filter the photos by label in the Library workspace.
+AltRaw uses a CLIP model on the local computer to generate content labels for photos. After the labels are generated, you can filter the photos by label in the Library workspace.
 
 You can start label generation from two locations:
 
@@ -34,7 +34,7 @@ Prerequisite: The current project has an active CLIP model.
 1. Import the photos. When the scan of the photos is complete, the **Use AI to analyze image content?** dialog shows.
 2. Click **Generate**.
 
-Alcedo Studio generates labels for the photos of this import. The dialog shows a ring progress indicator, the number of photos done, the speed and the estimated time that remains. Label generation runs in the background. While it runs, you can continue to browse, rate and edit photos.
+AltRaw generates labels for the photos of this import. The dialog shows a ring progress indicator, the number of photos done, the speed and the estimated time that remains. Label generation runs in the background. While it runs, you can continue to browse, rate and edit photos.
 
 If you do not want labels, click **Skip** in step 2. The photos go into the Library without labels. You can generate the labels later with the procedure in 4.2.
 
@@ -47,7 +47,7 @@ To generate labels for the photos in the Library that have no labels, do these s
 1. Open **Settings > Local Content Recognition**.
 2. Click **Generate**.
 
-Alcedo Studio generates labels only for the photos without AI content labels. Table 1 gives the statistics.
+AltRaw generates labels only for the photos without AI content labels. Table 1 gives the statistics.
 
 ### 4.3 Generate all labels again
 
@@ -56,7 +56,7 @@ To generate the labels of the photos in the Library again (for example, after yo
 1. Open **Settings > Local Content Recognition**.
 2. Click **Regenerate**.
 
-Alcedo Studio generates the labels of the photos in the Library again.
+AltRaw generates the labels of the photos in the Library again.
 
 ### 4.4 Examine the labels
 

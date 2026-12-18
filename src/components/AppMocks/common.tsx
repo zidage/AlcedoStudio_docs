@@ -63,7 +63,7 @@ export function Frame({title, hint, children, wide}: {title: Text; hint?: Text; 
   return (
     <figure className={`${styles.frame} ${wide ? styles.wide : ''}`} aria-label={t(title)}>
       <header className={styles.frameTitle}>
-        <b>Alcedo Studio</b>
+        <b>AltRaw</b>
         <span>{t(title)}</span>
       </header>
       {children}

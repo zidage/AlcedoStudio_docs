@@ -8,7 +8,7 @@ import {InspectCardsMock, ColorProbeMock} from '@site/src/components/AppMocks';
 
 ## 1 范围
 
-本页说明编辑工作区中的检视卡片和取色功能，包括卡片类型、卡片设置、取色点、固定点，以及对比时的读数。本页适用于 Alcedo Studio 0.3.8。
+本页说明编辑工作区中的检视卡片和取色功能，包括卡片类型、卡片设置、取色点、固定点，以及对比时的读数。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 

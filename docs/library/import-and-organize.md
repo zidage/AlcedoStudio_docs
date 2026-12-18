@@ -8,7 +8,7 @@ import {ImportFolderMock, LibrarySidebarMock, ProjectMaintenanceMock} from '@sit
 
 ## 1 范围
 
-本页说明把文件夹放入项目的两种方式（导入和挂载）、影集侧栏的使用、挂载文件夹与磁盘的同步规则，以及项目维护。本页适用于 Alcedo Studio 0.3.8。
+本页说明把文件夹放入项目的两种方式（导入和挂载）、影集侧栏的使用、挂载文件夹与磁盘的同步规则，以及项目维护。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
@@ -44,7 +44,7 @@ import {ImportFolderMock, LibrarySidebarMock, ProjectMaintenanceMock} from '@sit
 
 ### 2.3 挂载文件夹的同步
 
-Alcedo Studio 在下列时机扫描挂载目录：
+AltRaw 在下列时机扫描挂载目录：
 
 - 打开项目时；
 - 窗口重新回到前台时；
@@ -67,7 +67,7 @@ Alcedo Studio 在下列时机扫描挂载目录：
 
 缺失的照片在网格中显示为一个划掉的照片图标。缺失照片的评分、标签和待删除标记仍可修改。
 
-移动硬盘拔出后，该磁盘及其下的挂载变暗并显示“离线”，照片仍保留在项目中。重新连接后，即使盘符改变，Alcedo Studio 也按磁盘的身份找回该磁盘。
+移动硬盘拔出后，该磁盘及其下的挂载变暗并显示“离线”，照片仍保留在项目中。重新连接后，即使盘符改变，AltRaw 也按磁盘的身份找回该磁盘。
 
 挂载的影集有下列限制：
 

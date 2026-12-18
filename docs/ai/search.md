@@ -8,7 +8,7 @@ import InterfaceMock from '@site/src/components/InterfaceMock';
 
 ## 1 范围
 
-本页说明用搜索面板按拍摄信息和画面内容查找照片的方法，适用于 Alcedo Studio 0.3.8。
+本页说明用搜索面板按拍摄信息和画面内容查找照片的方法，适用于 AltRaw 0.3.8。
 
 ## 2 概述
 

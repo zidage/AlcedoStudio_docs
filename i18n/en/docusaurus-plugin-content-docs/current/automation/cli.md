@@ -6,11 +6,11 @@ sidebar_position: 1
 
 ## 1 Scope
 
-This page gives the session types and the command groups of `alcedo-cli`. It also gives the procedure to install the skill for AI agents. This page applies to Alcedo Studio 0.3.8.
+This page gives the session types and the command groups of `alcedo-cli`. It also gives the procedure to install the skill for AI agents. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
-`alcedo-cli` is the command-line tool of Alcedo Studio. It is installed together with Alcedo Studio:
+`alcedo-cli` is the command-line tool of AltRaw. It is installed together with AltRaw:
 
 - Windows: next to the main program, with the file name `alcedo-cli.exe`.
 - macOS: in the app bundle, at `AlcedoStudio.app/Contents/MacOS/alcedo-cli`.
@@ -20,7 +20,7 @@ This page gives the session types and the command groups of `alcedo-cli`. It als
 `alcedo-cli` has two session types:
 
 - Background session: has no window. It is for batch work.
-- Window control: connects to the Alcedo Studio window that is in use.
+- Window control: connects to the AltRaw window that is in use.
 
 ## 3 Procedures
 
@@ -64,7 +64,7 @@ The commands run in the background session.
 
 ### 3.3 Take control of a window
 
-To change photos in the Alcedo Studio window that is in use, do these steps. Get control before you make changes.
+To change photos in the AltRaw window that is in use, do these steps. Get control before you make changes.
 
 1. Get control:
 

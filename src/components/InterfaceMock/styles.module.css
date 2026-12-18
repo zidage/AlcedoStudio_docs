@@ -3,8 +3,8 @@
   overflow: hidden;
   border: 1px solid #454b52;
   border-radius: 8px;
-  background: var(--alcedo-panel);
-  color: var(--alcedo-text);
+  background: var(--altraw-panel);
+  color: var(--altraw-text);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -16,7 +16,7 @@
   gap: 0.35rem 1.25rem;
   padding: 0.85rem 1.1rem;
   border-bottom: 1px solid #3a3f45;
-  background: var(--alcedo-base);
+  background: var(--altraw-base);
   font-weight: 600;
 }
 
@@ -62,7 +62,7 @@
 .selected dt {
   color: #a9c8e5;
   padding-left: 0.65rem;
-  border-left: 2px solid var(--alcedo-accent);
+  border-left: 2px solid var(--altraw-accent);
 }
 
 .status {
@@ -95,7 +95,7 @@
 
 .on {
   justify-content: flex-end;
-  background: var(--alcedo-accent-pressed);
+  background: var(--altraw-accent-pressed);
 }
 
 .track {
@@ -110,7 +110,7 @@
   display: block;
   width: var(--fill);
   height: 100%;
-  background: var(--alcedo-accent);
+  background: var(--altraw-accent);
 }
 
 .track::after {
@@ -154,7 +154,7 @@
   justify-content: center;
   min-height: 240px;
   padding: 1.6rem 1rem 2.4rem;
-  background: var(--alcedo-canvas);
+  background: var(--altraw-canvas);
 }
 
 .canvasLabel {
@@ -180,7 +180,7 @@
 
 .photoGrid > div {
   padding: 0.8rem 0.3rem;
-  background: var(--alcedo-base);
+  background: var(--altraw-base);
   text-align: center;
 }
 
@@ -246,7 +246,7 @@
   border-radius: 50%;
   outline: 1px dashed #6892b9;
   outline-offset: 16px;
-  background: var(--alcedo-accent-tint);
+  background: var(--altraw-accent-tint);
 }
 
 .split {
@@ -279,7 +279,7 @@
   top: 50%;
   left: 50%;
   padding: 0 0.25rem;
-  background: var(--alcedo-base);
+  background: var(--altraw-base);
   color: #a9c8e5;
   transform: translate(-50%, -50%);
 }
@@ -314,7 +314,7 @@
 .nodes li span {
   z-index: 1;
   padding: 0.2rem 0;
-  background: var(--alcedo-panel);
+  background: var(--altraw-panel);
   color: #a9c8e5;
   font: 0.8rem ui-monospace, monospace;
 }

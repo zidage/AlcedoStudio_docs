@@ -274,7 +274,7 @@ export function GpuErrorDialogMock(): ReactNode {
       <h4 style={{display: 'flex', gap: 8, alignItems: 'center'}}><Icon name="warning" />{t(['GPU 启动检查失败', 'The GPU start check failed'])}</h4>
       <button type="button" className={styles.button} style={{justifySelf: 'start'}} onClick={() => setDetails(!details)}>{t(details ? ['隐藏详细信息', 'Hide Details'] : ['显示详细信息', 'Show Details'])}</button>
       {details && <pre className={styles.details}>{detail}</pre>}
-      <span className={styles.muted} style={{userSelect: 'text'}}>{t(['日志文件：', 'Log file: '])}C:\Users\you\AppData\Local\Alcedo Studio\logs\alcedo_main.log</span>
+      <span className={styles.muted} style={{userSelect: 'text'}}>{t(['日志文件：', 'Log file: '])}C:\Users\you\AppData\Local\AltRaw\logs\alcedo_main.log</span>
       <div className={styles.actions}>
         <button type="button" className={styles.button} onClick={() => setCopied(true)}><Icon name="copy" size={14} />{t(copied ? ['已复制', 'Copied'] : ['复制详细信息', 'Copy Details'])}</button>
         <button type="button" className={styles.button}>{t(['上一版本', 'Previous Release'])}</button>

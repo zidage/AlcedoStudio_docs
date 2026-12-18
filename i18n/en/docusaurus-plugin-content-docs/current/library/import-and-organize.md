@@ -8,7 +8,7 @@ import {ImportFolderMock, LibrarySidebarMock, ProjectMaintenanceMock} from '@sit
 
 ## 1 Scope
 
-This page gives the two ways to put a folder into a project (import and mount). It also describes the Collections sidebar, the sync rules between mounted folders and the disk, and project maintenance. This page applies to Alcedo Studio 0.3.8.
+This page gives the two ways to put a folder into a project (import and mount). It also describes the Collections sidebar, the sync rules between mounted folders and the disk, and project maintenance. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -44,7 +44,7 @@ In the **Disk** section, each disk has one row. The mounted folders are below th
 
 ### 2.3 Sync of mounted folders
 
-Alcedo Studio scans the mounted folders at these times:
+AltRaw scans the mounted folders at these times:
 
 - When you open the project.
 - When the window comes to the front again.
@@ -67,7 +67,7 @@ Table 2 gives the changes on the disk and the results in the project.
 
 A missing photo shows in the grid as a crossed-out photo icon. You can still change the rating, the labels and the Delete mark of a missing photo.
 
-When you disconnect an external drive, the disk and its mounts become dim and show **Offline**. The photos stay in the project. When you connect the drive again, Alcedo Studio finds the disk by its identity. This is also true when the drive letter changes.
+When you disconnect an external drive, the disk and its mounts become dim and show **Offline**. The photos stay in the project. When you connect the drive again, AltRaw finds the disk by its identity. This is also true when the drive letter changes.
 
 Mounted collections have these limits:
 
@@ -81,7 +81,7 @@ An import skips files that are already in the collection. The summary at the end
 
 EXAMPLE: 120 imported, 8 duplicates skipped.
 
-If a file for import is already in a mounted folder, Alcedo Studio does not import it. That mount manages the file. A message gives the number of these files.
+If a file for import is already in a mounted folder, AltRaw does not import it. That mount manages the file. A message gives the number of these files.
 
 ### 2.5 Project maintenance
 
@@ -148,7 +148,7 @@ To mount a folder from the **Disk** section, do these steps:
 1. In the Collections sidebar, click **+** next to the **Disk** heading.
 2. Select the folder.
 
-Alcedo Studio mounts the folder. The **+** button always does a mount.
+AltRaw mounts the folder. The **+** button always does a mount.
 
 ### 3.6 Import a duplicate file
 
@@ -199,7 +199,7 @@ To remove duplicate entries or entries without a source file, do these steps:
 
 **Figure 3 Project Maintenance**
 
-Alcedo Studio removes the selected entries from the project. The photo files on the disk do not change.
+AltRaw removes the selected entries from the project. The photo files on the disk do not change.
 
 ## 4 Parameters
 

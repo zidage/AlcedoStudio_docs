@@ -6,11 +6,11 @@ sidebar_position: 1
 
 ## 1 范围
 
-本页说明 `alcedo-cli` 的会话类型、命令分组和 AI 智能体技能的安装方法，适用于 Alcedo Studio 0.3.8。
+本页说明 `alcedo-cli` 的会话类型、命令分组和 AI 智能体技能的安装方法，适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
-`alcedo-cli` 是 Alcedo Studio 的命令行工具，与 Alcedo Studio 一起安装：
+`alcedo-cli` 是 AltRaw 的命令行工具，与 AltRaw 一起安装：
 
 - Windows：在主程序旁边，文件名为 `alcedo-cli.exe`；
 - macOS：在应用包中，路径为 `AlcedoStudio.app/Contents/MacOS/alcedo-cli`。
@@ -20,7 +20,7 @@ sidebar_position: 1
 `alcedo-cli` 有两种会话：
 
 - 后台会话：没有窗口，用于批处理；
-- 接管窗口：连接到正在使用的 Alcedo Studio 窗口。
+- 接管窗口：连接到正在使用的 AltRaw 窗口。
 
 ## 3 操作
 
@@ -64,7 +64,7 @@ sidebar_position: 1
 
 ### 3.3 接管窗口
 
-需要在正在使用的 Alcedo Studio 窗口中修改照片时，按下列步骤操作。修改之前应取得控制权。
+需要在正在使用的 AltRaw 窗口中修改照片时，按下列步骤操作。修改之前应取得控制权。
 
 1. 取得控制权：
 

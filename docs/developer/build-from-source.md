@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## 1 范围
 
-本页列出从源码构建 Alcedo Studio 的要点，适用于 Alcedo Studio 0.3.8。
+本页列出从源码构建 AltRaw 的要点，适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
@@ -40,10 +40,10 @@ GPU 后端只有 Vulkan。每个平台都构建 Vulkan 后端，见 [GPU 后端�
 
    ```bash
    git submodule update --init --recursive \
-     alcedo_studio/src/third_party/lensfun \
-     alcedo_studio/src/third_party/libultrahdr \
-     alcedo_studio/src/third_party/metal-cpp
-   git submodule update --init alcedo_studio/src/third_party/QuickQanava
+     altraw/src/third_party/lensfun \
+     altraw/src/third_party/libultrahdr \
+     altraw/src/third_party/metal-cpp
+   git submodule update --init altraw/src/third_party/QuickQanava
    ```
 
 结果：子模块检出到源码树中。
@@ -94,8 +94,8 @@ DuckDB 的 FTS 扩展从本地安装打包。找不到 `fts.duckdb_extension` �
 1. 初始化子模块：
 
    ```bash
-   git submodule update --init alcedo_studio/src/third_party/lensfun alcedo_studio/src/third_party/QuickQanava
-   git submodule update --init --recursive alcedo_studio/src/third_party/libraw alcedo_studio/src/third_party/libultrahdr alcedo_studio/src/third_party/grpc alcedo_studio/src/third_party/protobuf
+   git submodule update --init altraw/src/third_party/lensfun altraw/src/third_party/QuickQanava
+   git submodule update --init --recursive altraw/src/third_party/libraw altraw/src/third_party/libultrahdr altraw/src/third_party/grpc altraw/src/third_party/protobuf
    ```
 
 2. 安装 Vulkan 工具，并设置 `ALCEDO_VULKAN_TOOLS_DIR`：

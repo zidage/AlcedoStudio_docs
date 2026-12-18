@@ -221,7 +221,7 @@ const mocks = {
     title: ['设置：语言/主题与默认行为', 'Settings: Language / Theme and Default Behavior'],
     rows: [
       {label: ['语言', 'Language'], value: ['简体中文', 'English']},
-      {label: ['主题', 'Theme'], value: ['Alcedo', 'Alcedo']},
+      {label: ['主题', 'Theme'], value: ['AltRaw', 'AltRaw']},
       {label: ['在锁定节点上添加蒙版', 'Adding a Mask on a locked node'], value: ['新建图层后绘制', 'Create a new layer, then draw']},
     ],
   },
@@ -308,7 +308,7 @@ export default function InterfaceMock({kind}: {kind: InterfaceMockKind}): ReactN
   return (
     <figure className={styles.mock} aria-label={t(mock.title)}>
       <div className={styles.titlebar}>
-        <span className={styles.brand}>Alcedo Studio</span>
+        <span className={styles.brand}>AltRaw</span>
         <span>{t(mock.title)}</span>
       </div>
       {kind === 'nodes' ? (

@@ -8,11 +8,11 @@ import InterfaceMock from '@site/src/components/InterfaceMock';
 
 ## 1 范围
 
-本页说明照片的导出，包括导出队列、导出预设、文件命名、格式与尺寸、Ultra HDR、元数据和导出状态。本页适用于 Alcedo Studio 0.3.8。
+本页说明照片的导出，包括导出队列、导出预设、文件命名、格式与尺寸、Ultra HDR、元数据和导出状态。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
-Alcedo Studio 将编辑参数保存在项目（见[术语](../glossary.md)）中。导出将编辑结果渲染为图像文件，格式包括 JPEG、PNG、TIFF、Ultra HDR JPEG 和 OpenEXR。
+AltRaw 将编辑参数保存在项目（见[术语](../glossary.md)）中。导出将编辑结果渲染为图像文件，格式包括 JPEG、PNG、TIFF、Ultra HDR JPEG 和 OpenEXR。
 
 导出按下列顺序进行：
 
