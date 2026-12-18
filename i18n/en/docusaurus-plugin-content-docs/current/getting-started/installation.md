@@ -8,13 +8,13 @@ import {GpuErrorDialogMock} from '@site/src/components/AppMocks';
 
 ## 1 Scope
 
-This page gives the system requirements and the installation procedures for the three platforms. It also gives the Vulkan start check at the first start, the backup of `.alcd` project files and the procedures for a failed start. It applies to Alcedo Studio 0.3.8.
+This page gives the system requirements and the installation procedures for the three platforms. It also gives the Vulkan start check at the first start, the backup of `.alcd` project files and the procedures for a failed start. It applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
 ### 2.1 Render backend
 
-Alcedo Studio 0.3.8 uses only Vulkan 1.3 to render. In 0.3.8, the most frequent start problem is a graphics driver that does not support Vulkan 1.3. Usually, one update of the graphics driver solves this problem.
+AltRaw 0.3.8 uses only Vulkan 1.3 to render. In 0.3.8, the most frequent start problem is a graphics driver that does not support Vulkan 1.3. Usually, one update of the graphics driver solves this problem.
 
 ### 2.2 Contents of the installation
 
@@ -72,7 +72,7 @@ Do these steps to install:
 Do these steps to install:
 
 1. Open the `.dmg` file.
-2. Drag Alcedo Studio into **Applications**.
+2. Drag AltRaw into **Applications**.
 
 ### 4.4 Run on Linux
 
@@ -92,7 +92,7 @@ Do these steps to run the AppImage:
 
 ### 4.5 First start
 
-At the first start, Alcedo Studio runs a Vulkan start check on the graphics card. Thus the first start takes some seconds more than usual. After an update of the graphics driver or of Alcedo Studio, the start check runs again.
+At the first start, AltRaw runs a Vulkan start check on the graphics card. Thus the first start takes some seconds more than usual. After an update of the graphics driver or of AltRaw, the start check runs again.
 
 Do these steps to see the result of the start check:
 
@@ -121,7 +121,7 @@ After the installation, you can download these items:
 
 ### 5.1 GPU error dialog
 
-Alcedo Studio shows the GPU error dialog (Figure 1) when the start check fails. It also shows this dialog when the GPU has an error during operation that it cannot recover from. Examples are a lost device or no more GPU memory. For an error that you can try again, the dialog shows a **Retry** button. For other errors, the only option is **Quit**.
+AltRaw shows the GPU error dialog (Figure 1) when the start check fails. It also shows this dialog when the GPU has an error during operation that it cannot recover from. Examples are a lost device or no more GPU memory. For an error that you can try again, the dialog shows a **Retry** button. For other errors, the only option is **Quit**.
 
 <GpuErrorDialogMock />
 
@@ -138,7 +138,7 @@ Table 2 gives the controls of the dialog.
 | **Copy Details** | Copies the error to the clipboard |
 | **Previous Release** | Opens the download page of the [0.3.8 preview](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview) |
 | **Retry** | Shows only for errors that you can try again |
-| **Quit** | Closes Alcedo Studio |
+| **Quit** | Closes AltRaw |
 
 ### 5.2 Report a problem
 
@@ -150,7 +150,7 @@ Do these steps to report a start error:
 
 ### 5.3 No Vulkan 1.3 driver for the graphics card
 
-If Vulkan does not start, Alcedo Studio shows the GPU error dialog. When you close the dialog, Alcedo Studio stops. It does not change to a different backend.
+If Vulkan does not start, AltRaw shows the GPU error dialog. When you close the dialog, AltRaw stops. It does not change to a different backend.
 
 The 0.3.8 preview is the last release with the CUDA, OpenCL and Metal backends. If the graphics card has no Vulkan 1.3 driver, you can click **Previous Release** to get the 0.3.8 preview. Then install the 0.3.8 preview.
 

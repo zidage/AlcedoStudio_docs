@@ -9,7 +9,7 @@ import {LibraryInspectorDemo} from '@site/src/components/SourceMocks';
 
 ## 1 Scope
 
-This page gives the procedures to browse, mark, select, filter and search photos in the Library workspace. It includes star ratings, color labels, the Delete mark and the filters in the inspector. This page applies to Alcedo Studio 0.3.8.
+This page gives the procedures to browse, mark, select, filter and search photos in the Library workspace. It includes star ratings, color labels, the Delete mark and the filters in the inspector. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 

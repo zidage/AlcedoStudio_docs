@@ -6,7 +6,7 @@ sidebar_position: 3
 
 ## 1 Scope
 
-This page uses one RAW photo to show the full workflow from a new project to an export. The steps are: create a project, import, check the RAW decode, adjust the tone and the color, compare, rate and export. It applies to Alcedo Studio 0.3.8.
+This page uses one RAW photo to show the full workflow from a new project to an export. The steps are: create a project, import, check the RAW decode, adjust the tone and the color, compare, rate and export. It applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -16,7 +16,7 @@ For the names of the panels in this workflow (Collections sidebar, tool rail, vi
 
 ## 3 Prerequisites
 
-- Alcedo Studio is installed as given in [Installation](./installation.md);
+- AltRaw is installed as given in [Installation](./installation.md);
 - Before you use AI Denoise, the AI Denoise model is downloaded in **Settings > AI Models**. This is necessary only if you turn on AI Denoise in 4.3.
 
 ## 4 Procedures
@@ -25,13 +25,13 @@ For the names of the panels in this workflow (Collections sidebar, tool rail, vi
 
 Do these steps to create a project:
 
-1. Start Alcedo Studio.
+1. Start AltRaw.
 2. On the welcome page, click **New Project…**.
 3. Type a project name.
 4. Select a folder.
 5. Click **Create Project**.
 
-Result: Alcedo Studio makes a `.alcd` file in the selected folder and then opens the Library workspace. The project records only the paths of the photos and the edits. The source files stay on the disk without changes.
+Result: AltRaw makes a `.alcd` file in the selected folder and then opens the Library workspace. The project records only the paths of the photos and the edits. The source files stay on the disk without changes.
 
 ### 4.2 Import a photo
 

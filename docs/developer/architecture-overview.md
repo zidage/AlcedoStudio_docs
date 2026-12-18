@@ -6,13 +6,13 @@ sidebar_position: 1
 
 ## 1 范围
 
-本页说明 Alcedo Studio 的分层架构和核心子系统的职责，适用于 Alcedo Studio 0.3.8。本页面向从源码构建和修改 Alcedo Studio 的开发者。
+本页说明 AltRaw 的分层架构和核心子系统的职责，适用于 AltRaw 0.3.8。本页面向从源码构建和修改 AltRaw 的开发者。
 
 ## 2 概述
 
 ### 2.1 技术基础
 
-Alcedo Studio 是一款数字暗房应用，用于非破坏性 RAW 处理和资产管理。应用基于 **C++20** 和 **Qt 6 QML / Qt Quick** 构建。
+AltRaw 是一款数字暗房应用，用于非破坏性 RAW 处理和资产管理。应用基于 **C++20** 和 **Qt 6 QML / Qt Quick** 构建。
 
 ### 2.2 分层架构
 

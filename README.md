@@ -2,7 +2,7 @@
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
-Default locale is **简体中文** (`zh-Hans`). The tutorials for Alcedo Studio 0.3.8 and the complete v0.2.0 to v0.3.8 release archive are available in Chinese and English (`en`).
+Default locale is **简体中文** (`zh-Hans`). The tutorials for AltRaw 0.3.8 and the complete v0.2.0 to v0.3.8 release archive are available in Chinese and English (`en`).
 
 The 0.3.8 tutorials were checked from the top-level QML files down (`Main.qml`, `WorkspaceHost.qml`, `LibraryWorkspace.qml`, `EditorWorkspace.qml`) against application commit `50833fd75`. `docs/developer/tutorial-source-map.md` lists the QML files behind each page.
 

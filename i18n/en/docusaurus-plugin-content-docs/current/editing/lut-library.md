@@ -9,7 +9,7 @@ import {LutBakeFlow} from '@site/src/components/SourceMocks';
 
 ## 1 Scope
 
-This page describes the LUT library. It includes the download and the removal of official LUT packages, the import of custom `.cube` files, and how to browse and apply LUTs. It also includes the settings for the input encoding, the output encoding and the strength. This page applies to Alcedo Studio 0.3.8.
+This page describes the LUT library. It includes the download and the removal of official LUT packages, the import of custom `.cube` files, and how to browse and apply LUTs. It also includes the settings for the input encoding, the output encoding and the strength. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 

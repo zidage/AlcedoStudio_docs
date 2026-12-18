@@ -8,7 +8,7 @@ import {AldrtPanelMock} from '@site/src/components/AppMocks';
 
 ## 1 范围
 
-本页说明 **显示变换** 页和 **后期处理** 页的设置，包括三种显示变换方法、ALDRT 的滑块、颜色与编码，以及柔光、细节和纹理。本页适用于 Alcedo Studio 0.3.8。
+本页说明 **显示变换** 页和 **后期处理** 页的设置，包括三种显示变换方法、ALDRT 的滑块、颜色与编码，以及柔光、细节和纹理。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
@@ -20,7 +20,7 @@ import {AldrtPanelMock} from '@site/src/components/AppMocks';
 
 ### 2.2 ALDRT
 
-ALDRT（Alcedo 显示变换）的高光表现参照 Kodak 5207 负片印放到 2383 正片上的效果：明亮的颜色平滑过渡到白色，色相保持不变。
+ALDRT（AltRaw 显示变换）的高光表现参照 Kodak 5207 负片印放到 2383 正片上的效果：明亮的颜色平滑过渡到白色，色相保持不变。
 
 示例：日落天空、舞台灯光的最亮部分以均匀的渐变过渡到白色。
 

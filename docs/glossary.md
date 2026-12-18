@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## 1 范围
 
-本页规定 Alcedo Studio 用户文档中使用的界面和功能术语及其定义，适用于 Alcedo Studio 0.3.8。
+本页规定 AltRaw 用户文档中使用的界面和功能术语及其定义，适用于 AltRaw 0.3.8。
 
 ## 2 术语和定义
 

@@ -9,7 +9,7 @@ import {ColorWheelsMock} from '@site/src/components/SourceMocks';
 
 ## 1 范围
 
-本页说明 **色调** 页和 **外观** 页的控件，包括色调滑块、色调曲线、颜色、选择性色彩和色轮。本页适用于 Alcedo Studio 0.3.8。
+本页说明 **色调** 页和 **外观** 页的控件，包括色调滑块、色调曲线、颜色、选择性色彩和色轮。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 

@@ -9,7 +9,7 @@ import {MaskGroupsDemo} from '@site/src/components/SourceMocks';
 
 ## 1 Scope
 
-This page describes the nodes, layers and masks in the Editor workspace. It includes gradient masks, radial masks, AI masks, and luminance and hue ranges. This page applies to Alcedo Studio 0.3.8.
+This page describes the nodes, layers and masks in the Editor workspace. It includes gradient masks, radial masks, AI masks, and luminance and hue ranges. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -50,7 +50,7 @@ The masks combine by these rules:
 
 You can use the controls of the example in Figure 1.
 
-The default adjustment node contains the default adjustments of Alcedo. Thus, it is locked. If you draw a mask on this node, the default adjustments also apply only in the mask area. **Settings > Default Behavior > Masks > Adding a Mask on a locked node** sets the action for this case. Table 2 gives the options.
+The default adjustment node contains the default adjustments of AltRaw. Thus, it is locked. If you draw a mask on this node, the default adjustments also apply only in the mask area. **Settings > Default Behavior > Masks > Adding a Mask on a locked node** sets the action for this case. Table 2 gives the options.
 
 ### 2.3 Mask types
 

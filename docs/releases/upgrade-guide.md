@@ -6,7 +6,7 @@ sidebar_position: 1
 
 ## 1 范围
 
-本页说明从较早版本升级到 Alcedo Studio 0.3.8 时的变化、升级步骤和启动失败时的处理，并列出 0.3.7 及更早版本的升级要点。
+本页说明从较早版本升级到 AltRaw 0.3.8 时的变化、升级步骤和启动失败时的处理，并列出 0.3.7 及更早版本的升级要点。
 
 ## 2 概述
 
@@ -30,7 +30,7 @@ sidebar_position: 1
 
 ### 2.3 许可证
 
-从 0.3.8 起，Alcedo Studio 以 Apache License 2.0 发布。0.1.2 到 0.3.8 预览版使用 GPL-3.0。应用下载的 AI 模型仍使用 GPL-3.0。
+从 0.3.8 起，AltRaw 以 Apache License 2.0 发布。0.1.2 到 0.3.8 预览版使用 GPL-3.0。应用下载的 AI 模型仍使用 GPL-3.0。
 
 ### 2.4 0.3.4～0.3.7 的升级要点
 
@@ -92,6 +92,6 @@ sidebar_position: 1
 
 ## 4 故障处理
 
-Vulkan 启动失败时，Alcedo Studio 显示错误和日志文件后退出，不改用其他后端。错误对话框中的 **上一版本** 按钮打开 0.3.8 预览版的下载页。0.3.8 预览版是最后一个带 CUDA、OpenCL 和 Metal 后端的版本。错误对话框的说明见 [安装](../getting-started/installation.md)。
+Vulkan 启动失败时，AltRaw 显示错误和日志文件后退出，不改用其他后端。错误对话框中的 **上一版本** 按钮打开 0.3.8 预览版的下载页。0.3.8 预览版是最后一个带 CUDA、OpenCL 和 Metal 后端的版本。错误对话框的说明见 [安装](../getting-started/installation.md)。
 
 参见：[安装](../getting-started/installation.md)、[显示变换与后期处理](../editing/display-and-effects.md)、[术语](../glossary.md)。

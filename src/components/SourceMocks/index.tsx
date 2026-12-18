@@ -26,7 +26,7 @@ function Icon({name}: {name: 'ascending'|'descending'|'group'|'invert'|'lock'|'u
 function Frame({title, children}: {title: Text; children: ReactNode}) {
   const t = useLabels();
   return <figure className={styles.frame} aria-label={t(title)}>
-    <header className={styles.title}><b>Alcedo Studio</b><span>{t(title)}</span></header>
+    <header className={styles.title}><b>AltRaw</b><span>{t(title)}</span></header>
     {children}
     <figcaption>{t(['界面示意：数据为示例', 'Interface schematic: the data are examples'])}</figcaption>
   </figure>;

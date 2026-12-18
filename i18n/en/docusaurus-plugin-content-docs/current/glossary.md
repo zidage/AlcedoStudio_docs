@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## 1 Scope
 
-This page gives the terms for the interface and the functions that the Alcedo Studio user documentation uses, with their definitions. It applies to Alcedo Studio 0.3.8.
+This page gives the terms for the interface and the functions that the AltRaw user documentation uses, with their definitions. It applies to AltRaw 0.3.8.
 
 ## 2 Terms and definitions
 

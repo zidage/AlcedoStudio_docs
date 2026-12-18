@@ -3,8 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'Alcedo Studio',
-  tagline: 'Alcedo Studio 0.3.8 使用教程与 v0.2.0 至 v0.3.8 更新记录',
+  title: 'AltRaw',
+  tagline: 'AltRaw 0.3.8 使用教程与 v0.2.0 至 v0.3.8 更新记录',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -59,7 +59,7 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: 'Alcedo Studio 文档',
+      title: 'AltRaw 文档',
       items: [
         {
           type: 'docSidebar',
@@ -110,7 +110,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Alcedo Studio`,
+      copyright: `Copyright © ${new Date().getFullYear()} AltRaw`,
     },
     prism: {
       theme: prismThemes.github,

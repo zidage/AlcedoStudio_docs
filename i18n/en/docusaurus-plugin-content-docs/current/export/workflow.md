@@ -8,11 +8,11 @@ import InterfaceMock from '@site/src/components/InterfaceMock';
 
 ## 1 Scope
 
-This page describes how to export photos. It includes the export queue, export presets, file naming, format and size, Ultra HDR, metadata and the export statuses. This page applies to Alcedo Studio 0.3.8.
+This page describes how to export photos. It includes the export queue, export presets, file naming, format and size, Ultra HDR, metadata and the export statuses. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
-Alcedo Studio keeps the edit parameters in the project (see [Terms](../glossary.md)). An export renders the edit result to an image file. The available formats are JPEG, PNG, TIFF, Ultra HDR JPEG and OpenEXR.
+AltRaw keeps the edit parameters in the project (see [Terms](../glossary.md)). An export renders the edit result to an image file. The available formats are JPEG, PNG, TIFF, Ultra HDR JPEG and OpenEXR.
 
 An export has this sequence:
 

@@ -6,19 +6,19 @@ sidebar_position: 3
 
 ## 1 Scope
 
-This page gives the data structures of the edit history, the save checkpoints and the implementation of the selective parameter transfer. This page applies to Alcedo Studio 0.3.8. It is for developers.
+This page gives the data structures of the edit history, the save checkpoints and the implementation of the selective parameter transfer. This page applies to AltRaw 0.3.8. It is for developers.
 
 ## 2 Overview
 
 ### 2.1 Storage model
 
-The edit history of Alcedo Studio uses a **directed acyclic graph (DAG) commit and branch storage model**. The internal implementation is a Mini-Git structure. This model supports non-linear branches and non-destructive version management. For the history, the versions and the presets in the user interface, refer to [History, Versions and Presets](../getting-started/edit-history-and-versions.md).
+The edit history of AltRaw uses a **directed acyclic graph (DAG) commit and branch storage model**. The internal implementation is a Mini-Git structure. This model supports non-linear branches and non-destructive version management. For the history, the versions and the presets in the user interface, refer to [History, Versions and Presets](../getting-started/edit-history-and-versions.md).
 
 ### 2.2 Core data structures
 
 In the low-level C++ services, these objects make the edit context of each photo. Refer to Figure 1.
 
-1. **Root (import base)**: The immutable root node that Alcedo Studio makes when it imports a photo. The root records the physical path of the source file, the original sensor color matrix and the default metadata.
+1. **Root (import base)**: The immutable root node that AltRaw makes when it imports a photo. The root records the physical path of the source file, the original sensor color matrix and the default metadata.
 2. **Commit (commit node)**: An immutable adjustment transaction. A commit records the exact parameter difference of one change: a slider change, a tone curve change, the addition or removal of a node, or a change of mask geometry. Each commit has a hash pointer to its parent commit.
 3. **Version (version branch pointer)**: A light named reference to one commit node in the DAG. It is similar to a branch name `refs/heads/*` in Git. The active version sets which grading state the viewport loads.
 
@@ -79,7 +79,7 @@ NOTE: A user can adjust a slider quickly and continuously. If each operation sta
 
 ## 3 Parameters
 
-The related implementation is in the `alcedo_studio/src/` source tree. Refer to Table 1.
+The related implementation is in the `altraw/src/` source tree. Refer to Table 1.
 
 **Table 1 Core source files**
 

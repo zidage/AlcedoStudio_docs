@@ -9,17 +9,17 @@ import {PresetsMock} from '@site/src/components/AppMocks';
 
 ## 1 Scope
 
-This page gives the use of history entries, versions and edit presets, and the copy and paste of adjustments. It applies to Alcedo Studio 0.3.8.
+This page gives the use of history entries, versions and edit presets, and the copy and paste of adjustments. It applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
 ### 2.1 History entries
 
-Alcedo Studio records each adjustment as a history entry and saves it in the project file. The history entries stay after you close the application. When you open the photo again, you can go back to any history entry and start a different version from it.
+AltRaw records each adjustment as a history entry and saves it in the project file. The history entries stay after you close the application. When you open the photo again, you can go back to any history entry and start a different version from it.
 
 ### 2.2 Versions
 
-A photo can have more than one version, for example a warm version and a black-and-white version. The versions have no effect on each other. When you change to a different version, Alcedo Studio first saves the current version.
+A photo can have more than one version, for example a warm version and a black-and-white version. The versions have no effect on each other. When you change to a different version, AltRaw first saves the current version.
 
 ### 2.3 Presets
 
@@ -39,7 +39,7 @@ Figure 1 shows the **History** page.
 
 **Figure 1 History page**
 
-While you drag a slider, the viewport shows a live preview of the result. When you release the mouse button or complete the input, Alcedo Studio records a history entry.
+While you drag a slider, the viewport shows a live preview of the result. When you release the mouse button or complete the input, AltRaw records a history entry.
 
 Use the history entries as follows:
 
@@ -93,7 +93,7 @@ Do these steps to apply a preset to the current photo:
 1. Drag the preset to the version area.
 2. Release the mouse button.
 
-Result: Alcedo Studio makes a new version from the preset.
+Result: AltRaw makes a new version from the preset.
 
 To apply a preset, you can also double-click it. Alternatively, select the preset and press `Enter`.
 

@@ -8,7 +8,7 @@ import InterfaceMock from '@site/src/components/InterfaceMock';
 
 ## 1 Scope
 
-This page gives the procedures to find photos with the search panel, by capture data and by image content. This page applies to Alcedo Studio 0.3.8.
+This page gives the procedures to find photos with the search panel, by capture data and by image content. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 

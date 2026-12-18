@@ -9,7 +9,7 @@ import {LibraryInspectorDemo} from '@site/src/components/SourceMocks';
 
 ## 1 范围
 
-本页说明在图库工作区中浏览、标记、选择、筛选和搜索照片的方法，包括星级、颜色标签、待删除标记和检查器中的筛选。本页适用于 Alcedo Studio 0.3.8。
+本页说明在图库工作区中浏览、标记、选择、筛选和搜索照片的方法，包括星级、颜色标签、待删除标记和检查器中的筛选。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 

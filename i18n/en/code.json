@@ -30,7 +30,7 @@
     "message": "Home"
   },
   "homepage.description": {
-    "message": "Official Alcedo Studio Documentation & User Guide"
+    "message": "Official AltRaw Documentation & User Guide"
   },
   "homepage.hero.subtitle": {
     "message": "A RAW photo editor and library. Every adjustment is kept in a history you can step back through and branch from, and the source photos stay untouched on disk."
@@ -42,7 +42,7 @@
     "message": "How It Works"
   },
   "homepage.focus.text": {
-    "message": "Alcedo Studio keeps photo paths, adjustments and version history in a DuckDB project file. Grading runs in ACEScc, and ALDRT, ACES 2.0 or Film Print forms the display image at the end. Since 0.3.8, Windows, macOS and Linux all render with Vulkan."
+    "message": "AltRaw keeps photo paths, adjustments and version history in a DuckDB project file. Grading runs in ACEScc, and ALDRT, ACES 2.0 or Film Print forms the display image at the end. Since 0.3.8, Windows, macOS and Linux all render with Vulkan."
   },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",

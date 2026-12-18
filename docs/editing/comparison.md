@@ -8,7 +8,7 @@ import {ComparisonMock} from '@site/src/components/AppMocks';
 
 ## 1 范围
 
-本页说明在编辑工作区中对比同一张照片的两种状态，包括打开对比、对比页的控件、分割线和使用限制。本页适用于 Alcedo Studio 0.3.8。
+本页说明在编辑工作区中对比同一张照片的两种状态，包括打开对比、对比页的控件、分割线和使用限制。本页适用于 AltRaw 0.3.8。
 
 ## 2 概述
 

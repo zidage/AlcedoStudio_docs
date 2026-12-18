@@ -6,13 +6,13 @@ sidebar_position: 1
 
 ## 1 Scope
 
-This page gives the layered architecture of Alcedo Studio and the responsibilities of the core subsystems. This page applies to Alcedo Studio 0.3.8. It is for developers who build and change Alcedo Studio from the source code.
+This page gives the layered architecture of AltRaw and the responsibilities of the core subsystems. This page applies to AltRaw 0.3.8. It is for developers who build and change AltRaw from the source code.
 
 ## 2 Overview
 
 ### 2.1 Technical base
 
-Alcedo Studio is a digital darkroom application for non-destructive RAW development and asset management. The application uses **C++20** and **Qt 6 QML / Qt Quick**.
+AltRaw is a digital darkroom application for non-destructive RAW development and asset management. The application uses **C++20** and **Qt 6 QML / Qt Quick**.
 
 ### 2.2 Layered architecture
 
@@ -57,7 +57,7 @@ The application has four layers. Refer to Figure 1.
 
 ### 2.4 Sleeve asset management system
 
-- Sleeve is in the `album_backend` module and uses a central database. One `.alcd` project file contains the photo file index, the EXIF cache, the star ratings and the virtual collections. Alcedo Studio does not write separate `.xmp` sidecar files into the photo folders.
+- Sleeve is in the `album_backend` module and uses a central database. One `.alcd` project file contains the photo file index, the EXIF cache, the star ratings and the virtual collections. AltRaw does not write separate `.xmp` sidecar files into the photo folders.
 - DuckDB has column storage and vectorized query execution. With these functions, the application filters and groups photos by many conditions: capture date, camera model, lens specification and star rating.
 
 ### 2.5 Edit session and DAG commit tree

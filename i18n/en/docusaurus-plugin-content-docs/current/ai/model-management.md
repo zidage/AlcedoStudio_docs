@@ -6,11 +6,11 @@ sidebar_position: 3
 
 ## 1 Scope
 
-This page gives the procedures to download, update, remove and activate AI models in **Settings > AI Models**. This page applies to Alcedo Studio 0.3.8.
+This page gives the procedures to download, update, remove and activate AI models in **Settings > AI Models**. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
-The AI features of Alcedo Studio run on the local computer. The installer does not include the models. Each model has its own license and size, and you decide which models to install. You manage all models on one page, **Settings > AI Models**. Table 1 gives the purpose of each model.
+The AI features of AltRaw run on the local computer. The installer does not include the models. Each model has its own license and size, and you decide which models to install. You manage all models on one page, **Settings > AI Models**. Table 1 gives the purpose of each model.
 
 **Table 1 AI models and their purposes**
 
@@ -71,7 +71,7 @@ The **Check again** button refreshes the list of available models.
 Read the model information and the download statement before commercial use. The license of the training data of the sky model is not clear. The download statement is also in **Settings > About > AI model download statement**.
 :::
 
-The AI models that Alcedo Studio downloads are released under GPL-3.0.
+The AI models that AltRaw downloads are released under GPL-3.0.
 
 ### 4.4 Remove an editor model
 
@@ -113,7 +113,7 @@ NOTE: Each project has its own active model. Table 3 gives the available CLIP mo
 | **Repair required: installed files differ from the package** | **Repair** |
 | **Not completed** | **Retry** |
 
-A CLIP model maps photos and text into the same space. Alcedo Studio uses this space for natural language search and to generate content labels.
+A CLIP model maps photos and text into the same space. AltRaw uses this space for natural language search and to generate content labels.
 
 **Table 3 Available CLIP models**
 

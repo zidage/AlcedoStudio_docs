@@ -64,24 +64,24 @@ function Home(): ReactNode {
       title={translate({id: 'homepage.title', message: '首页'})}
       description={translate({
         id: 'homepage.description',
-        message: 'Alcedo Studio 官方技术文档与操作指南',
+        message: 'AltRaw 官方技术文档与操作指南',
       })}>
-      <section className="alcedo-home-hero">
-        <div className="container alcedo-home-container">
-          <Heading as="h1" className="alcedo-home-title">
-            Alcedo Studio
+      <section className="altraw-home-hero">
+        <div className="container altraw-home-container">
+          <Heading as="h1" className="altraw-home-title">
+            AltRaw
           </Heading>
-          <p className="alcedo-home-subtitle">
+          <p className="altraw-home-subtitle">
             <Translate id="homepage.hero.subtitle">
               RAW 照片编辑与图库管理软件。每一步调整都记录在可以回退、可以分叉的历史里，源照片原样留在磁盘上。
             </Translate>
           </p>
-          <div className="alcedo-home-actions">
+          <div className="altraw-home-actions">
             <Link className="button button--primary" to="/docs/intro">
               <Translate id="homepage.hero.quickStart">快速上手教程</Translate>
             </Link>
             <Link
-              className="alcedo-home-dev-link"
+              className="altraw-home-dev-link"
               to="/docs/developer/architecture-overview">
               <Translate id="homepage.hero.developer">开发者与架构说明</Translate>
             </Link>
@@ -89,19 +89,19 @@ function Home(): ReactNode {
         </div>
       </section>
       <main>
-        <section className="alcedo-home-section">
-          <div className="container alcedo-home-container">
-            <Heading as="h2" className="alcedo-home-section-title">
+        <section className="altraw-home-section">
+          <div className="container altraw-home-container">
+            <Heading as="h2" className="altraw-home-section-title">
               <Translate id="homepage.section.entries">文档导航</Translate>
             </Heading>
-            <div className="alcedo-home-grid">
+            <div className="altraw-home-grid">
               {homeEntryList.map((entry) => (
-                <article className="alcedo-home-card" key={entry.title}>
-                  <Heading as="h3" className="alcedo-home-card-title">
+                <article className="altraw-home-card" key={entry.title}>
+                  <Heading as="h3" className="altraw-home-card-title">
                     {entry.title}
                   </Heading>
-                  <p className="alcedo-home-card-description">{entry.description}</p>
-                  <Link className="alcedo-home-card-link" to={entry.to}>
+                  <p className="altraw-home-card-description">{entry.description}</p>
+                  <Link className="altraw-home-card-link" to={entry.to}>
                     {entry.linkLabel}
                   </Link>
                 </article>
@@ -110,14 +110,14 @@ function Home(): ReactNode {
           </div>
         </section>
 
-        <section className="alcedo-home-section alcedo-home-focus">
-          <div className="container alcedo-home-container">
-            <Heading as="h2" className="alcedo-home-section-title">
+        <section className="altraw-home-section altraw-home-focus">
+          <div className="container altraw-home-container">
+            <Heading as="h2" className="altraw-home-section-title">
               <Translate id="homepage.section.focus">工作方式</Translate>
             </Heading>
-            <p className="alcedo-home-focus-text">
+            <p className="altraw-home-focus-text">
               <Translate id="homepage.focus.text">
-              Alcedo Studio 在 DuckDB 项目文件里保存照片路径、调整和版本历史。调色在 ACEScc 中计算，最后由 ALDRT、ACES 2.0 或胶片印片形成显示画面。0.3.8 起，Windows、macOS 和 Linux 都用 Vulkan 渲染。
+              AltRaw 在 DuckDB 项目文件里保存照片路径、调整和版本历史。调色在 ACEScc 中计算，最后由 ALDRT、ACES 2.0 或胶片印片形成显示画面。0.3.8 起，Windows、macOS 和 Linux 都用 Vulkan 渲染。
             </Translate>
             </p>
           </div>

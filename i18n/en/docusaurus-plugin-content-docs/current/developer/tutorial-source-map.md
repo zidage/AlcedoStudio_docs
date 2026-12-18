@@ -6,7 +6,7 @@ sidebar_position: 5
 
 ## 1 Scope
 
-This page lists the QML files that each tutorial is based on. It also lists the source code that each interface demo component follows. This page applies to Alcedo Studio 0.3.8. It is for developers who maintain this documentation.
+This page lists the QML files that each tutorial is based on. It also lists the source code that each interface demo component follows. This page applies to AltRaw 0.3.8. It is for developers who maintain this documentation.
 
 ## 2 Overview
 
@@ -14,8 +14,8 @@ This page lists the QML files that each tutorial is based on. It also lists the 
 
 The 0.3.8 tutorials were checked from the top-level QML down. The basis is the main repository commit `50833fd75` (`main` after the 0.3.8 release).
 
-- The QML source code is in `alcedo_studio/src/ui/alcedo_main/qml/` of the main repository.
-- The Chinese interface text comes from `alcedo_studio/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`.
+- The QML source code is in `altraw/src/ui/alcedo_main/qml/` of the main repository.
+- The Chinese interface text comes from `altraw/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`.
 
 ### 2.2 Component tree
 

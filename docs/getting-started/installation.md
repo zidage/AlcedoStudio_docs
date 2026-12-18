@@ -8,13 +8,13 @@ import {GpuErrorDialogMock} from '@site/src/components/AppMocks';
 
 ## 1 范围
 
-本页说明系统要求、三个平台的安装步骤、首次启动时的 Vulkan 启动检查、`.alcd` 项目文件的备份，以及启动失败时的处理，适用于 Alcedo Studio 0.3.8。
+本页说明系统要求、三个平台的安装步骤、首次启动时的 Vulkan 启动检查、`.alcd` 项目文件的备份，以及启动失败时的处理，适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
 ### 2.1 渲染后端
 
-Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1.3 是 0.3.8 最常见的启动问题，通常更新一次显卡驱动即可解决。
+AltRaw 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1.3 是 0.3.8 最常见的启动问题，通常更新一次显卡驱动即可解决。
 
 ### 2.2 安装内容
 
@@ -72,7 +72,7 @@ Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1
 按下列步骤安装：
 
 1. 打开 `.dmg` 文件。
-2. 把 Alcedo Studio 拖进“应用程序”。
+2. 把 AltRaw 拖进“应用程序”。
 
 ### 4.4 在 Linux 上运行
 
@@ -92,7 +92,7 @@ Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1
 
 ### 4.5 首次启动
 
-首次启动时，Alcedo Studio 在显卡上运行一次 Vulkan 启动检查，因此启动时间比平时多几秒。显卡驱动或 Alcedo Studio 更新后，启动检查再运行一次。
+首次启动时，AltRaw 在显卡上运行一次 Vulkan 启动检查，因此启动时间比平时多几秒。显卡驱动或 AltRaw 更新后，启动检查再运行一次。
 
 需要查看启动检查的结果时，按下列步骤操作：
 
@@ -121,7 +121,7 @@ Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1
 
 ### 5.1 GPU 错误对话框
 
-启动检查失败，或运行中 GPU 发生无法恢复的错误（设备丢失、显存耗尽等）时，Alcedo Studio 显示 GPU 错误对话框，见图 1。可以重试的错误显示 **重试** 按钮；其他错误只能点击 **退出**。
+启动检查失败，或运行中 GPU 发生无法恢复的错误（设备丢失、显存耗尽等）时，AltRaw 显示 GPU 错误对话框，见图 1。可以重试的错误显示 **重试** 按钮；其他错误只能点击 **退出**。
 
 <GpuErrorDialogMock />
 
@@ -138,7 +138,7 @@ Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1
 | **复制详细信息** | 把错误复制到剪贴板 |
 | **上一版本** | 打开 [0.3.8 预览版](https://github.com/zidage/AlcedoStudio/releases/tag/v0.3.8-preview) 的下载页 |
 | **重试** | 只在可以重试的错误中显示 |
-| **退出** | 退出 Alcedo Studio |
+| **退出** | 退出 AltRaw |
 
 ### 5.2 报告问题
 
@@ -150,7 +150,7 @@ Alcedo Studio 0.3.8 只使用 Vulkan 1.3 渲染。显卡驱动不支持 Vulkan 1
 
 ### 5.3 显卡没有 Vulkan 1.3 驱动
 
-Vulkan 启动失败后，Alcedo Studio 显示 GPU 错误对话框，关闭对话框后退出，不改用其他后端。
+Vulkan 启动失败后，AltRaw 显示 GPU 错误对话框，关闭对话框后退出，不改用其他后端。
 
 0.3.8 预览版是最后一个带 CUDA、OpenCL 和 Metal 后端的版本。显卡没有 Vulkan 1.3 驱动时，可点击 **上一版本**，下载并安装 0.3.8 预览版。
 

@@ -6,18 +6,18 @@ sidebar_position: 1
 
 ## 1 范围
 
-本页说明 Alcedo Studio 中的 AI 功能及各功能的说明页面，适用于 Alcedo Studio 0.3.8。
+本页说明 AltRaw 中的 AI 功能及各功能的说明页面，适用于 AltRaw 0.3.8。
 
 ## 2 概述
 
 ### 2.1 功能分类
 
-Alcedo Studio 中的 AI 功能分为两类：
+AltRaw 中的 AI 功能分为两类：
 
 - 本机运行的模型，用于选择区域、降噪和查找照片；
-- 外部的 AI 智能体，通过 `alcedo-cli` 操作 Alcedo Studio。
+- 外部的 AI 智能体，通过 `alcedo-cli` 操作 AltRaw。
 
-AI 智能体是在 Alcedo Studio 之外运行的 AI 程序，通过 `alcedo-cli` 发出命令。术语的定义见 [术语](../glossary.md)。
+AI 智能体是在 AltRaw 之外运行的 AI 程序，通过 `alcedo-cli` 发出命令。术语的定义见 [术语](../glossary.md)。
 
 ### 2.2 本地模型
 

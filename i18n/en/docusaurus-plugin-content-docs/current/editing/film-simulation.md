@@ -6,7 +6,7 @@ sidebar_label: Film Simulation
 
 ## 1 Scope
 
-This page describes the **Film Print** method of the display transform. It includes the outputs, the style, the print settings, the negative scan and how the application keeps the settings. This page applies to Alcedo Studio 0.3.8.
+This page describes the **Film Print** method of the display transform. It includes the outputs, the style, the print settings, the negative scan and how the application keeps the settings. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 

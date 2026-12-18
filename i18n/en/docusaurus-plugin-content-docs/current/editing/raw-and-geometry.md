@@ -8,7 +8,7 @@ import {RawDecodePanelMock, RenderProgressMock} from '@site/src/components/AppMo
 
 ## 1 Scope
 
-This page describes the settings of the **RAW Decode** page (the **Input** page for raster images) and of the **Geometry** page. These settings include white balance, camera profile, demosaic, highlight reconstruction, AI Denoise, lens calibration, crop and rotation, and the input color of raster images. This page applies to Alcedo Studio 0.3.8.
+This page describes the settings of the **RAW Decode** page (the **Input** page for raster images) and of the **Geometry** page. These settings include white balance, camera profile, demosaic, highlight reconstruction, AI Denoise, lens calibration, crop and rotation, and the input color of raster images. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
@@ -41,7 +41,7 @@ Sources of DCP camera profiles include the `CameraProfiles` folder in the instal
 - If a profile contains a tone curve, a **Tone Curve** switch is added. When you turn it on, the curve loads into the tone curve tool of [Tone, Curves and Color](./tone-and-color.md). You can continue to edit the curve there.
 - A DNG file with an external profile keeps its own calibration data.
 
-NOTE: Alcedo Studio processes images differently from Adobe Camera Raw and from the camera. Thus, the same profile can look different.
+NOTE: AltRaw processes images differently from Adobe Camera Raw and from the camera. Thus, the same profile can look different.
 
 ### 2.4 Demosaic and highlight reconstruction
 
@@ -216,6 +216,6 @@ If AI Denoise has an error, a card shows on the viewport. The card gives the cau
 | **AI Denoise model not installed** | The model is not in the model folder | Click **Manage** to download the model, or turn off AI Denoise |
 | **This GPU is too slow for AI Denoise** | The estimated time is more than the limit | Turn off AI Denoise. Until a restart, the GPU stays marked as too slow |
 | **AI Denoise does not support this sensor** | Pasted settings went to an X-Trans photo, a monochrome RAW photo or a raster image | Turn off AI Denoise |
-| **AI Denoise failed** | An error occurred when Alcedo Studio processed this photo | Read the description on the card. After you turn off AI Denoise, the photo renders with the usual demosaic |
+| **AI Denoise failed** | An error occurred when AltRaw processed this photo | Read the description on the card. After you turn off AI Denoise, the photo renders with the usual demosaic |
 
 See also: [Nodes, Masks and AI Masks](./nodes-and-masks.md), [Tone, Curves and Color](./tone-and-color.md), [Terms](../glossary.md).

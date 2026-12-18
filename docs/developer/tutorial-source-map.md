@@ -6,7 +6,7 @@ sidebar_position: 5
 
 ## 1 范围
 
-本页列出每篇教程依据的 QML 文件，以及每个界面演示组件参照的源码，适用于 Alcedo Studio 0.3.8。本页面向维护本文档的开发者。
+本页列出每篇教程依据的 QML 文件，以及每个界面演示组件参照的源码，适用于 AltRaw 0.3.8。本页面向维护本文档的开发者。
 
 ## 2 概述
 
@@ -14,8 +14,8 @@ sidebar_position: 5
 
 0.3.8 的教程从顶层 QML 向下核对，依据主仓库提交 `50833fd75`（0.3.8 发布之后的 `main`）。
 
-- QML 源码位于主仓库的 `alcedo_studio/src/ui/alcedo_main/qml/`。
-- 界面文字的中文取自 `alcedo_studio/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`。
+- QML 源码位于主仓库的 `altraw/src/ui/alcedo_main/qml/`。
+- 界面文字的中文取自 `altraw/src/ui/alcedo_main/i18n/alcedo_main_zh_CN.ts`。
 
 ### 2.2 组件树
 

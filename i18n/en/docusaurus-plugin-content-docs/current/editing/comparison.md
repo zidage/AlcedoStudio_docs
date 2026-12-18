@@ -8,7 +8,7 @@ import {ComparisonMock} from '@site/src/components/AppMocks';
 
 ## 1 Scope
 
-This page describes how to compare two states of the same photo in the Editor workspace. It includes how to open a comparison, the controls of the comparison page, the divider and the limits. This page applies to Alcedo Studio 0.3.8.
+This page describes how to compare two states of the same photo in the Editor workspace. It includes how to open a comparison, the controls of the comparison page, the divider and the limits. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 

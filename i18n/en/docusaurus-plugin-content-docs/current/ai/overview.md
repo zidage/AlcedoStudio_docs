@@ -6,18 +6,18 @@ sidebar_position: 1
 
 ## 1 Scope
 
-This page gives the AI features of Alcedo Studio and the pages that describe each feature. This page applies to Alcedo Studio 0.3.8.
+This page gives the AI features of AltRaw and the pages that describe each feature. This page applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
 ### 2.1 Types of features
 
-The AI features of Alcedo Studio are of two types:
+The AI features of AltRaw are of two types:
 
 - Models that run on the local computer. These models select areas, remove noise and find photos.
-- External AI agents. These agents operate Alcedo Studio through `alcedo-cli`.
+- External AI agents. These agents operate AltRaw through `alcedo-cli`.
 
-An AI agent is an AI program that runs outside Alcedo Studio and sends commands through `alcedo-cli`. For the definitions of the terms, refer to [Terms](../glossary.md).
+An AI agent is an AI program that runs outside AltRaw and sends commands through `alcedo-cli`. For the definitions of the terms, refer to [Terms](../glossary.md).
 
 ### 2.2 Local models
 

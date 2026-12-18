@@ -2,17 +2,17 @@
 sidebar_position: 1
 ---
 
-# Alcedo Studio User Documentation
+# AltRaw User Documentation
 
 ## 1 Scope
 
-This page gives the purpose of Alcedo Studio, the process sequence of a photo and the structure of this documentation. It applies to Alcedo Studio 0.3.8.
+This page gives the purpose of AltRaw, the process sequence of a photo and the structure of this documentation. It applies to AltRaw 0.3.8.
 
 ## 2 Overview
 
 ### 2.1 Purpose
 
-Alcedo Studio is software for RAW photo edits and photo library management. Each adjustment is recorded as a history entry. You can go back to an earlier history entry, and you can start a new version from any history entry. The history entries and the versions are kept in the `.alcd` project file. The source photos stay on the disk without changes.
+AltRaw is software for RAW photo edits and photo library management. Each adjustment is recorded as a history entry. You can go back to an earlier history entry, and you can start a new version from any history entry. The history entries and the versions are kept in the `.alcd` project file. The source photos stay on the disk without changes.
 
 :::danger[WARNING]
 Read the [Upgrade Guide](./releases/upgrade-guide.md) and make a copy of all `.alcd` files before you upgrade from 0.3.7 or an earlier version. When 0.3.8 opens a project, it writes changes to the project file, and you cannot undo these changes. Photos that you edited in an earlier version also look different in 0.3.8.
@@ -20,7 +20,7 @@ Read the [Upgrade Guide](./releases/upgrade-guide.md) and make a copy of all `.a
 
 ### 2.2 Process sequence
 
-Alcedo Studio processes a photo in this sequence:
+AltRaw processes a photo in this sequence:
 
 ```text
 RAW file (read-only)
@@ -39,7 +39,7 @@ RAW decode, lens correction and geometry are calculated in linear light. Then th
 
 ### 2.3 Render requirements
 
-Alcedo Studio uses Vulkan to render on Windows, macOS and Linux. The graphics card and its driver must support Vulkan 1.3.
+AltRaw uses Vulkan to render on Windows, macOS and Linux. The graphics card and its driver must support Vulkan 1.3.
 
 ## 3 Documentation pages
 

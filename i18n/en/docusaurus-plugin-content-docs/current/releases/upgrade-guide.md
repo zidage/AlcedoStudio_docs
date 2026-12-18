@@ -6,7 +6,7 @@ sidebar_position: 1
 
 ## 1 Scope
 
-This page applies to an upgrade from an earlier version to Alcedo Studio 0.3.8. It gives the changes, the upgrade procedure and the procedure for a failed start. It also lists the upgrade notes for 0.3.7 and earlier versions.
+This page applies to an upgrade from an earlier version to AltRaw 0.3.8. It gives the changes, the upgrade procedure and the procedure for a failed start. It also lists the upgrade notes for 0.3.7 and earlier versions.
 
 ## 2 Overview
 
@@ -30,7 +30,7 @@ On Windows, macOS and Linux, 0.3.8 uses only Vulkan to render. The CUDA, OpenCL 
 
 ### 2.3 License
 
-Since 0.3.8, Alcedo Studio is released under the Apache License 2.0. The versions from 0.1.2 to the 0.3.8 preview used GPL-3.0. The AI models that the application downloads still use GPL-3.0.
+Since 0.3.8, AltRaw is released under the Apache License 2.0. The versions from 0.1.2 to the 0.3.8 preview used GPL-3.0. The AI models that the application downloads still use GPL-3.0.
 
 ### 2.4 Upgrade notes for 0.3.4 to 0.3.7
 
@@ -92,6 +92,6 @@ To change the default saturation of newly imported photos, use **Settings > Defa
 
 ## 4 Troubleshooting
 
-If Vulkan does not start, Alcedo Studio shows the error and the log file and then closes. It does not change to a different backend. The **Previous Release** button in the error dialog opens the download page of the 0.3.8 preview. The 0.3.8 preview is the last release with the CUDA, OpenCL and Metal backends. For the error dialog, refer to [Installation](../getting-started/installation.md).
+If Vulkan does not start, AltRaw shows the error and the log file and then closes. It does not change to a different backend. The **Previous Release** button in the error dialog opens the download page of the 0.3.8 preview. The 0.3.8 preview is the last release with the CUDA, OpenCL and Metal backends. For the error dialog, refer to [Installation](../getting-started/installation.md).
 
 See also: [Installation](../getting-started/installation.md), [Display Transform and Post Processing](../editing/display-and-effects.md), [Terms](../glossary.md).
