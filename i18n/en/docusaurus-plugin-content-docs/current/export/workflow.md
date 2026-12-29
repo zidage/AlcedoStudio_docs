@@ -213,4 +213,4 @@ NOTE: For photos with AI Denoise turned on, the model runs during the export. Se
 | The status of a photo is **Missing** | The source file of the photo is not found | The photo stays in the queue with the "Missing" label. The other photos export as usual |
 | A photo shows the cause of an AI Denoise error | An error occurred in AI Denoise | Click **Turn Off AI Denoise**. After that, the photo goes back into the queue |
 
-See also: [RAW Decode, AI Denoise and Geometry](../editing/raw-and-geometry.md), [Terms](../glossary.md).
+See also: [Export memory guide](./memory.md), [RAW Decode, AI Denoise and Geometry](../editing/raw-and-geometry.md), [Terms](../glossary.md).

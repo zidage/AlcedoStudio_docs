@@ -25,7 +25,7 @@ const sidebars: SidebarsConfig = {
         'editing/display-and-effects',
         'getting-started/edit-history-and-versions', 'editing/comparison'],
     },
-    {type: 'category', label: '导出', items: ['export/workflow']},
+    {type: 'category', label: '导出', items: ['export/workflow', 'export/memory']},
     {
       type: 'category', label: 'AI 功能',
       items: ['ai/overview', 'ai/model-management', 'ai/label-generation', 'ai/search'],
