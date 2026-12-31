@@ -67,3 +67,12 @@ GIT_USER=<Your GitHub username> npm run deploy
 ```
 
 If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+
+## Export memory guide
+
+Download the `export-memory` artifact from an AltRaw C++ CI run. Extract the CSV and run
+`node scripts/import-export-memory.cjs /path/to/export-memory.csv <full-AltRaw-commit-SHA>`.
+The importer checks the case list and each VRAM/RAM grid before replacing the shared
+data for both languages. Only the current policy appears in the guide. The two model
+lifetime controls stay in the test artifact. Check the new tables with `npm run typecheck`
+and `npm run build`.

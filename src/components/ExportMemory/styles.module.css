@@ -1,0 +1,122 @@
+/* Copyright 2026 Yurun Zi */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.tool {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1.55fr 1.2fr .85fr;
+  gap: .8rem;
+  margin-bottom: .6rem;
+}
+
+.controls label {
+  display: grid;
+  min-width: 0;
+  gap: .3rem;
+  font-size: .88rem;
+}
+
+.controls select {
+  width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+  font: inherit;
+  color: inherit;
+  background-color: var(--altraw-base);
+  border: 1px solid var(--altraw-separator);
+  border-radius: 6px;
+  padding: .6rem .4rem;
+}
+
+.tool table.matrix {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 4px;
+  border-collapse: separate;
+  margin: .8rem 0;
+  overflow: visible;
+}
+
+.matrix caption {
+  text-align: left;
+  font-weight: 600;
+}
+
+.tool table.matrix :is(th, td, tr) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+.matrix th {font-size: .86rem;}
+.Fits {--ink: #8ddbb8;}
+.UsesSwap {--ink: #9ccaff;}
+.SwapLimit {--ink: #f1cb7b;}
+.DeviceLimit {--ink: #f4a598;}
+.HostLimit {--ink: #cfb0f4;}
+
+.matrix button, .key b {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 13%, var(--altraw-panel));
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.matrix button {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 0;
+  transition: background-color .12s;
+}
+
+.matrix button:hover {background-color: color-mix(in srgb, var(--ink) 22%, var(--altraw-panel));}
+.matrix button[aria-pressed=true] {box-shadow: inset 0 0 0 2px var(--ink);}
+.tool :focus-visible {outline: 2px solid var(--altraw-text); outline-offset: 1px;}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  font-size: .84rem;
+}
+
+.key b {
+  display: inline-block;
+  width: 1.55rem;
+  margin-right: .35rem;
+  text-align: center;
+}
+
+.detail {
+  margin: 1rem 0 .4rem;
+  border-left: 3px solid var(--altraw-accent);
+  padding-left: .85rem;
+  font-size: .92rem;
+}
+
+.detail strong {font-size: 1rem;}
+@container (max-width: 780px) {
+  .controls {grid-template-columns: 1.4fr 1fr;}
+  .controls label:first-child {grid-column: 1 / -1;}
+}
+@container (max-width: 485px) {
+  .controls {grid-template-columns: 1fr;}
+  .matrix th {font-size: .74rem;}
+  .tool table.matrix {border-spacing: 3px;}
+}
+@media (pointer: coarse) {
+  .matrix button {min-height: 44px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .matrix button {transition: none;}
+}

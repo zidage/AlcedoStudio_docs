@@ -213,4 +213,4 @@ Ultra HDR JPEG 包含 SDR 图像和增益图。支持 Ultra HDR 的查看软件�
 | 照片状态为 **文件缺失** | 照片的源文件找不到 | 该照片留在队列中并标为“文件缺失”，其余照片照常导出 |
 | 照片显示 AI 降噪的错误原因 | AI 降噪出错 | 点击 **关闭 AI 降噪**；关闭后该照片重新排队 |
 
-参见：[RAW 解码、AI 降噪与几何](../editing/raw-and-geometry.md)、[术语](../glossary.md)。
+参见：[导出显存与内存参考](./memory.md)、[RAW 解码、AI 降噪与几何](../editing/raw-and-geometry.md)、[术语](../glossary.md)。
